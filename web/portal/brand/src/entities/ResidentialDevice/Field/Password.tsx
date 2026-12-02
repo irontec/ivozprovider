@@ -16,6 +16,11 @@ type PasswordType = PropertyCustomFunctionComponent<
   PropertyCustomFunctionComponentProps<ResidentialDeviceValues>
 >;
 
+type PasswordProps =
+  PropertyCustomFunctionComponentProps<ResidentialDeviceValues> & {
+    generate?: () => string;
+  };
+
 interface RegeneratePasswordIconProps {
   onClick: () => void;
   label: string;
@@ -75,9 +80,24 @@ const randomPass = (): string => {
   return shuffle(retVal);
 };
 
-const Password: PasswordType = (props): JSX.Element => {
+const CHARS =
+  'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!#$%&*+-.=?@_';
+const LENGTH = 16;
+const REQUIRED = [/[a-z]/, /[A-Z]/, /[0-9]/, /[^a-zA-Z0-9]/];
+
+const strongPass = (): string => {
+  const values = crypto.getRandomValues(new Uint32Array(LENGTH));
+  const password = Array.from(values, (v) => CHARS[v % CHARS.length]).join('');
+
+  const hasEveryType = REQUIRED.every((rule) => rule.test(password));
+
+  return hasEveryType ? password : strongPass();
+};
+
+const Password = (props: PasswordProps): JSX.Element => {
   const columnName = props._columnName as keyof ResidentialDeviceValues;
   const { _context, values, disabled, property, changeHandler, formik } = props;
+  const { generate = randomPass } = props;
 
   if (!formik || _context === CustomFunctionComponentContext.read) {
     return <>{values[columnName]}</>;
@@ -89,7 +109,7 @@ const Password: PasswordType = (props): JSX.Element => {
   }
 
   const passGenerator = () => {
-    const pass = randomPass();
+    const pass = generate();
     const event = {
       target: {
         name: columnName,
@@ -139,5 +159,9 @@ const Password: PasswordType = (props): JSX.Element => {
     </div>
   );
 };
+
+export const StrongPassword: PasswordType = (props) => (
+  <Password {...props} generate={strongPass} />
+);
 
 export default Password;

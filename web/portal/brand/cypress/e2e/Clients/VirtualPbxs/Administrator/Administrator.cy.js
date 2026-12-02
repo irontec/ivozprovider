@@ -1,6 +1,7 @@
 import AdministratorCollection from '../../../../fixtures/Provider/Administrator/getCollection.json';
 import {
   deleteAdministrator,
+  generateStrongPassword,
   postAdministrator,
   putActiveAdministratorEmptyPassword,
   putAdministrator,
@@ -26,6 +27,8 @@ describe('in Administrator', () => {
   // POST
   ///////////////////////
   it('add Administrator', postAdministrator);
+
+  it('generates a strong password', generateStrongPassword);
 
   ///////////////////////////////
   // PUT
