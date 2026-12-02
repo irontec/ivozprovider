@@ -12,7 +12,7 @@ Feature: Create administrators
       """
       {
           "username": "post-test",
-          "pass": "changeme",
+          "pass": "Str0ng-Passw0rd",
           "email": "post-test@example.com",
           "active": true,
           "restricted": false,
@@ -79,5 +79,36 @@ Feature: Create administrators
               },
               "country": 68
           }
+      }
+      """
+
+  @createSchema
+  Scenario: Reject a weak password on create
+    Given I add Authorization header
+     When I add "Content-Type" header equal to "application/json"
+      And I add "Accept" header equal to "application/json"
+      And I send a "POST" request to "/administrators" with body:
+      """
+      {
+          "username": "post-test",
+          "pass": "Sh0rt-pass",
+          "email": "post-test@example.com",
+          "active": true,
+          "restricted": false,
+          "name": "post",
+          "lastname": "test",
+          "canImpersonate": false,
+          "brand": null,
+          "company": null,
+          "timezone": 145
+      }
+      """
+     Then the response status code should be 400
+      And the response should be in JSON
+      And the header "Content-Type" should be equal to "application/problem+json; charset=utf-8"
+      And the exception should match:
+      """
+      {
+        "detail": "Password must have: at least 12 characters"
       }
       """

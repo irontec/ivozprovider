@@ -58,6 +58,10 @@ when@test:
         DataFixtures\:
             resource: '../../../library/DataFixtures/*'
 
+        DataFixtures\ORM\ProviderAdministrator:
+            arguments:
+                $password: '%fixtures.admin_password%'
+
         Service\RecordingEndedChecker:
             public: true
             arguments:
