@@ -12,7 +12,7 @@ Feature: Update administrators
       """
       {
           "username": "newUserName",
-          "pass": "1234",
+          "pass": "Str0ng-Passw0rd",
           "email": "modified@example.com",
           "active": false,
           "restricted": true,
@@ -51,7 +51,7 @@ Feature: Update administrators
       """
       {
           "username": "newUserName",
-          "pass": "1234",
+          "pass": "Str0ng-Passw0rd",
           "email": "modified@example.com",
           "active": false,
           "restricted": true,

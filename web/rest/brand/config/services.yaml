@@ -24,6 +24,10 @@ services:
     DataFixtures\:
         resource: '../../../../library/DataFixtures/*'
 
+    DataFixtures\ORM\ProviderAdministrator:
+        arguments:
+            $password: '%fixtures.admin_password%'
+
     Service\:
         resource: '../src/Service/*'
 
@@ -76,6 +80,8 @@ services:
         tags: ['controller.service_arguments']
 
 when@test:
+    parameters:
+        behat.feature_context.login_password: '%fixtures.admin_password%'
     services:
         _defaults:
             autowire: true

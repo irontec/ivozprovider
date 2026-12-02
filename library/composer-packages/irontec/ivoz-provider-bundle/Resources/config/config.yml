@@ -5,3 +5,6 @@ imports:
   - { resource: services.yml }
   - { resource: doctrine.yml }
   - { resource: mailer.yml }
+
+parameters:
+  fixtures.admin_password: 'Str0ng-Passw0rd'

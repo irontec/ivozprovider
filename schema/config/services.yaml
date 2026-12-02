@@ -21,6 +21,10 @@ services:
     DataFixtures\:
         resource: '../../library/DataFixtures/*'
 
+    DataFixtures\ORM\ProviderAdministrator:
+        arguments:
+            $password: '%fixtures.admin_password%'
+
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
 

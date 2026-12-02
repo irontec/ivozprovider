@@ -24,6 +24,10 @@ services:
     DataFixtures\:
         resource: '../../../../library/DataFixtures/*'
 
+    DataFixtures\ORM\ProviderAdministrator:
+        arguments:
+            $password: '%fixtures.admin_password%'
+
     Service\:
         resource: '../src/Service/*'
         
