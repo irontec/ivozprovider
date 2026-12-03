@@ -47,6 +47,14 @@ services:
     arguments:
       $redisDb: '%redis_jobs_db%'
 
+  Ivoz\Kam\Infrastructure\Redis\Job\RpcJobQueue:
+    arguments:
+      $redisDb: '%redis_jobs_db%'
+      $redisTimeout: '%redis_timeout%'
+
+  Ivoz\Kam\Domain\Job\RpcJobQueueInterface:
+    alias: Ivoz\Kam\Infrastructure\Redis\Job\RpcJobQueue
+
   # Webhook dispatcher reload
   Ivoz\Provider\Infrastructure\Redis\Job\WebhookReloadJob:
     arguments:

@@ -19,7 +19,7 @@ class UserRpcJob implements RpcJobInterface
     ) {
     }
 
-    public function send(string $method, bool $retryOnError = false): void
+    public function send(string $method): void
     {
         try {
             if (!in_array($method, UsersClientInterface::USERS_ACTIONS, true)) {
@@ -30,10 +30,6 @@ class UserRpcJob implements RpcJobInterface
                 $this->redisDb
             );
 
-            $channel = $retryOnError
-                ? self::CHANNEL_RETRY_ON_ERROR
-                : self::CHANNEL;
-
             $data = [
                 'rpcEntity' => $this->rpcEntity,
                 'rpcPort' => $this->rpcPort,
@@ -41,7 +37,7 @@ class UserRpcJob implements RpcJobInterface
             ];
 
             $redisClient->rPush(
-                $channel,
+                self::CHANNEL,
                 \json_encode($data, JSON_THROW_ON_ERROR)
             );
 

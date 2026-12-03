@@ -81,8 +81,7 @@ class TrunksClient implements TrunksClientInterface
     public function reloadUacReg(): void
     {
         $this->rpcJob->send(
-            self::UAC_REG_RELOAD_ACTION,
-            true
+            self::UAC_REG_RELOAD_ACTION
         );
     }
 

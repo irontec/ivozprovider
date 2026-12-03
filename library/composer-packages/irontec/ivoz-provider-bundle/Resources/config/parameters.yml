@@ -26,5 +26,6 @@ parameters:
         - { host: 'cache.ivozprovider.local', port: '26379' }
     redis_jobs_db: 2
     redis_timeout: 3600
+    kam_rpc_request_timeout: 5
     behat.feature_context.admin_repository: 'Ivoz\Provider\Domain\Model\Administrator\AdministratorRepository'
     behat.feature_context.files_path: '%kernel.project_dir%/features/files'

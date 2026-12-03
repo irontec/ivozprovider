@@ -40,6 +40,13 @@ services:
   Ivoz\Kam\Domain\Service\UsersClientInterface:
     alias: 'Ivoz\Kam\Infrastructure\Kamailio\UsersClient'
 
+  # Reload sender used by the kamrpc worker
+  Ivoz\Kam\Infrastructure\Kamailio\RpcReloadSender:
+    arguments:
+      $rpcTimeout: '%kam_rpc_request_timeout%'
+  Ivoz\Kam\Domain\Service\RpcReloadSenderInterface:
+    alias: 'Ivoz\Kam\Infrastructure\Kamailio\RpcReloadSender'
+
 ###############################################
 ## TEST
 ###############################################
