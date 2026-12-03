@@ -76,40 +76,6 @@
       <code>setStatusMsg</code>
     </UndefinedInterfaceMethod>
   </file>
-  <file src="src/Worker/KamRpc.php">
-    <ArgumentTypeCoercion occurrences="1">
-      <code>$entity</code>
-    </ArgumentTypeCoercion>
-    <MissingParamType occurrences="1">
-      <code>$method</code>
-    </MissingParamType>
-    <MissingPropertyType occurrences="1">
-      <code>$retryInterval</code>
-    </MissingPropertyType>
-    <MixedArgument occurrences="10">
-      <code>$job['rpcEntity']</code>
-      <code>$job['rpcEntity']</code>
-      <code>$job['rpcMethod']</code>
-      <code>$job['rpcPort']</code>
-      <code>$job['rpcPort']</code>
-      <code>$method</code>
-      <code>$method</code>
-      <code>$method</code>
-      <code>$this-&gt;retryInterval</code>
-      <code>$this-&gt;retryInterval</code>
-    </MixedArgument>
-    <MixedInferredReturnType occurrences="1">
-      <code>array</code>
-    </MixedInferredReturnType>
-    <MixedReturnStatement occurrences="1">
-      <code>\json_decode($data, true)</code>
-    </MixedReturnStatement>
-    <PossiblyNullArgument occurrences="3">
-      <code>$server-&gt;getIp()</code>
-      <code>$server-&gt;getIp()</code>
-      <code>$server-&gt;getName()</code>
-    </PossiblyNullArgument>
-  </file>
   <file src="src/Worker/Multimedia.php">
     <DocblockTypeContradiction occurrences="1">
       <code>isset($entity)</code>

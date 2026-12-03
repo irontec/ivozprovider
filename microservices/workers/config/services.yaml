@@ -50,8 +50,21 @@ services:
         public: true
         arguments:
             $logger: '@monolog.logger.workers'
+
+    Ivoz\Kam\Domain\Service\RpcJob\SendPendingReloads:
+        arguments:
+            $logger: '@monolog.logger.workers'
+
+    Ivoz\Kam\Infrastructure\Redis\Job\RpcJobQueue:
+        arguments:
+            $logger: '@monolog.logger.workers'
             $redisDb: '%redis_jobs_db%'
             $redisTimeout: '%redis_timeout%'
+
+    Ivoz\Kam\Infrastructure\Kamailio\RpcReloadSender:
+        arguments:
+            $logger: '@monolog.logger.workers'
+            $rpcTimeout: '%kam_rpc_request_timeout%'
 
     Worker\AsteriskDialplan:
         public: true

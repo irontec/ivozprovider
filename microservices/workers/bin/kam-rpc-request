@@ -4,20 +4,29 @@
 use Symfony\Component\Console\Input\ArgvInput;
 use Symfony\Component\HttpFoundation\Request;
 
-require __DIR__.'/../config/bootstrap.php';
+const MIN_LIFETIME_SECONDS = 5;
 
-$input = new ArgvInput();
-$env = $input->getParameterOption(['--env', '-e'], getenv('APP_ENV') ?: 'dev');
+$startedAt = microtime(true);
 
-$kernel = new Kernel($env, false);
-$request = new Request([], [], [], [], [], ['REQUEST_URI' => '/kam-rpc-request']);
+try {
+    require __DIR__.'/../config/bootstrap.php';
 
-$response = $kernel->handle($request);
-$response->send();
-$kernel->terminate($request, $response);
+    $input = new ArgvInput();
+    $env = $input->getParameterOption(['--env', '-e'], getenv('APP_ENV') ?: 'dev');
+
+    $kernel = new Kernel($env, false);
+    $request = new Request([], [], [], [], [], ['REQUEST_URI' => '/kam-rpc-request']);
+
+    $response = $kernel->handle($request);
+    $response->send();
+    $kernel->terminate($request, $response);
+} finally {
+    $remainingLifetime = MIN_LIFETIME_SECONDS - (microtime(true) - $startedAt);
+    if ($remainingLifetime > 0) {
+        usleep((int) ($remainingLifetime * 1000000));
+    }
+}
 
 if ($response->getStatusCode() >= 300) {
     die(1);
 }
-
-sleep(3);
