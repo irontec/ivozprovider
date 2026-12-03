@@ -1,0 +1,1 @@
+rm_conffile /etc/supervisor/conf.d/kamrpc-delayed-daemon.conf
