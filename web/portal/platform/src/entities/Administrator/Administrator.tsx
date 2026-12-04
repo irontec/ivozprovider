@@ -15,6 +15,7 @@ import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
 import AdministratorRelPublicEntity from '../AdministratorRelPublicEntity/AdministratorRelPublicEntity';
 import Actions from './Action';
 import { AdministratorProperties } from './AdministratorProperties';
+import Password from './Field/Password';
 import List from './List';
 
 type marshallerType = typeof defaultMarshaller;
@@ -60,7 +61,7 @@ const properties: AdministratorProperties = {
   },
   pass: {
     label: _('Password'),
-    format: 'password',
+    component: Password,
   },
   email: {
     label: _('Email'),

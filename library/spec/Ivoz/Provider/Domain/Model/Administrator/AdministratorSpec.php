@@ -19,6 +19,8 @@ class AdministratorSpec extends ObjectBehavior
 {
     use HelperTrait;
 
+    private const STRONG_PASSWORD = 'Str0ng-Passw0rd';
+
     /**
      * @var BrandInterface
      */
@@ -61,7 +63,7 @@ class AdministratorSpec extends ObjectBehavior
         $this->dto = $dto = new AdministratorDto();
         $dto
             ->setUsername("admin")
-            ->setPass('changeme')
+            ->setPass(self::STRONG_PASSWORD)
             ->setEmail("admin@example.com")
             ->setActive(true)
             ->setName("admin")
@@ -100,5 +102,77 @@ class AdministratorSpec extends ObjectBehavior
         $this
             ->isSuperAdmin()
             ->shouldReturn(true);
+    }
+
+    function it_rejects_passwords_shorter_than_12_characters()
+    {
+        $this->shouldThrowWeakPassword('Sh0rt-pass', 'at least 12 characters');
+    }
+
+    function it_rejects_passwords_without_lowercase_letters()
+    {
+        $this->shouldThrowWeakPassword('STR0NG-PASSW0RD', 'a lowercase letter');
+    }
+
+    function it_rejects_passwords_without_uppercase_letters()
+    {
+        $this->shouldThrowWeakPassword('str0ng-passw0rd', 'an uppercase letter');
+    }
+
+    function it_rejects_passwords_without_numbers()
+    {
+        $this->shouldThrowWeakPassword('Strong-Password', 'a number');
+    }
+
+    function it_rejects_passwords_without_symbols()
+    {
+        $this->shouldThrowWeakPassword('Str0ngPassw0rd', 'a symbol');
+    }
+
+    function it_does_not_count_whitespace_as_a_symbol()
+    {
+        $this->shouldThrowWeakPassword("Str0ng Pass\tw0rd", 'a symbol');
+    }
+
+    function it_lists_every_rule_the_password_breaks()
+    {
+        $this->shouldThrowWeakPassword(
+            'weak',
+            'at least 12 characters, an uppercase letter, a number, a symbol'
+        );
+    }
+
+    function it_rejects_weak_passwords_on_creation()
+    {
+        $this->dto->setPass('weak');
+
+        $this->shouldThrow(\DomainException::class)->duringInstantiation();
+    }
+
+    function it_allows_an_empty_password()
+    {
+        $dto = (clone $this->dto)->setPass(null);
+
+        $this->updateFromDto($dto, $this->transformer);
+
+        $this->getPass()->shouldReturn(null);
+    }
+
+    function it_does_not_apply_the_policy_to_internal_administrators()
+    {
+        $this->dto
+            ->setInternal(true)
+            ->setPass('[internal]');
+
+        $this->shouldNotThrow()->duringInstantiation();
+    }
+
+    private function shouldThrowWeakPassword(string $password, string $failedRules): void
+    {
+        $dto = (clone $this->dto)->setPass($password);
+
+        $this
+            ->shouldThrow(new \DomainException('Password must have: ' . $failedRules, 400))
+            ->during('updateFromDto', [$dto, $this->transformer]);
     }
 }

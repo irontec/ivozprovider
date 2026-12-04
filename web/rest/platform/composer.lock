@@ -2154,11 +2154,11 @@
         },
         {
             "name": "irontec/ivoz-api",
-            "version": "5.8",
+            "version": "5.10",
             "dist": {
                 "type": "path",
                 "url": "../../../library/vendor/irontec/ivoz-api",
-                "reference": "f0d6dff3b09ba01f575bf67d06c1c8ec0ccdc5c2"
+                "reference": "0ad09cd325b7d0900e027d35107ab6a1d4629269"
             },
             "require": {
                 "api-platform/core": "2.6.*",
@@ -2398,11 +2398,11 @@
         },
         {
             "name": "irontec/ivoz-provider-bundle",
-            "version": "3.4",
+            "version": "3.5",
             "dist": {
                 "type": "path",
                 "url": "../../../library/vendor/irontec/ivoz-provider-bundle",
-                "reference": "eb2d8f1ddf4672d21efb969f0b8ce8033de6ca19"
+                "reference": "91579d49ad132ddd44e0f82aa119b138ef5cf923"
             },
             "require": {
                 "beberlei/doctrineextensions": "^1.2",
@@ -5739,11 +5739,11 @@
         },
         {
             "name": "symfony/polyfill-php72",
-            "version": "v1.28.0",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "../../../library/vendor/symfony/polyfill-php72",
-                "reference": "70f4aebd92afca2f865444d30a4d2151c13c3179"
+                "reference": "6eb3a8d8f90756323d40c245689c55eb3a935495"
             },
             "require": {
                 "php": ">=7.1"
@@ -5794,7 +5794,7 @@
         },
         {
             "name": "symfony/polyfill-php73",
-            "version": "v1.34.0",
+            "version": "v1.33.0",
             "dist": {
                 "type": "path",
                 "url": "../../../library/vendor/symfony/polyfill-php73",
@@ -5908,7 +5908,7 @@
         },
         {
             "name": "symfony/polyfill-php81",
-            "version": "v1.34.0",
+            "version": "v1.33.0",
             "dist": {
                 "type": "path",
                 "url": "../../../library/vendor/symfony/polyfill-php81",

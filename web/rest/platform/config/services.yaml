@@ -24,6 +24,10 @@ services:
     DataFixtures\:
         resource: '../../../../library/DataFixtures/*'
 
+    DataFixtures\ORM\ProviderAdministrator:
+        arguments:
+            $password: '%fixtures.admin_password%'
+
     Service\:
         resource: '../src/Service/*'
 
@@ -66,6 +70,7 @@ services:
 ###############################################
 when@test:
     parameters:
+        behat.feature_context.login_password: '%fixtures.admin_password%'
         storagePath: '/tmp/storage_path'
     services:
         _defaults:

@@ -75,3 +75,14 @@ export const deleteAdministrator = () => {
     .its('response.statusCode')
     .should('eq', 204);
 };
+
+export const generateStrongPassword = () => {
+  const strongPassword =
+    /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^a-zA-Z0-9]).{12,}$/;
+
+  cy.get('[aria-label=Add]').click();
+
+  cy.get('[aria-label="Generate new secure password"]').click();
+
+  cy.get('input[name="pass"]').invoke('val').should('match', strongPassword);
+};
