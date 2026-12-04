@@ -4,13 +4,14 @@
 use Symfony\Component\Console\Input\ArgvInput;
 use Symfony\Component\HttpFoundation\Request;
 
+// require Composer's autoloader
 require __DIR__.'/../config/bootstrap.php';
 
 $input = new ArgvInput();
 $env = $input->getParameterOption(['--env', '-e'], getenv('APP_ENV') ?: 'dev');
 
 $kernel = new Kernel($env, false);
-$request = new Request([], [], [], [], [], ['REQUEST_URI' => '/kam-rpc-request']);
+$request = new Request([], [], [], [], [], ['REQUEST_URI' => '/kamailio-reloads']);
 
 $response = $kernel->handle($request);
 $response->send();
@@ -19,5 +20,3 @@ $kernel->terminate($request, $response);
 if ($response->getStatusCode() >= 300) {
     die(1);
 }
-
-sleep(3);
