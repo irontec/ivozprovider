@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: IvozProvider 4.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-09 14:45+0000\n"
+"POT-Creation-Date: 2026-12-04 13:14+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -23,42 +23,19 @@ msgstr "Click2Call"
 
 #: ../../api_rest/click2call.rst:7
 msgid ""
-"The **Click2Call** microservice exposes a small HTTP/JSON API that "
-"originates *click-to-call* calls without requiring a portal JWT. It is "
-"meant to be consumed by a **browser extension** that detects phone "
-"numbers on web pages and, on click, asks the service to place the call."
+"**Click2Call** lets a user place a call without dialing it on their "
+"terminal, for example from a browser extension that detects phone numbers"
+" on web pages:"
 msgstr ""
-"El microservicio **Click2Call** expone una pequeña API HTTP/JSON que "
-"origina llamadas *click-to-call* sin necesidad de un JWT del portal. Está "
-"pensado para ser consumido por una **extensión de navegador** que detecta "
-"números de teléfono en las páginas web y, al hacer clic, solicita al "
-"servicio que realice la llamada."
+"**Click2Call** permite a un usuario hacer una llamada sin marcarla en su "
+"terminal, por ejemplo desde una extensión de navegador que detecta "
+"números de teléfono en las páginas web:"
 
-#: ../../api_rest/click2call.rst:12
-msgid ""
-"Unlike the role-based REST APIs, this service does **not** use JWT "
-"authentication: the caller proves ownership of a terminal with the "
-"**terminal's own SIP credentials via HTTP Digest**, so the password never "
-"travels over the wire."
-msgstr ""
-"A diferencia de las APIs REST basadas en roles, este servicio **no** "
-"utiliza autenticación JWT: el llamante demuestra la propiedad de un "
-"terminal con las **propias credenciales SIP del terminal mediante HTTP "
-"Digest**, de modo que la contraseña nunca viaja por la red."
-
-#: ../../api_rest/click2call.rst:16
-msgid ""
-"On success the service fires, over AMI, an ``Originate`` that reuses the "
-"existing ``click2dial`` dialplan:"
-msgstr ""
-"Si tiene éxito, el servicio lanza, a través de AMI, un ``Originate`` que "
-"reutiliza el dialplan ``click2dial`` ya existente:"
-
-#: ../../api_rest/click2call.rst:19
+#: ../../api_rest/click2call.rst:10
 msgid "**Leg 1**: the user's own terminal rings."
 msgstr "**Pata 1**: suena el propio terminal del usuario."
 
-#: ../../api_rest/click2call.rst:20
+#: ../../api_rest/click2call.rst:11
 msgid ""
 "**Leg 2**: when the user answers, the call towards the requested "
 "``destination`` is generated."
@@ -66,139 +43,108 @@ msgstr ""
 "**Pata 2**: cuando el usuario contesta, se genera la llamada hacia el "
 "``destination`` solicitado."
 
-#: ../../api_rest/click2call.rst:25
+#: ../../api_rest/click2call.rst:14
 msgid ""
-"This service is shipped as the ``ivozprovider-click2call`` package and "
-"serves HTTPS directly on its own port (9090 by default, see "
-":doc:`../security_and_maintenance/security/firewall`). It is independent "
-"from the ``/api/platform``, ``/api/brand`` and ``/api/provider`` REST "
-"APIs."
+"It is an endpoint of the user REST API (``/api/user``) and is "
+"authenticated with the user JWT, like the rest of ``/my/*`` endpoints."
 msgstr ""
-"Este servicio se distribuye como el paquete ``ivozprovider-click2call`` y"
-" sirve HTTPS directamente en su propio puerto (9090 por defecto, ver "
-":doc:`../security_and_maintenance/security/firewall`). Es independiente "
-"de las APIs REST ``/api/platform``, ``/api/brand`` y ``/api/provider``."
+"Es un endpoint de la API REST de usuario (``/api/user``) y se autentica "
+"con el JWT del usuario, como el resto de endpoints ``/my/*``."
+
+#: ../../api_rest/click2call.rst:19
+msgid "Requirements"
+msgstr "Requisitos"
+
+#: ../../api_rest/click2call.rst:21
+msgid ""
+"The client must have the **Click2call** feature. As any other feature, it"
+" must be enabled first in the brand and then in the client. It can only "
+"be enabled in vPBX clients."
+msgstr ""
+"El cliente debe tener la característica **Click2call**. Como cualquier "
+"otra característica, hay que activarla primero en la marca y después en "
+"el cliente. Solo se puede activar en clientes vPBX."
+
+#: ../../api_rest/click2call.rst:24
+msgid ""
+"The user must have a terminal and an extension. The terminal rings in leg"
+" 1 and the extension is the caller ID of leg 1."
+msgstr ""
+"El usuario debe tener un terminal y una extensión. El terminal suena en "
+"la pata 1 y la extensión es el identificador de llamante de la pata 1."
+
+#: ../../api_rest/click2call.rst:27
+msgid ""
+"The ``features`` list of ``GET /api/user/my/status`` includes "
+"``click2call`` when the client has the feature, so applications can tell "
+"whether the user can use it."
+msgstr ""
+"La lista ``features`` de ``GET /api/user/my/status`` incluye "
+"``click2call`` cuando el cliente tiene la característica, así que las "
+"aplicaciones pueden saber si el usuario puede usarla."
 
 #: ../../api_rest/click2call.rst:32
-msgid "Endpoints"
-msgstr "Endpoints"
+msgid "Endpoint"
+msgstr "Endpoint"
 
-#: ../../api_rest/click2call.rst:34
-msgid ""
-"The flow always has two steps: first request a challenge, then place the "
-"call signing the destination with the challenge."
-msgstr ""
-"El flujo siempre tiene dos pasos: primero solicitar un desafío "
-"(challenge) y después realizar la llamada firmando el destino con dicho "
-"desafío."
+#: ../../api_rest/click2call.rst:35
+msgid "POST /api/user/my/call"
+msgstr "POST /api/user/my/call"
 
-#: ../../api_rest/click2call.rst:38
-msgid "1) POST /challenge"
-msgstr "1) POST /challenge"
-
-#: ../../api_rest/click2call.rst:39
-msgid "Requests a single-use ``nonce`` for an Address of Record (AoR)."
-msgstr ""
-"Solicita un ``nonce`` de un solo uso para un Address of Record (AoR)."
-
-#: ../../api_rest/click2call.rst:41
-#: ../../api_rest/click2call.rst:64
+#: ../../api_rest/click2call.rst:36
 msgid "Request body:"
 msgstr "Cuerpo de la petición:"
 
-#: ../../api_rest/click2call.rst:47
-#: ../../api_rest/click2call.rst:79
+#: ../../api_rest/click2call.rst:42
 msgid "Response (``200``):"
 msgstr "Respuesta (``200``):"
 
-#: ../../api_rest/click2call.rst:53
-msgid "``aor``: the terminal's ``username@domain``."
-msgstr "``aor``: el ``username@domain`` del terminal."
-
-#: ../../api_rest/click2call.rst:54
+#: ../../api_rest/click2call.rst:48
 msgid ""
-"``realm`` (returned): the **domain** part of the AoR, to be used in the "
-"digest."
+"``destination``: number to call, up to 32 characters, only digits, ``+`` "
+"and ``*``. It is **not** an E.164 number: it must be written as the user "
+"would dial it from their terminal, because it goes through the same "
+"numeric transformations as any other call of the user."
 msgstr ""
-"``realm`` (devuelto): la parte de **dominio** del AoR, a utilizar en el "
-"digest."
+"``destination``: número al que llamar, de hasta 32 caracteres, solo "
+"cifras, ``+`` y ``*``. **No** es un número E.164: hay que escribirlo como"
+" lo marcaría el usuario desde su terminal, porque pasa por las mismas "
+"transformaciones numéricas que cualquier otra llamada del usuario."
 
-#: ../../api_rest/click2call.rst:56
+#: ../../api_rest/click2call.rst:52
 msgid ""
-"The ``nonce`` is HMAC-signed, has a configurable freshness (``nonce_ttl``)"
-" and is single-use, so there is no replay. No database access happens at "
-"this step."
+"``iden``: 16 alphanumeric characters generated by the platform that "
+"identify the call."
 msgstr ""
-"El ``nonce`` está firmado con HMAC, tiene una caducidad configurable "
-"(``nonce_ttl``) y es de un solo uso, por lo que no hay reenvío (replay). "
-"En este paso no se accede a la base de datos."
+"``iden``: 16 caracteres alfanuméricos generados por la plataforma que "
+"identifican la llamada."
+
+#: ../../api_rest/click2call.rst:55
+msgid ""
+"A ``200`` means that the application server has **queued** the call, not "
+"that it has been established. The call can still fail afterwards (the "
+"terminal does not answer, the destination fails...) and there is no way "
+"to query its state: use the ``iden`` to follow it in the realtime data."
+msgstr ""
+"Un ``200`` significa que el servidor de aplicaciones ha **encolado** la "
+"llamada, no que se haya establecido. La llamada todavía puede fallar "
+"después (el terminal no contesta, el destino falla...) y no hay forma de "
+"consultar su estado: usa el ``iden`` para seguirla en los datos en tiempo"
+" real."
 
 #: ../../api_rest/click2call.rst:60
-msgid "2) POST /call"
-msgstr "2) POST /call"
-
-#: ../../api_rest/click2call.rst:61
 msgid ""
-"Places the call. The destination must be signed with a digest computed "
-"from the terminal password and the ``nonce`` obtained above."
+"The ``iden`` is propagated on **leg 2** to the proxy as the SIP header "
+"``X-Info-Click2Dial-iden``. The proxy publishes it as ``IDEN`` in the "
+"realtime events of leg 2, so the call can be correlated with the request."
+" It is **not** stored in the CDRs."
 msgstr ""
-"Realiza la llamada. El destino debe firmarse con un digest calculado a "
-"partir de la contraseña del terminal y del ``nonce`` obtenido "
-"anteriormente."
+"El ``iden`` se propaga en la **pata 2** hacia el proxy como la cabecera "
+"SIP ``X-Info-Click2Dial-iden``. El proxy lo publica como ``IDEN`` en los "
+"eventos en tiempo real de la pata 2, de modo que la llamada se puede "
+"correlacionar con la petición. **No** se guarda en los CDRs."
 
-#: ../../api_rest/click2call.rst:85
-msgid "``destination``: destination number (``^[+*0-9]+$``)."
-msgstr "``destination``: número de destino (``^[+*0-9]+$``)."
-
-#: ../../api_rest/click2call.rst:86
-msgid ""
-"``iden`` (optional): caller-supplied id (``^[A-Za-z0-9_-]{1,32}$``); if "
-"omitted, the service generates one (16-char base62) and returns it in the "
-"response."
-msgstr ""
-"``iden`` (opcional): identificador proporcionado por el llamante "
-"(``^[A-Za-z0-9_-]{1,32}$``); si se omite, el servicio genera uno (base62 "
-"de 16 caracteres) y lo devuelve en la respuesta."
-
-#: ../../api_rest/click2call.rst:88
-msgid ""
-"``maxDuration`` (ms, default ``10800000``), ``dialTimeout`` (s, default "
-"``30``), ``optimize`` (bool, default ``false``)."
-msgstr ""
-"``maxDuration`` (ms, por defecto ``10800000``), ``dialTimeout`` (s, por "
-"defecto ``30``), ``optimize`` (booleano, por defecto ``false``)."
-
-#: ../../api_rest/click2call.rst:91
-msgid ""
-"The returned ``iden`` identifies the generated call: it is used as the "
-"AMI ``ChannelId`` and is propagated on **leg 2** (the call towards the "
-"destination) to the proxy as the SIP header ``X-Info-Click2Dial-iden``. "
-"The proxy publishes it as ``IDEN`` in the realtime events of leg 2, so "
-"the call can be correlated with the originating ``/call`` request. It is "
-"**not** stored in the CDRs."
-msgstr ""
-"El ``iden`` devuelto identifica la llamada generada: se usa como "
-"``ChannelId`` de AMI y se propaga en la **pata 2** (la llamada hacia el "
-"destino) hacia el proxy como la cabecera SIP ``X-Info-Click2Dial-iden``. "
-"El proxy lo publica como ``IDEN`` en los eventos de tiempo real de la "
-"pata 2, de modo que la llamada puede correlacionarse con la petición "
-"``/call`` que la originó. **No** se guarda en los CDRs."
-
-#: ../../api_rest/click2call.rst:97
-msgid ""
-"A ``200`` means that Asterisk has **queued** the ``Originate`` (the "
-"action is asynchronous), not that the call has been established. The call"
-" can still fail afterwards (the terminal does not answer, the destination"
-" fails...) and there is no way to query its state: use the ``iden`` to "
-"follow it in the realtime data."
-msgstr ""
-"Un ``200`` significa que Asterisk ha **encolado** el ``Originate`` (la "
-"acción es asíncrona), no que la llamada se haya establecido. La llamada "
-"todavía puede fallar después (el terminal no contesta, falla el "
-"destino...) y no hay forma de consultar su estado: usa el ``iden`` para "
-"seguirla en los datos de tiempo real."
-
-#: ../../api_rest/click2call.rst:104
+#: ../../api_rest/click2call.rst:67
 msgid ""
 "Leg 1 is sent to the user's terminal with the header ``Call-Info: "
 "<...>;answer-after=0``. Terminals that honour it **answer "
@@ -210,235 +156,137 @@ msgstr ""
 "automáticamente**, así que la llamada hacia el destino empieza sin que el"
 " usuario toque el teléfono."
 
-#: ../../api_rest/click2call.rst:111
-msgid "Digest computation"
-msgstr "Cálculo del digest"
-
-#: ../../api_rest/click2call.rst:113
-msgid ""
-"The digest is computed on the client side, MD5-based, and only "
-"``response`` travels (the password never leaves the client):"
-msgstr ""
-"El digest se calcula en el lado del cliente, basado en MD5, y solo viaja "
-"``response`` (la contraseña nunca sale del cliente):"
-
-#: ../../api_rest/click2call.rst:122
-msgid "The server recomputes and compares in constant time."
-msgstr "El servidor lo recalcula y lo compara en tiempo constante."
-
-#: ../../api_rest/click2call.rst:126
-msgid ""
-"In the browser ``crypto.subtle`` does **not** provide MD5; use a library "
-"such as ``blueimp-md5`` / ``crypto-js``. CORS is solved by declaring the "
-"service origin in the extension's ``host_permissions``; the service echoes"
-" allowed origins from its configuration."
-msgstr ""
-"En el navegador ``crypto.subtle`` **no** proporciona MD5; utiliza una "
-"librería como ``blueimp-md5`` / ``crypto-js``. El CORS se resuelve "
-"declarando el origen del servicio en los ``host_permissions`` de la "
-"extensión; el servicio devuelve los orígenes permitidos a partir de su "
-"configuración."
-
-#: ../../api_rest/click2call.rst:133
+#: ../../api_rest/click2call.rst:74
 msgid "Error codes"
 msgstr "Códigos de error"
 
-#: ../../api_rest/click2call.rst:136
+#: ../../api_rest/click2call.rst:77
 msgid "Code"
 msgstr "Código"
 
-#: ../../api_rest/click2call.rst:136
+#: ../../api_rest/click2call.rst:77
 msgid "Reason"
 msgstr "Motivo"
 
-#: ../../api_rest/click2call.rst:138
+#: ../../api_rest/click2call.rst:79
 msgid "``400``"
 msgstr "``400``"
 
-#: ../../api_rest/click2call.rst:138
-msgid "invalid JSON / AoR / destination / iden"
-msgstr "JSON / AoR / destino / iden no válidos"
+#: ../../api_rest/click2call.rst:79
+msgid ""
+"empty destination, longer than 32 characters or with characters other "
+"than digits, ``+`` and ``*``"
+msgstr ""
+"destino vacío, de más de 32 caracteres o con caracteres que no sean "
+"cifras, ``+`` y ``*``"
 
-#: ../../api_rest/click2call.rst:139
+#: ../../api_rest/click2call.rst:81
 msgid "``401``"
 msgstr "``401``"
 
-#: ../../api_rest/click2call.rst:139
-msgid "invalid, expired or reused nonce"
-msgstr "nonce no válido, caducado o reutilizado"
+#: ../../api_rest/click2call.rst:81
+msgid "invalid JWT or disabled user"
+msgstr "JWT no válido o usuario deshabilitado"
 
-#: ../../api_rest/click2call.rst:140
+#: ../../api_rest/click2call.rst:82
 msgid "``403``"
 msgstr "``403``"
 
-#: ../../api_rest/click2call.rst:140
-msgid "AoR not eligible (no terminal+endpoint+user+extension) or wrong digest"
+#: ../../api_rest/click2call.rst:82
+msgid ""
+"the client does not have the Click2call feature, or the user has no "
+"terminal or no extension"
 msgstr ""
-"AoR no elegible (sin terminal+endpoint+usuario+extensión) o digest "
-"incorrecto"
+"el cliente no tiene la característica Click2call, o el usuario no tiene "
+"terminal o extensión"
 
-#: ../../api_rest/click2call.rst:141
+#: ../../api_rest/click2call.rst:84
 msgid "``502``"
 msgstr "``502``"
 
-#: ../../api_rest/click2call.rst:141
-msgid "could not resolve the Application Server (Kamailio) or originate (AMI)"
-msgstr ""
-"no se pudo resolver el Application Server (Kamailio) ni originar la "
-"llamada (AMI)"
-
-#: ../../api_rest/click2call.rst:144
+#: ../../api_rest/click2call.rst:84
 msgid ""
-"For security, the exact reason is not leaked between \"the AoR does not "
-"exist\" and \"wrong password\": both return ``403``. Only the service log"
-" tells them apart."
+"the proxy or the application server failed: connection refused, error "
+"response, AMI login or ``Originate`` rejected"
 msgstr ""
-"Por seguridad, no se revela el motivo exacto entre \"el AoR no existe\" y"
-" \"contraseña incorrecta\": ambos devuelven ``403``. Solo el log del "
-"servicio los distingue."
+"ha fallado el proxy o el servidor de aplicaciones: conexión rechazada, "
+"respuesta de error, login de AMI u ``Originate`` rechazado"
 
-#: ../../api_rest/click2call.rst:147
+#: ../../api_rest/click2call.rst:86
+msgid "``503``"
+msgstr "``503``"
+
+#: ../../api_rest/click2call.rst:86
 msgid ""
-"There is no rate limit in the service: the calls it places are subject to"
-" the platform's simultaneous call limits."
+"the proxy does not know yet which application server handles the client "
+"(see below)"
 msgstr ""
-"El servicio no limita el número de peticiones: las llamadas que origina "
-"están sujetas a los límites de llamadas simultáneas de la plataforma."
+"el proxy todavía no sabe qué servidor de aplicaciones atiende al cliente "
+"(ver más abajo)"
 
-#: ../../api_rest/click2call.rst:152
-msgid "Authentication failures"
-msgstr "Fallos de autenticación"
+#: ../../api_rest/click2call.rst:88
+msgid "``504``"
+msgstr "``504``"
 
-#: ../../api_rest/click2call.rst:154
+#: ../../api_rest/click2call.rst:88
 msgid ""
-"Every ``401`` and ``403`` of ``/call`` writes one ``warning`` line to the"
-" service log (``journalctl -u ivozprovider-click2call``), with the fixed "
-"message ``click2call auth failed`` and these fields:"
+"timeout before sending the call to the application server: the proxy did "
+"not answer in 5 seconds or the 20 seconds of the request ran out"
 msgstr ""
-"Cada ``401`` y ``403`` de ``/call`` escribe una línea ``warning`` en el "
-"log del servicio (``journalctl -u ivozprovider-click2call``), con el "
-"mensaje fijo ``click2call auth failed`` y estos campos:"
+"timeout antes de enviar la llamada al servidor de aplicaciones: el proxy "
+"no ha respondido en 5 segundos o se han agotado los 20 segundos de la "
+"petición"
 
-#: ../../api_rest/click2call.rst:158
-msgid "``status``: ``401`` or ``403``."
-msgstr "``status``: ``401`` o ``403``."
-
-#: ../../api_rest/click2call.rst:159
+#: ../../api_rest/click2call.rst:92
 msgid ""
-"``reason``: ``invalid_nonce`` (``401``: invalid, expired, reused or "
-"issued for another AoR), ``not_eligible`` (``403``: the AoR is not "
-"eligible) or ``bad_response`` (``403``: wrong digest)."
+"``502`` and ``504`` errors are logged by the user REST API, with their "
+"cause. Calls originated successfully are not logged: use the ``iden`` to "
+"follow them."
 msgstr ""
-"``reason``: ``invalid_nonce`` (``401``: nonce inválido, caducado, "
-"reutilizado o emitido para otro AoR), ``not_eligible`` (``403``: el AoR "
-"no es elegible) o ``bad_response`` (``403``: digest incorrecto)."
+"La API REST de usuario registra en su log los errores ``502`` y ``504``, "
+"con su causa. Las llamadas originadas correctamente no se registran: usa "
+"el ``iden`` para seguirlas."
 
-#: ../../api_rest/click2call.rst:162
-msgid "``aor``: the requested AoR."
-msgstr "``aor``: el AoR solicitado."
+#: ../../api_rest/click2call.rst:97
+msgid "Limitations"
+msgstr "Limitaciones"
 
-#: ../../api_rest/click2call.rst:163
-msgid "``dst``: the requested destination."
-msgstr "``dst``: el destino solicitado."
-
-#: ../../api_rest/click2call.rst:164
-msgid "``ip``: the IP address of the TCP connection."
-msgstr "``ip``: la dirección IP de la conexión TCP."
-
-#: ../../api_rest/click2call.rst:170
+#: ../../api_rest/click2call.rst:99
 msgid ""
-"The format is stable, so it can be used for alerts or fail2ban. The "
-"``response``, the ``nonce``, the terminal password and the ``iden`` are "
-"never logged. ``X-Forwarded-For`` and similar headers are ignored, "
-"because a client could forge them: the logged IP is always the one of the"
-" connection."
+"**503 after restarting the proxy**: the application server of each client"
+" is learned by the users proxy from the calls of that client and kept in "
+"memory. After restarting the proxy, the requests of a client fail with "
+"``503`` until one of its calls goes through the proxy."
 msgstr ""
-"El formato es estable, así que puede usarse para alertas o fail2ban. "
-"Nunca se registran el ``response``, el ``nonce``, la contraseña del "
-"terminal ni el ``iden``. Se ignoran ``X-Forwarded-For`` y cabeceras "
-"similares, porque un cliente podría falsificarlas: la IP registrada es "
-"siempre la de la conexión."
+"**503 tras reiniciar el proxy**: el proxy de usuarios aprende el servidor"
+" de aplicaciones de cada cliente de las llamadas de ese cliente y lo "
+"guarda en memoria. Tras reiniciar el proxy, las peticiones de un cliente "
+"fallan con ``503`` hasta que una de sus llamadas pase por el proxy."
 
-#: ../../api_rest/click2call.rst:177
-msgid "Configuration"
-msgstr "Configuración"
-
-#: ../../api_rest/click2call.rst:179
+#: ../../api_rest/click2call.rst:103
 msgid ""
-"The configuration file is "
-"``/opt/irontec/ivozprovider/microservices/click2call/configs/config.yml``,"
-" a conffile of the ``ivozprovider-click2call`` package. On install, the "
-"package sets the database password and generates a random "
-"``digest.secret``."
+"**Time limit**: the request is given up after 20 seconds. If that happens"
+" before the call is sent to the application server, it is not sent at all"
+" and the response is ``504``."
 msgstr ""
-"El fichero de configuración es "
-"``/opt/irontec/ivozprovider/microservices/click2call/configs/config.yml``,"
-" un conffile del paquete ``ivozprovider-click2call``. Al instalarse, el "
-"paquete fija la contraseña de la base de datos y genera un "
-"``digest.secret`` aleatorio."
+"**Límite de tiempo**: la petición se abandona a los 20 segundos. Si eso "
+"pasa antes de enviar la llamada al servidor de aplicaciones, ya no se "
+"envía y la respuesta es ``504``."
 
-#: ../../api_rest/click2call.rst:184
+#: ../../api_rest/click2call.rst:106
 msgid ""
-"**TLS**: the service uses the portals certificate (``/etc/ssl/certs"
-"/ivozprovider-portals.pem`` and ``/etc/ssl/private/ivozprovider-"
-"portals.key``). If ``tls_cert`` and ``tls_key`` are empty it serves plain"
-" HTTP, which is only meant for testing: behind a proxy, the "
-"authentication failure log would show the IP address of the proxy."
+"Leg 1 rings for 30 seconds and the call lasts 3 hours at most. They "
+"cannot be changed per request."
 msgstr ""
-"**TLS**: el servicio usa el certificado de portals (``/etc/ssl/certs"
-"/ivozprovider-portals.pem`` y ``/etc/ssl/private/ivozprovider-"
-"portals.key``). Si ``tls_cert`` y ``tls_key`` están vacíos sirve HTTP sin"
-" cifrar, solo pensado para pruebas: detrás de un proxy, el log de fallos "
-"de autenticación mostraría la dirección IP del proxy."
+"La pata 1 suena durante 30 segundos y la llamada dura como máximo 3 "
+"horas. No se pueden cambiar en cada petición."
 
-#: ../../api_rest/click2call.rst:190
+#: ../../api_rest/click2call.rst:108
 msgid ""
-"**Single instance**: used nonces are kept in memory, so only one instance"
-" of the service may be active. In a cluster, pacemaker runs it on the "
-"active portals node. On a failover, the nonces issued in the last "
-"``nonce_ttl`` seconds (30 by default) stop being valid and the client has"
-" to request a new one. All nodes must share the same ``digest.secret``: "
-"as each install generates a random one, set the same value on every "
-"portals node."
+"There is no rate limit: the calls are subject to the simultaneous call "
+"limits of the platform. Blocking emergency numbers is left to the client "
+"application."
 msgstr ""
-"**Una sola instancia**: los nonces usados se guardan en memoria, así que "
-"solo puede haber una instancia activa del servicio. En un clúster, "
-"pacemaker lo ejecuta en el nodo portals activo. En un cambio de nodo, los"
-" nonces emitidos en los últimos ``nonce_ttl`` segundos (30 por defecto) "
-"dejan de valer y el cliente tiene que pedir uno nuevo. Todos los nodos "
-"deben compartir el mismo ``digest.secret``: como cada instalación genera "
-"uno aleatorio, hay que poner el mismo valor en todos los nodos portals."
-
-#: ../../api_rest/click2call.rst:199
-msgid "Use case"
-msgstr "Caso de uso"
-
-#: ../../api_rest/click2call.rst:201
-msgid "A typical exchange from the browser extension:"
-msgstr "Un intercambio típico desde la extensión de navegador:"
-
-#: ../../api_rest/click2call.rst:203
-msgid ""
-"``POST /challenge`` with the logged-in terminal's ``aor`` → obtain "
-"``nonce`` and ``realm``."
-msgstr ""
-"``POST /challenge`` con el ``aor`` del terminal con sesión iniciada → "
-"obtener ``nonce`` y ``realm``."
-
-#: ../../api_rest/click2call.rst:206
-msgid ""
-"Compute ``response`` from ``username``, ``realm``, ``password``, ``nonce``"
-" and the clicked ``destination``."
-msgstr ""
-"Calcular ``response`` a partir de ``username``, ``realm``, ``password``, "
-"``nonce`` y el ``destination`` sobre el que se ha hecho clic."
-
-#: ../../api_rest/click2call.rst:209
-msgid ""
-"``POST /call`` with ``aor``, ``nonce``, ``response`` and ``destination`` →"
-" the user's terminal rings and, on answer, the destination is dialed. "
-"Keep the returned ``iden`` to correlate the call later."
-msgstr ""
-"``POST /call`` con ``aor``, ``nonce``, ``response`` y ``destination`` → "
-"suena el terminal del usuario y, al contestar, se marca el destino. "
-"Conserva el ``iden`` devuelto para correlacionar la llamada más adelante."
+"No hay límite de peticiones: las llamadas están sujetas a los límites de "
+"llamadas simultáneas de la plataforma. El bloqueo de números de "
+"emergencia queda en manos de la aplicación cliente."
