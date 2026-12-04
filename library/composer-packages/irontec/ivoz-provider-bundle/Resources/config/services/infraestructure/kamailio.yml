@@ -21,6 +21,13 @@ services:
       - 'users.ivozprovider.local:8000'
       - { 'connect_timeout': 2, 'timeout': 0 }
 
+  Ivoz\Kam\Infrastructure\Kamailio\RpcClient::UsersClick2Call:
+    class: Ivoz\Kam\Infrastructure\Kamailio\RpcClient
+    factory: ['Ivoz\Kam\Infrastructure\Kamailio\RpcClient', 'factory']
+    arguments:
+      - 'users.ivozprovider.local:8000'
+      - { 'connect_timeout': 2, 'timeout': 5 }
+
   ###############################################
   ## Kam API Clients
   ###############################################
@@ -44,6 +51,13 @@ services:
   Ivoz\Kam\Infrastructure\Kamailio\RpcReloadSender: ~
   Ivoz\Kam\Domain\Service\RpcReloadSenderInterface:
     alias: 'Ivoz\Kam\Infrastructure\Kamailio\RpcReloadSender'
+
+  # Application server of a company, for click2call
+  Ivoz\Kam\Infrastructure\Kamailio\ApplicationServerResolver:
+    arguments:
+      $rpcClient: '@Ivoz\Kam\Infrastructure\Kamailio\RpcClient::UsersClick2Call'
+  Ivoz\Provider\Domain\Service\Click2Call\ApplicationServerResolverInterface:
+    alias: 'Ivoz\Kam\Infrastructure\Kamailio\ApplicationServerResolver'
 
 ###############################################
 ## TEST
@@ -73,3 +87,7 @@ when@test:
     Ivoz\Kam\Infrastructure\Kamailio\UsersClient:
       arguments:
         $rpcClient: '@Ivoz\Kam\Infrastructure\Kamailio\RpcClient::Users'
+
+    Ivoz\Kam\Infrastructure\Kamailio\FakeApplicationServerResolver: ~
+    Ivoz\Provider\Domain\Service\Click2Call\ApplicationServerResolverInterface:
+      alias: 'Ivoz\Kam\Infrastructure\Kamailio\FakeApplicationServerResolver'
