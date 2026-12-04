@@ -25,3 +25,7 @@ voicemail-messages:
 channel-usage:
   path: /channel-usage
   controller: ChannelUsageController:indexAction
+
+kamailio-reloads:
+  path: /kamailio-reloads
+  controller: KamailioReloadController:indexAction
