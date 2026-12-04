@@ -35,7 +35,8 @@ Feature: Manage brands
                   5,
                   6,
                   7,
-                  10
+                  10,
+                  11
               ],
               "proxyTrunks": [
                   1
@@ -179,7 +180,8 @@ Feature: Manage brands
               5,
               6,
               7,
-              10
+              10,
+              11
           ],
           "proxyTrunks": [
               1

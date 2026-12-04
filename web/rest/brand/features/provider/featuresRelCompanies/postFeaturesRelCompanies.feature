@@ -22,7 +22,7 @@ Feature: Create features rel companies
       And the JSON should be equal to:
       """
       {
-          "id": 7,
+          "id": 8,
           "company": {
               "type": "vpbx",
               "name": "DemoCompany",

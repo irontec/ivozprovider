@@ -97,6 +97,16 @@ class ProviderFeaturesRelBrand extends Fixture implements DependentFixtureInterf
         $this->sanitizeEntityValues($item8);
         $manager->persist($item8);
 
+        $item9 = $this->createEntityInstance(FeaturesRelBrand::class);
+        (function () use ($fixture) {
+            $this->setBrand($fixture->getReference('_reference_ProviderBrand1'));
+            $this->setFeature($fixture->getReference('_reference_ProviderFeature11'));
+        })->call($item9);
+
+        $this->addReference('_reference_ProviderFeaturesRelBrandFeaturesRelBrand9', $item9);
+        $this->sanitizeEntityValues($item9);
+        $manager->persist($item9);
+
         $manager->flush();
     }
 

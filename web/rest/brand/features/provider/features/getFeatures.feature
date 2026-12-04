@@ -26,6 +26,17 @@ Feature: Retrieve features
               }
           },
           {
+              "iden": "click2call",
+              "id": 11,
+              "name": {
+                  "en": "en",
+                  "es": "es",
+                  "ca": "ca",
+                  "it": "it",
+                  "eu": "eu"
+              }
+          },
+          {
               "iden": "conferences",
               "id": 5,
               "name": {
