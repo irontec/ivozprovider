@@ -85,11 +85,20 @@ function setup_php()
     /bin/sed -i 's/;*date.timezone =.*/date.timezone = UTC/g'                   /etc/php/8.2/fpm/php.ini
 }
 
+function update_supervisor_programs()
+{
+    # Stop the programs whose configuration was removed (kamrpc and kamrpc-delayed in 4.9)
+    if /bin/systemctl -q is-active supervisor; then
+        /usr/bin/supervisorctl update || true
+    fi
+}
+
 #######################################################################################################################
 #######################################################################################################################
 remove_diverted_files
 setup_apache_certificates
 setup_apache_config
 setup_php
+update_supervisor_programs
 
 :

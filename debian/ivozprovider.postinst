@@ -165,6 +165,8 @@ function enable_services()
     /bin/systemctl enable ivozprovider-cdrs.timer
     /bin/systemctl enable ivozprovider-users-cdrs.timer
     /bin/systemctl enable ivozprovider-channel-usage.timer
+    # Started right away: without it no change reaches Kamailio until the next boot
+    /bin/systemctl enable --now ivozprovider-kamailio-reloads.timer
     /bin/systemctl enable cgrates
 }
 
@@ -189,4 +191,9 @@ fi
 # Enable services on first installation
 if [ -z "$2" ]; then
     enable_services
+fi
+
+# Kamailio reloads moved from the kamrpc supervisor workers to a timer in 4.9
+if [ -n "$2" ] && /usr/bin/dpkg --compare-versions "$2" lt 4.9~; then
+    /bin/systemctl enable --now ivozprovider-kamailio-reloads.timer
 fi

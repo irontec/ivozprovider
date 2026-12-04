@@ -1,0 +1,6 @@
+[Unit]
+Description=Ivozprovider Kamailio reloads sender
+
+[Service]
+Type=oneshot
+ExecStart=/opt/irontec/ivozprovider/microservices/scheduler/bin/run-kamailio-reloads

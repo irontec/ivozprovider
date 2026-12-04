@@ -1,0 +1,12 @@
+[Unit]
+Description=Ivozprovider Kamailio reloads sender
+
+[Timer]
+OnBootSec=1min
+# Every 30 seconds. A run that is still active when the next one is due delays it.
+OnCalendar=*:*:0/30
+# The default accuracy (1 minute) would coalesce the 30-second triggers.
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target
