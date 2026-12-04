@@ -40,6 +40,11 @@ services:
   Ivoz\Kam\Domain\Service\UsersClientInterface:
     alias: 'Ivoz\Kam\Infrastructure\Kamailio\UsersClient'
 
+  # Queued reloads sender
+  Ivoz\Kam\Infrastructure\Kamailio\RpcReloadSender: ~
+  Ivoz\Kam\Domain\Service\RpcReloadSenderInterface:
+    alias: 'Ivoz\Kam\Infrastructure\Kamailio\RpcReloadSender'
+
 ###############################################
 ## TEST
 ###############################################

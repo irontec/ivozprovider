@@ -2,16 +2,15 @@
 
 namespace Ivoz\Kam\Domain\Job;
 
+/**
+ * Enqueues a parameterless Kamailio reload.
+ *
+ * Reloads are not sent right away: SendPendingRpcReloads sends them periodically, once per
+ * (proxy, method), and retries the failed ones on its next run.
+ */
 interface RpcJobInterface
 {
     public const CHANNEL = 'RpcCall';
 
-    public const CHANNEL_RETRY_ON_ERROR = 'RpcCallRetryOnError';
-
-    public const METHODS = [
-        self::CHANNEL,
-        self::CHANNEL_RETRY_ON_ERROR,
-    ];
-
-    public function send(string $method, bool $retryOnError = false): void;
+    public function send(string $method): void;
 }
