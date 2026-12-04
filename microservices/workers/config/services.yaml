@@ -46,13 +46,6 @@ services:
             $redisTimeout: '%redis_timeout%'
         public: true
 
-    Worker\KamRpc:
-        public: true
-        arguments:
-            $logger: '@monolog.logger.workers'
-            $redisDb: '%redis_jobs_db%'
-            $redisTimeout: '%redis_timeout%'
-
     Worker\AsteriskDialplan:
         public: true
         arguments:
