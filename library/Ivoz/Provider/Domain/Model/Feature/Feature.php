@@ -26,6 +26,7 @@ class Feature extends FeatureAbstract implements FeatureInterface
     public const VPBX              = 12;
     public const OPERATOR_PANEL    = 13;
     public const WEBHOOKS          = 14;
+    public const CLICK2CALL        = 15;
 
     /**
      * Available features constants
@@ -44,6 +45,7 @@ class Feature extends FeatureAbstract implements FeatureInterface
     public const VPBX_IDEN = 'vpbx';
     public const OPERATOR_PANEL_IDEN = 'operatorPanel';
     public const WEBHOOKS_IDEN = 'webhooks';
+    public const CLICK2CALL_IDEN = 'click2call';
 
     /**
      * @codeCoverageIgnore

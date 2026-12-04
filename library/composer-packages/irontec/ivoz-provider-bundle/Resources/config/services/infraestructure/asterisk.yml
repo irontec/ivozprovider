@@ -16,6 +16,15 @@ services:
       $password: '%ami_password%'
       $port: '%ami_port%'
 
+  Ivoz\Ast\Infrastructure\Asterisk\AMI\Click2CallOriginator:
+    arguments:
+      $userName: '%ami_user%'
+      $password: '%ami_password%'
+      $port: '%ami_port%'
+
+  Ivoz\Provider\Domain\Service\Click2Call\CallOriginatorInterface:
+    alias: Ivoz\Ast\Infrastructure\Asterisk\AMI\Click2CallOriginator
+
 ###############################################
 ## TEST
 ###############################################
@@ -39,3 +48,8 @@ when@test:
         $userName: ''
         $password: ''
         $port: ''
+
+    Ivoz\Ast\Infrastructure\Asterisk\AMI\FakeClick2CallOriginator: ~
+
+    Ivoz\Provider\Domain\Service\Click2Call\CallOriginatorInterface:
+      alias: Ivoz\Ast\Infrastructure\Asterisk\AMI\FakeClick2CallOriginator

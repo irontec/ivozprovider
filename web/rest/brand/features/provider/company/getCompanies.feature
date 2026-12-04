@@ -37,7 +37,8 @@ Feature: Retrieve companies
                   3,
                   4,
                   5,
-                  10
+                  10,
+                  11
               ],
               "geoIpAllowedCountries": [],
               "routingTagIds": [],
@@ -307,7 +308,8 @@ Feature: Retrieve companies
               3,
               4,
               5,
-              10
+              10,
+              11
           ],
           "geoIpAllowedCountries": [],
           "routingTagIds": [],

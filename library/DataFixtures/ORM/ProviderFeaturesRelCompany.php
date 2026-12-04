@@ -81,6 +81,16 @@ class ProviderFeaturesRelCompany extends Fixture implements DependentFixtureInte
         $this->sanitizeEntityValues($item6);
         $manager->persist($item6);
 
+        $item7 = $this->createEntityInstance(FeaturesRelCompany::class);
+        (function () use ($fixture) {
+            $this->setCompany($fixture->getReference('_reference_ProviderCompany1'));
+            $this->setFeature($fixture->getReference('_reference_ProviderFeature11'));
+        })->call($item7);
+
+        $this->addReference('_reference_ProviderFeaturesRelCompany7', $item7);
+        $this->sanitizeEntityValues($item7);
+        $manager->persist($item7);
+
         $manager->flush();
     }
 

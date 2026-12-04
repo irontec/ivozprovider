@@ -156,7 +156,8 @@ Feature: Modify company balances
               3,
               4,
               5,
-              10
+              10,
+              11
           ],
           "geoIpAllowedCountries": [],
           "routingTagIds": [],
@@ -317,7 +318,8 @@ Feature: Modify company balances
               3,
               4,
               5,
-              10
+              10,
+              11
           ],
           "geoIpAllowedCountries": [],
           "routingTagIds": [],

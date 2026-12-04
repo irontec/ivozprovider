@@ -28,6 +28,7 @@ export interface AboutMe {
     | 'retail'
     | 'vpbx'
     | 'webhooks'
+    | 'click2call'
   >;
   canImpersonate: boolean;
 }

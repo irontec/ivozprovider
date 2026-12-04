@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ab91440086d48d5940394fe271f3ae8a",
+    "content-hash": "68f93505526a1a2ae29d63d13b091b1a",
     "packages": [
         {
             "name": "api-platform/core",
@@ -2809,11 +2809,11 @@
         },
         {
             "name": "irontec/ivoz-provider-bundle",
-            "version": "3.5",
+            "version": "3.6",
             "dist": {
                 "type": "path",
                 "url": "./composer-packages/irontec/ivoz-provider-bundle",
-                "reference": "a8a83e8857645f30122b6eb610267bab670f8b2b"
+                "reference": "0e15e02a5cea93be5387d8ed0dc1834e4476ecf9"
             },
             "require": {
                 "beberlei/doctrineextensions": "^1.2",

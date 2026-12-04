@@ -97,6 +97,20 @@ Feature: Retrieve features rel companies
                       "eu": "eu"
                   }
               }
+          },
+          {
+              "id": 7,
+              "feature": {
+                  "iden": "click2call",
+                  "id": 11,
+                  "name": {
+                      "en": "en",
+                      "es": "es",
+                      "ca": "ca",
+                      "it": "it",
+                      "eu": "eu"
+                  }
+              }
           }
       ]
       """

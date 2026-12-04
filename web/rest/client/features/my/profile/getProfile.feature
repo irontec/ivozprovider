@@ -26,7 +26,8 @@ Feature: Retrieve active calls
               "faxes",
               "friends",
               "conferences",
-              "webhooks"
+              "webhooks",
+              "click2call"
           ]
       }
       """
@@ -572,7 +573,8 @@ Feature: Retrieve active calls
               "faxes",
               "friends",
               "conferences",
-              "webhooks"
+              "webhooks",
+              "click2call"
           ]
       }
       """
