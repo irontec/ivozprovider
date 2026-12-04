@@ -5,8 +5,10 @@ namespace Service\Behat;
 use Ivoz\Api\Behat\Context\FeatureContext as BaseFeatureContext;
 use Behat\Behat\Hook\Scope\BeforeScenarioScope;
 use Behat\MinkExtension\Context\RawMinkContext;
+use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
 use Doctrine\Persistence\ObjectRepository;
+use Ivoz\Provider\Domain\Model\FeaturesRelCompany\FeaturesRelCompany;
 use Ivoz\Provider\Domain\Model\User\User;
 use Symfony\Component\HttpKernel\KernelInterface;
 
@@ -16,6 +18,8 @@ class FeatureContext extends BaseFeatureContext
 
     private ObjectRepository $userRepository;
 
+    private EntityManagerInterface $entityManager;
+
     public function __construct(
         KernelInterface $kernel
     ) {
@@ -23,6 +27,9 @@ class FeatureContext extends BaseFeatureContext
         /** @var ManagerRegistry $doctrine */
         $doctrine = $container->get('doctrine');
         $this->userRepository = $doctrine->getRepository(User::class);
+        /** @var EntityManagerInterface $entityManager */
+        $entityManager = $doctrine->getManager();
+        $this->entityManager = $entityManager;
         /** @var string $storagePath */
         $storagePath = $container->getParameter('local_storage_path');
         $this->storagePath = $storagePath;
@@ -139,5 +146,57 @@ class FeatureContext extends BaseFeatureContext
             $filePath,
             'random data'
         );
+    }
+
+    /**
+     * @Given the user :email has the extension :number
+     */
+    public function setUserExtension(string $email, string $number): void
+    {
+        /** @var User $user */
+        $user = $this->userRepository->findOneBy([
+            'email' => $email
+        ]);
+
+        $this
+            ->entityManager
+            ->createQueryBuilder()
+            ->update(User::class, 'self')
+            ->set(
+                'self.extension',
+                '(SELECT extension.id FROM Ivoz\\Provider\\Domain\\Model\\Extension\\Extension extension
+                  WHERE extension.company = :company AND extension.number = :number)'
+            )
+            ->where('self.id = :user')
+            ->setParameter('company', $user->getCompany()->getId())
+            ->setParameter('number', $number)
+            ->setParameter('user', $user->getId())
+            ->getQuery()
+            ->execute();
+    }
+
+    /**
+     * @Given the company of :email does not have the :iden feature
+     */
+    public function removeCompanyFeature(string $email, string $iden): void
+    {
+        /** @var User $user */
+        $user = $this->userRepository->findOneBy([
+            'email' => $email
+        ]);
+
+        $this
+            ->entityManager
+            ->createQueryBuilder()
+            ->delete(FeaturesRelCompany::class, 'self')
+            ->where('self.company = :company')
+            ->andWhere('self.feature IN (
+                SELECT feature.id FROM Ivoz\\Provider\\Domain\\Model\\Feature\\Feature feature
+                WHERE feature.iden = :iden
+            )')
+            ->setParameter('company', $user->getCompany()->getId())
+            ->setParameter('iden', $iden)
+            ->getQuery()
+            ->execute();
     }
 }

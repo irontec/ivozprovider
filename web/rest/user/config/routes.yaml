@@ -71,6 +71,15 @@ get_my_status:
     _api_item_operation_name: 'get_my_status'
     _api_receive: false
 
+post_my_call:
+  path: '/my/call'
+  methods: ['POST']
+  defaults:
+    _controller: Controller\My\CallAction
+    _api_resource_class: 'Model\Click2Call'
+    _api_collection_operation_name: 'post_my_call'
+    _api_receive: false
+
 get_my_theme:
   path: '/my/theme'
   methods: ['GET']
