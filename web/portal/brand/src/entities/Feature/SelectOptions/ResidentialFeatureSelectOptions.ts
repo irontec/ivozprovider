@@ -28,6 +28,7 @@ const ResidentialFeatureSelectOptions: SelectOptionsType = ({
         ClientFeatures.invoices,
         ClientFeatures.operatorPanel,
         ClientFeatures.webhooks,
+        ClientFeatures.click2call,
         ClientTypes.retail,
         ClientTypes.vpbx,
         ClientTypes.wholesale,
