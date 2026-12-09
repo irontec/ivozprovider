@@ -1,7 +1,7 @@
 import { EntityItem, isEntityItem, RouteMapItem } from '@irontec/ivoz-ui';
 import { useEffect, useState } from 'react';
 
-import { Status } from '../components/Header/useTerminalStatus';
+import { Status } from '../store/userStatus/status';
 import { ExtendedRouteMap, ExtendedRouteMapItem } from './EntityMap';
 
 interface updateEntityMapProps {

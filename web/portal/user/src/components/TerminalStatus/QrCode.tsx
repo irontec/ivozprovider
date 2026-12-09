@@ -1,7 +1,7 @@
 import QRCode from 'qrcode.react';
 import React from 'react';
 
-import { Status } from '../../../store/userStatus/status';
+import { Status } from '../../store/userStatus/status';
 
 export const QrCode = (props: Status) => {
   const {
