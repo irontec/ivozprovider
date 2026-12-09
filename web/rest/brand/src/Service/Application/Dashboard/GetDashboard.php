@@ -4,6 +4,7 @@ namespace Service\Application\Dashboard;
 
 use Ivoz\Provider\Domain\Model\Administrator\AdministratorInterface;
 use Ivoz\Provider\Domain\Model\Carrier\CarrierRepository;
+use Ivoz\Provider\Domain\Model\Company\CompanyInterface;
 use Ivoz\Provider\Domain\Model\Company\CompanyRepository;
 use Ivoz\Provider\Domain\Model\Ddi\DdiRepository;
 use Model\Dashboard\Dashboard;
@@ -55,6 +56,31 @@ class GetDashboard
             $brandId
         );
 
+        $vpbxNum = $this->clientRepository->count(
+            [
+                'type' => CompanyInterface::TYPE_VPBX,
+                'brand' => $brandId,
+            ]
+        );
+        $residentialNum = $this->clientRepository->count(
+            [
+                'type' => CompanyInterface::TYPE_RESIDENTIAL,
+                'brand' => $brandId,
+            ]
+        );
+        $retailNum = $this->clientRepository->count(
+            [
+                'type' => CompanyInterface::TYPE_RETAIL,
+                'brand' => $brandId,
+            ]
+        );
+        $wholesaleNum = $this->clientRepository->count(
+            [
+                'type' => CompanyInterface::TYPE_WHOLESALE,
+                'brand' => $brandId,
+            ]
+        );
+
         $productName = $this->productNameResolver->execute(
             $hostname,
             WebPortalInterface::URLTYPE_BRAND
@@ -66,6 +92,10 @@ class GetDashboard
             $clientNum,
             $ddiNum,
             $carrierNum,
+            $vpbxNum,
+            $residentialNum,
+            $retailNum,
+            $wholesaleNum,
             $productName
         );
     }
