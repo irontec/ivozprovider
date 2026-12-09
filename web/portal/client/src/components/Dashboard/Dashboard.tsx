@@ -1,28 +1,30 @@
 import {
-  CircleChart,
-  CircleProps,
-} from '@irontec/ivoz-ui/components/Dashboard/CircleChart';
+  DashboardGrid,
+  DocumentationLink,
+  InfoList,
+  KpiCard,
+  Panel,
+  TablePanel,
+  usePolledGet,
+} from '@irontec/ivoz-ui/components/Dashboard/widgets';
 import useCancelToken from '@irontec/ivoz-ui/hooks/useCancelToken';
 import _ from '@irontec/ivoz-ui/services/translations/translate';
-import { styled, Tooltip } from '@mui/material';
 import { useEffect, useState } from 'react';
-import { useStoreActions } from 'store';
+import { useStoreActions, useStoreState } from 'store';
 
 import { ActiveCalls, DashboardData } from './@types';
-import { CardsAmountFactory } from './cards/CardsAmountFactory';
-import { TableFactory } from './tables/TableFactory';
-import { TitleDescription } from './TitleDescription';
+import ChannelUsagePanel from './ChannelUsagePanel';
+import { residential, retail, vpbx, wholesale } from './variants';
 
-export interface DashboardProps {
-  className?: string;
-}
+const NO_ACTIVE_CALLS: ActiveCalls = { total: 0, inbound: 0, outbound: 0 };
 
-const Dashboard = (props: DashboardProps) => {
-  const { className } = props;
+const Dashboard = (): JSX.Element | null => {
   const [data, setData] = useState<DashboardData | null>(null);
-  const [activeCalls, setActiveCalls] = useState<ActiveCalls | null>(null);
   const apiGet = useStoreActions((store) => store.api.get);
+  const aboutMe = useStoreState((state) => state.clientSession.aboutMe.profile);
   const [, cancelToken] = useCancelToken();
+  const activeCalls =
+    usePolledGet<ActiveCalls>('/my/active_calls') ?? NO_ACTIVE_CALLS;
 
   useEffect(() => {
     apiGet({
@@ -33,143 +35,69 @@ const Dashboard = (props: DashboardProps) => {
         setData(response as DashboardData);
       },
     });
-
-    apiGet({
-      path: '/my/active_calls',
-      params: {},
-      cancelToken: cancelToken,
-      successCallback: async (response) => {
-        setActiveCalls(response as ActiveCalls);
-      },
-    });
   }, [apiGet, cancelToken]);
 
-  if (!data || !activeCalls) {
+  if (!data || !aboutMe) {
     return null;
   }
 
-  const circleActiveCallsData = (props: ActiveCalls): CircleProps => {
-    const { inbound, outbound, total } = props;
-
-    const inboundPercentage = (inbound / total) * 100;
-    const outboundPercentage = (outbound / total) * 100;
-
-    const circleProps: CircleProps = { data: [] };
-
-    if (inboundPercentage) {
-      circleProps.data.push({
-        key: 'inbound',
-        color: '#dad9bb',
-        percentage: `${inboundPercentage}%`,
-      });
+  const variant = (() => {
+    if (aboutMe.wholesale) {
+      return wholesale;
+    }
+    if (aboutMe.residential) {
+      return residential;
+    }
+    if (aboutMe.retail) {
+      return retail;
     }
 
-    if (outboundPercentage) {
-      circleProps.data.push({
-        key: 'outbound',
-        color: '#89b58a',
-        percentage: `${outboundPercentage}%`,
-      });
+    if (aboutMe.vpbx) {
+      return vpbx;
     }
 
-    return circleProps;
-  };
+    return null;
+  })();
 
-  const circleProps: CircleProps = circleActiveCallsData(activeCalls);
+  if (!variant) {
+    return null;
+  }
+
+  const { kpis, latest, documentation } = variant(data, activeCalls);
 
   return (
-    <section className={className}>
-      <div className='card welcome'>
-        <div className='card-container'>
-          <TitleDescription productName={data.productName} />
-          <img src='assets/img/dashboard-welcome.svg' />
-        </div>
-      </div>
-      <div className='card activity'>
-        <div className='title'>{_('Client information')}</div>
-
-        <div className='content'>
-          <div className='row'>
-            <div className='time'>{_('Name')}</div>
-            <div className='value'>{data.client?.name}</div>
-          </div>
-          <div className='row'>
-            <div className='time'>{_('NIF')}</div>
-            <div className='value'>{data.client?.nif}</div>
-          </div>
-          <div className='row'>
-            <div className='time'>{_('Postal code')}</div>
-            <div className='value'>{data.client?.postalCode}</div>
-          </div>
-          <div className='row'>
-            <div className='time'>{_('Domain Users')}</div>
-            <div className='value'>{data.client?.domainUsers}</div>
-          </div>
-          <div className='row'>
-            <div className='time'>{_('Max calls')}</div>
-            <div className='value'>{data.client?.maxCalls}</div>
-          </div>
-        </div>
-      </div>
-      <CardsAmountFactory activeCalls={activeCalls} data={data} />
-
-      <div className='card licenses'>
-        <div className='title'>{_('Active call', { count: 2 })}</div>
-
-        <div className='radial'>
-          <CircleChart {...circleProps} />
-          <div className='data'>
-            <div className='total'>{_('Total')}</div>
-            <div className='number'>{activeCalls?.total}</div>
-          </div>
-        </div>
-
-        <div className='legend'>
-          <div className='label'>
-            <Tooltip
-              title={`${activeCalls.outbound} outbound(s)`}
-              placement='bottom-start'
-              enterTouchDelay={0}
-            >
-              <div
-                className='color'
-                style={{ backgroundColor: '#89b58a' }}
-              ></div>
-            </Tooltip>
-            <div className='text'>{_('Outbound')}</div>
-          </div>
-
-          <div className='label'>
-            <Tooltip
-              title={`${activeCalls.inbound} inbound(s)`}
-              placement='bottom-start'
-              enterTouchDelay={0}
-            >
-              <div
-                className='color'
-                style={{ backgroundColor: '#dad9bb' }}
-              ></div>
-            </Tooltip>
-            <div className='text'>{_('Inbound')}</div>
-          </div>
-        </div>
-      </div>
-      <div className='card last'>
-        <TableFactory data={data} />
-      </div>
-    </section>
+    <DashboardGrid>
+      {kpis.map((kpi) => (
+        <KpiCard key={kpi.testId} {...kpi} span={12 / kpis.length} />
+      ))}
+      <ChannelUsagePanel />
+      <TablePanel {...latest} span={8} testId='latest' />
+      <Panel title={_('Client information')} span={4} testId='information'>
+        <InfoList
+          rows={[
+            { key: 'name', label: _('Name'), value: data.client?.name },
+            { key: 'nif', label: _('NIF'), value: data.client?.nif },
+            {
+              key: 'postalCode',
+              label: _('Postal code'),
+              value: data.client?.postalCode,
+            },
+            {
+              key: 'domainUsers',
+              label: _('Domain Users'),
+              value: data.client?.domainUsers,
+            },
+            {
+              key: 'maxCalls',
+              label: _('Max calls'),
+              value: data.client?.maxCalls,
+            },
+          ]}
+        />
+      </Panel>
+      <DocumentationLink href={documentation} />
+    </DashboardGrid>
   );
 };
 
-export default styled(Dashboard)(({ theme }) => {
-  return {
-    [theme.breakpoints.down('md')]: {
-      '& ul': {
-        paddingInlineStart: '20px',
-      },
-      '& ul li.submenu li': {
-        paddingInlineStart: '40px',
-      },
-    },
-  };
-});
+export default Dashboard;

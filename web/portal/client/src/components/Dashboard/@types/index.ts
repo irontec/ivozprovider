@@ -42,16 +42,9 @@ export interface DashboardData {
   userNum?: number;
   extensionNum?: number;
   ddiNum?: number;
-  activeCallsNum?: number;
   residentialDeviceNum?: number;
   voiceMailNum?: number;
   retailsAccountNum?: number;
-  productName?: string;
-}
-
-export interface CardFactoryProps {
-  activeCalls?: ActiveCalls;
-  data?: DashboardData;
 }
 
 export interface ActiveCalls {

@@ -5,61 +5,49 @@ describe('Dashboard', () => {
     cy.prepareGenericPactInterceptors('Dashobard');
     cy.before();
 
-    cy.get('.welcome .card-container div h3').should(
-      'contain',
-      'vPBX client portal'
-    );
+    cy.get('a.footnote')
+      .should('have.attr', 'href')
+      .and('include', '/client/vpbx/');
   });
 
   it('contains Client Information', () => {
-    cy.get('.activity .title').should('contain', 'Client information');
+    cy.get('[data-testid=information] .title').should(
+      'contain',
+      'Client information'
+    );
 
     Object.values(DashboardItem.body.client).forEach((value, index) => {
-      cy.get('div.row')
+      cy.get('[data-testid=information] .row .value')
         .eq(index)
-        .within(() => {
-          cy.get('div').eq(1).should('have.text', value);
-        });
+        .should('have.text', value);
     });
   });
 
   it('can go to users', () => {
-    cy.get('div.card.amount')
-      .eq(0)
-      .within(() => {
-        cy.get('a').click();
-      });
+    cy.get('[data-testid=kpi-users] a').click();
 
     cy.contains('Users');
   });
 
   it('can go to extensions', () => {
-    cy.get('div.card.amount')
-      .eq(1)
-      .within(() => {
-        cy.get('a').click();
-      });
+    cy.get('[data-testid=kpi-extensions] a').click();
 
     cy.contains('Extensions');
   });
 
   it('can go to ddis', () => {
-    cy.get('div.card.amount')
-      .eq(2)
-      .within(() => {
-        cy.get('a').click();
-      });
+    cy.get('[data-testid=kpi-ddis] a').click();
 
     cy.contains('DDIs');
   });
 
   it('contains last added users', () => {
-    cy.get('.last .header .title').should('contain', 'Last added users');
+    cy.get('[data-testid=latest] .title').should('contain', 'Last added users');
 
     // Check the table headers
     const tableHead = ['Name', 'Last Name', 'Extension', 'Outgoing DDI'];
     tableHead.forEach((th, index) => {
-      cy.get('div.card.last div.table table thead th')
+      cy.get('[data-testid=latest] table thead th')
         .eq(index)
         .should('contain.text', th);
     });
@@ -68,14 +56,31 @@ describe('Dashboard', () => {
 
     latestUsers.forEach((user, index) => {
       // Check the table body for specific row contents
-      cy.get('div.card.last div.table table tbody tr')
+      cy.get('[data-testid=latest] table tbody tr')
         .eq(index) // First row
         .within(() => {
-          cy.get('th').should('contain.text', user.name);
-          cy.get('td').eq(0).should('contain.text', user.lastName);
-          cy.get('td').eq(1).should('contain.text', user.extension);
-          cy.get('td').eq(2).should('contain.text', user.outgoingDdi);
+          cy.get('td').eq(0).should('contain.text', user.name);
+          cy.get('td').eq(1).should('contain.text', user.lastName);
+          cy.get('td').eq(2).should('contain.text', user.extension);
+          cy.get('td').eq(3).should('contain.text', user.outgoingDdi);
         });
     });
+  });
+
+  it('shows the direction of the active calls', () => {
+    cy.get('[data-testid=kpi-active-calls]').should(
+      'contain',
+      '1 outbound · 1 inbound'
+    );
+  });
+
+  it('shows the channel usage', () => {
+    cy.get('[data-testid=channel-usage] .title').should(
+      'contain',
+      'Channel usage, last 24 hours'
+    );
+    cy.get('[data-testid=channel-usage]')
+      .should('contain', 'Max usage')
+      .and('not.contain', '[object Object]');
   });
 });
