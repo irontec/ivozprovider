@@ -46,7 +46,7 @@ Depends: debconf, po-debconf,
     ivozprovider-kamailio-trunks (=${binary:Version}),
     ivozprovider-recordings (=${binary:Version}),
     ivozprovider-router (=${binary:Version}),
-    ivozprovider-rtpengine
+    ivozprovider-rtpengine (>= 4.9~26.0.30~)
 Homepage: http://www.irontec.com
 Description: IVOZ Provider - Virtual standalone package
  .
@@ -161,7 +161,7 @@ Depends: ivozprovider-profile-common (=${binary:Version}),
         ivozprovider-cgrates,
         ivozprovider-cgrates-tools,
         ivozprovider-cgrates-config (=${binary:Version}),
-        ivozprovider-rtpengine
+        ivozprovider-rtpengine (>= 4.9~26.0.30~)
 Homepage: http://www.irontec.com
 Description: IVOZ Provider - Profile files for a Proxy Systems
  .
