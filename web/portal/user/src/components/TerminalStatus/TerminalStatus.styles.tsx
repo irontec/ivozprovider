@@ -1,5 +1,4 @@
 import styled from '@emotion/styled';
-import { MenuItem } from '@mui/material';
 
 const ContainerStatus = styled('div')(() => {
   return {
@@ -33,35 +32,17 @@ const StyledHorizontalLine = styled('p')(() => {
   };
 });
 
-const StatusMenuItem = styled(MenuItem)(() => {
+const StatusItem = styled('li')(() => {
   return {
-    cursor: 'default',
-    display: 'flex',
-    padding: '0px',
-    pointerEvents: 'none',
+    listStyle: 'none',
     opacity: '0.8',
-  };
-});
-
-const Logo = styled('div')(() => {
-  return {
-    '& img': {
-      border: '3px solid #fff',
-      width: '120px',
-      height: '120px',
-      overflow: 'hidden',
-      backgroundColor: '#fff',
-      backgroundSize: 'contain',
-      backgroundRepeat: 'no-repeat',
-      backgroundPosition: 'center',
-      borderRadius: '50%',
+    '& .dot-anchor': {
+      display: 'inline-block',
+      width: '10px',
+      height: '10px',
+      marginLeft: '5px',
     },
   };
 });
-export {
-  ContainerStatus,
-  Logo,
-  StatusMenuItem,
-  StyledCompanyName,
-  StyledHorizontalLine,
-};
+
+export { ContainerStatus, StatusItem, StyledCompanyName, StyledHorizontalLine };
