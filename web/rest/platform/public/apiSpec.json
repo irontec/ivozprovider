@@ -17128,6 +17128,22 @@
                     "description": "",
                     "type": "integer"
                 },
+                "vpbxNumber": {
+                    "description": "",
+                    "type": "integer"
+                },
+                "residentialNumber": {
+                    "description": "",
+                    "type": "integer"
+                },
+                "retailNumber": {
+                    "description": "",
+                    "type": "integer"
+                },
+                "wholesaleNumber": {
+                    "description": "",
+                    "type": "integer"
+                },
                 "productName": {
                     "description": "",
                     "type": "string"
