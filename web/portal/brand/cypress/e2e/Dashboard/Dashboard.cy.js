@@ -5,64 +5,70 @@ describe('Dashboard', () => {
     cy.prepareGenericPactInterceptors('Dashobard');
     cy.before();
 
-    cy.get('.welcome .card-container div h3').should(
-      'contain',
-      'brand administrator portal'
-    );
+    cy.get('a.footnote')
+      .should('have.attr', 'href')
+      .and('include', 'administration_portal/brand');
   });
 
-  it('contains Client Information', () => {
-    cy.get('.activity .title').should('contain', 'Brand information');
+  it('contains Brand information', () => {
+    cy.get('[data-testid=information] .title').should(
+      'contain',
+      'Brand information'
+    );
 
-    Object.values(DashboardItem.body.brand).forEach((value, index) => {
-      cy.get('div.row')
+    const { name, nif, postalCode, sipDomain, maxCalls } =
+      DashboardItem.body.brand;
+
+    [name, nif, postalCode, sipDomain, maxCalls].forEach((value, index) => {
+      cy.get('[data-testid=information] .row .value')
         .eq(index)
-        .within(() => {
-          cy.get('div').eq(1).should('have.text', value);
-        });
+        .should('have.text', value);
     });
   });
 
   it('can go to ddis', () => {
-    cy.get('div.card.amount')
-      .eq(1)
-      .within(() => {
-        cy.get('a').click();
-      });
+    cy.get('[data-testid=kpi-ddis] .footer a').click();
 
     cy.contains('DDIs');
   });
 
   it('can go to carriers', () => {
-    cy.get('div.card.amount')
-      .eq(2)
-      .within(() => {
-        cy.get('a').click();
-      });
+    cy.get('[data-testid=kpi-carriers] .footer a').click();
 
     cy.contains('Carriers');
   });
 
-  it('contains last added clients', () => {
-    cy.get('.last .header .title').should('contain', 'Last added clients');
+  it('shows the registered devices', () => {
+    cy.get('[data-testid=devices] .center')
+      .should('contain', '4')
+      .and('contain', 'of 14');
+  });
+
+  it('counts clients by type', () => {
+    cy.get('[data-testid=clients-by-type] .column').should('have.length', 4);
+  });
+
+  it('contains Last added clients', () => {
+    cy.get('[data-testid=latest] .title').should(
+      'contain',
+      'Last added clients'
+    );
 
     const tableHead = ['Name', 'Type', 'SIP domain', 'Max calls'];
     tableHead.forEach((th, index) => {
-      cy.get('div.card.last div.table table thead th')
+      cy.get('[data-testid=latest] thead th')
         .eq(index)
         .should('contain.text', th);
     });
 
-    const recentActivity = DashboardItem.body.recentActivity;
-
-    recentActivity.forEach((activity, index) => {
-      cy.get('div.card.last div.table table tbody tr')
+    DashboardItem.body.recentActivity.forEach((row, index) => {
+      cy.get('[data-testid=latest] tbody tr')
         .eq(index)
         .within(() => {
-          cy.get('th').should('contain.text', activity.name);
-          cy.get('td').eq(0).should('contain.text', activity.type);
-          cy.get('td').eq(1).should('contain.text', activity.domainUsers);
-          cy.get('td').eq(2).should('contain.text', activity.maxCalls);
+          cy.get('td').eq(0).should('contain.text', row.name);
+          cy.get('td').eq(1).should('contain.text', row.type);
+          cy.get('td').eq(2).should('contain.text', row.domainUsers);
+          cy.get('td').eq(3).should('contain.text', row.maxCalls);
         });
     });
   });

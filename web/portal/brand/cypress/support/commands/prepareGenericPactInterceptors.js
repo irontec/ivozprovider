@@ -4,6 +4,7 @@ import UsersAddressesCollection from '../../fixtures/Kam/UsersAddresses/getColle
 import ActiveCallsItem from '../../fixtures/My/ActiveCalls/getActiveCalls.json';
 import DashboardItem from '../../fixtures/My/Dashboard/getDashboard.json';
 import ProfileItem from '../../fixtures/My/Profile/getProfile.json';
+import RegistrationSummaryItem from '../../fixtures/My/RegistrationSummary/getRegistrationSummary.json';
 import ThemeItem from '../../fixtures/My/Theme/getTheme.json';
 import AdministratorCollection from '../../fixtures/Provider/Administrator/getCollection.json';
 import AdministratorRelPublicEntitiesCollection from '../../fixtures/Provider/AdministratorRelPublicEntities/getCollection.json';
@@ -215,6 +216,10 @@ Cypress.Commands.add(
     cy.intercept('GET', '**/api/brand/my/dashboard', { ...DashboardItem }).as(
       'getMyDashboard'
     );
+    cy.intercept('GET', '**/api/brand/my/registration_summary', {
+      ...RegistrationSummaryItem,
+    }).as('getRegistrationSummary');
+
     cy.intercept('GET', '**/api/brand/my/active_calls', {
       ...ActiveCallsItem,
     }).as('getMyActiveCalls');
