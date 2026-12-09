@@ -43,6 +43,12 @@ Feature: Retrieve dashboard
           "brandNumber": 3,
           "clientNumber": 7,
           "userNumber": 4,
+          "clientsByType": {
+              "vpbx": 3,
+              "residential": 1,
+              "retail": 1,
+              "wholesale": 2
+          },
           "productName": "Platform text"
       }
       """

@@ -7,6 +7,7 @@ use Ivoz\Provider\Domain\Model\Brand\BrandRepository;
 use Ivoz\Provider\Domain\Model\Company\CompanyRepository;
 use Ivoz\Provider\Domain\Model\User\UserRepository;
 use Model\Dashboard\Dashboard;
+use Model\Dashboard\DashboardClientTypes;
 use Model\Dashboard\DashboardAdmin;
 use Model\Dashboard\DashboardBrand;
 use Ivoz\Provider\Application\Service\WebPortal\ProductNameResolver;
@@ -37,6 +38,10 @@ class GetDashboard
         $clientNum = $this->clientRepository->count([]);
         $userNum = $this->userRepository->count([]);
 
+        $clientsByType = DashboardClientTypes::fromCount(
+            $this->clientRepository->countByType()
+        );
+
         $productName = $this->productNameResolver->execute(
             $hostname,
             WebPortalInterface::URLTYPE_GOD
@@ -48,6 +53,7 @@ class GetDashboard
             $brandNum,
             $clientNum,
             $userNum,
+            $clientsByType,
             $productName
         );
     }
