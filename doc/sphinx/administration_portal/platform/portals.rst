@@ -12,3 +12,5 @@ This section allows configuration of platform portals that will be used by :ref:
     - URLs MUST not end with slash /
 
 Each URL can also configure a logo and a theme per URL.
+
+The **Name** is shown in the top bar of the portal. If it is empty, nothing is shown.

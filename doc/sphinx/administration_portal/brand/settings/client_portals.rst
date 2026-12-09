@@ -17,3 +17,5 @@ This section allows configuration of client portals:
 
 Each URL can also configure a logo per URL, a theme and a phrase to use as
 the title of the portal allowing creation of corporate portals per client.
+
+The **Name** is shown in the top bar of the portal. If it is empty, nothing is shown.
