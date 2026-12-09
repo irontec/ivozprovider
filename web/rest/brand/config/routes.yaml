@@ -45,6 +45,14 @@ get_my_dasboard_client:
     _api_item_operation_name: 'get_my_dasboard_client'
 
 # required for IRI generation
+get_my_dasboard_client_types:
+  path: '/my/dashboard_client_types'
+  methods: []
+  defaults:
+    _api_resource_class: 'Model\Dashboard\DashboardClientTypes'
+    _api_item_operation_name: 'get_my_dasboard_client_types'
+
+# required for IRI generation
 get_my_dasboard_brand:
   path: '/my/dashboard_brand'
   methods: []

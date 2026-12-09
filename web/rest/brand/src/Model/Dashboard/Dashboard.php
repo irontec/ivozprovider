@@ -46,6 +46,15 @@ class Dashboard
     protected $carrierNum;
 
     /**
+     * @var DashboardClientTypes
+     * @AttributeDefinition(
+     *     type="object",
+     *     class="Model\Dashboard\DashboardClientTypes"
+     * )
+     */
+    protected $clientsByType;
+
+    /**
      * @var string
      * @AttributeDefinition(type="string")
      */
@@ -60,6 +69,7 @@ class Dashboard
         int $clientNum,
         int $ddiNum,
         int $carrierNum,
+        DashboardClientTypes $clientsByType,
         string $productName = 'Ivoz Provider'
     ) {
         $this->brand = $brand;
@@ -67,6 +77,7 @@ class Dashboard
         $this->clientNum = $clientNum;
         $this->ddiNum = $ddiNum;
         $this->carrierNum = $carrierNum;
+        $this->clientsByType = $clientsByType;
         $this->productName = $productName;
     }
 
@@ -96,6 +107,11 @@ class Dashboard
     public function getCarrierNum(): int
     {
         return $this->carrierNum;
+    }
+
+    public function getClientsByType(): DashboardClientTypes
+    {
+        return $this->clientsByType;
     }
 
     public function getProductName(): string

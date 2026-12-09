@@ -46828,6 +46828,10 @@
                     "description": "",
                     "type": "integer"
                 },
+                "clientsByType": {
+                    "description": "",
+                    "$ref": "#/definitions/DashboardClientTypes"
+                },
                 "productName": {
                     "description": "",
                     "type": "string"
@@ -46879,6 +46883,27 @@
                     "type": "string"
                 },
                 "maxCalls": {
+                    "description": "",
+                    "type": "integer"
+                }
+            }
+        },
+        "DashboardClientTypes": {
+            "type": "object",
+            "properties": {
+                "vpbx": {
+                    "description": "",
+                    "type": "integer"
+                },
+                "residential": {
+                    "description": "",
+                    "type": "integer"
+                },
+                "retail": {
+                    "description": "",
+                    "type": "integer"
+                },
+                "wholesale": {
                     "description": "",
                     "type": "integer"
                 }

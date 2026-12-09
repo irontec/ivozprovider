@@ -7,6 +7,7 @@ use Ivoz\Provider\Domain\Model\Carrier\CarrierRepository;
 use Ivoz\Provider\Domain\Model\Company\CompanyRepository;
 use Ivoz\Provider\Domain\Model\Ddi\DdiRepository;
 use Model\Dashboard\Dashboard;
+use Model\Dashboard\DashboardClientTypes;
 use Model\Dashboard\DashboardBrand;
 use Model\Dashboard\DashboardClient;
 use Ivoz\Provider\Application\Service\WebPortal\ProductNameResolver;
@@ -55,6 +56,10 @@ class GetDashboard
             $brandId
         );
 
+        $clientsByType = DashboardClientTypes::fromCount(
+            $this->clientRepository->countByType($brandId)
+        );
+
         $productName = $this->productNameResolver->execute(
             $hostname,
             WebPortalInterface::URLTYPE_BRAND
@@ -66,6 +71,7 @@ class GetDashboard
             $clientNum,
             $ddiNum,
             $carrierNum,
+            $clientsByType,
             $productName
         );
     }
