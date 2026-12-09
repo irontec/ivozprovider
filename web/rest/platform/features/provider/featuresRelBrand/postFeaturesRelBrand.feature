@@ -21,7 +21,7 @@ Feature: Create features rel brands
       And the JSON should be equal to:
       """
       {
-          "id": 9,
+          "id": 10,
           "brand": 2,
           "feature": 1
       }

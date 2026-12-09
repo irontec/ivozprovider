@@ -8,6 +8,7 @@ export enum ClientFeatures {
   'invoices' = 'invoices',
   'operatorPanel' = 'operatorPanel',
   'webhooks' = 'webhooks',
+  'click2call' = 'click2call',
 }
 
 export enum ClientTypes {

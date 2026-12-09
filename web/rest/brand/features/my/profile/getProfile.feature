@@ -22,7 +22,8 @@ Feature: Retrieve active calls
               "conferences",
               "billing",
               "invoices",
-              "webhooks"
+              "webhooks",
+              "click2call"
           ]
       }
       """
@@ -448,7 +449,8 @@ Feature: Retrieve active calls
               "conferences",
               "billing",
               "invoices",
-              "webhooks"
+              "webhooks",
+              "click2call"
           ]
       }
       """

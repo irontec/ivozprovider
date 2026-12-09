@@ -29,6 +29,7 @@ const RetailFeatureSelectOptions: SelectOptionsType = ({
         ClientFeatures.operatorPanel,
         ClientFeatures.faxes,
         ClientFeatures.webhooks,
+        ClientFeatures.click2call,
         ClientTypes.residential,
         ClientTypes.retail,
         ClientTypes.vpbx,

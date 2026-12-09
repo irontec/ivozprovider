@@ -39,5 +39,11 @@ class CheckValidity extends AvoidEntityUpdatesAbstract implements FeaturesRelCom
         if ($webhookFeature && !$vpbxClient) {
             throw new \DomainException('Webhooks feature can only be assigned to vPBX clients');
         }
+
+        $click2callFeature = $featureIden === Feature::CLICK2CALL_IDEN;
+
+        if ($click2callFeature && !$vpbxClient) {
+            throw new \DomainException('Click2call feature can only be assigned to vPBX clients');
+        }
     }
 }

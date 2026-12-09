@@ -45,6 +45,10 @@ Feature: Retrieve features rel brand
           {
               "id": 8,
               "feature": 10
+          },
+          {
+              "id": 9,
+              "feature": 11
           }
       ]
       """

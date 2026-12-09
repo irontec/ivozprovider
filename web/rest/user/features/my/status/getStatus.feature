@@ -32,7 +32,8 @@ Feature: Retrieve status
               "faxes",
               "friends",
               "conferences",
-              "webhooks"
+              "webhooks",
+              "click2call"
           ]
       }
       """

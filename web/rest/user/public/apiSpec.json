@@ -1660,6 +1660,66 @@
                 ]
             }
         },
+        "/my/call": {
+            "post": {
+                "summary": "Click2call: rings the user terminal and, once answered, calls the destination",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "My"
+                ],
+                "parameters": [
+                    {
+                        "name": "call",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "destination"
+                            ],
+                            "properties": {
+                                "destination": {
+                                    "type": "string",
+                                    "description": "Number as the user would dial it from their terminal (not E.164): it goes through the numeric transformations of the user calls",
+                                    "maxLength": 32,
+                                    "pattern": "^[0-9+*]+$",
+                                    "example": "600123123"
+                                }
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Call queued by the application server. It does not mean it has been established",
+                        "schema": {
+                            "$ref": "#/definitions/Click2Call"
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid destination"
+                    },
+                    "403": {
+                        "description": "Click2call feature not enabled, or user without terminal or extension"
+                    },
+                    "502": {
+                        "description": "Proxy or application server error"
+                    },
+                    "503": {
+                        "description": "No application server known for the company yet"
+                    },
+                    "504": {
+                        "description": "Timeout before sending the call to the application server"
+                    }
+                },
+                "operationId": "post_my_callClick2CallCollection"
+            }
+        },
         "/my/call_forward_settings": {
             "post": {
                 "consumes": [
@@ -6094,6 +6154,15 @@
                 "totalDetours": {
                     "description": "",
                     "type": "integer"
+                }
+            }
+        },
+        "Click2Call": {
+            "type": "object",
+            "properties": {
+                "iden": {
+                    "description": "",
+                    "type": "string"
                 }
             }
         },

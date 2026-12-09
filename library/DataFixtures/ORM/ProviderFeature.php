@@ -121,6 +121,16 @@ class ProviderFeature extends Fixture
         $this->sanitizeEntityValues($item10);
         $manager->persist($item10);
 
+        $item11 = $this->createEntityInstance(Feature::class);
+        (function () use ($fixture) {
+            $this->setIden("click2call");
+            $this->name = new Name('en', 'es', 'ca', 'it', 'eu');
+        })->call($item11);
+
+        $this->addReference('_reference_ProviderFeature11', $item11);
+        $this->sanitizeEntityValues($item11);
+        $manager->persist($item11);
+
         $manager->flush();
     }
 }
