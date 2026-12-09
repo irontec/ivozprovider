@@ -6,7 +6,7 @@ import { useEffect, useMemo } from 'react';
 import { RouteObject, useRoutes } from 'react-router-dom';
 import { useStoreActions } from 'store';
 
-import Dashboard from '../components/Dashboard/Dashboard.styles';
+import Dashboard from '../components/Dashboard';
 import addCustomRoutes from './addCustomRoutes';
 import useEntityMap from './useEntityMap';
 
@@ -29,7 +29,10 @@ export default function AppRoutes(props: AppRoutesProps) {
   routes.push({
     path: baseUrl,
     element: (
-      <AppRouteContentWrapper loggedIn={true} routeMap={aclFilteredEntityMap}>
+      <AppRouteContentWrapper
+        loggedIn={true}
+        routeMap={aclFilteredEntityMap}
+      >
         <Dashboard />
       </AppRouteContentWrapper>
     ),
@@ -43,7 +46,10 @@ export default function AppRoutes(props: AppRoutesProps) {
     routes.push({
       path: baseUrl + route.path.substring(1),
       element: (
-        <AppRouteContentWrapper loggedIn={true} routeMap={aclFilteredEntityMap}>
+        <AppRouteContentWrapper
+          loggedIn={true}
+          routeMap={aclFilteredEntityMap}
+        >
           <RouteContent
             route={route}
             routeMap={aclFilteredEntityMap}
