@@ -5,70 +5,75 @@ describe('Dashboard', () => {
     cy.prepareGenericPactInterceptors('Dashobard');
     cy.before();
 
-    cy.get('.welcome .card-container').should(
-      'contain',
-      'global administrator portal'
-    );
+    cy.get('a.footnote')
+      .should('have.attr', 'href')
+      .and('include', 'administration_portal/platform');
   });
 
-  it('contains Client Information', () => {
-    cy.get('.activity .title').should('contain', 'Operator information');
+  it('contains Operator information', () => {
+    cy.get('[data-testid=information] .title').should(
+      'contain',
+      'Operator information'
+    );
 
     Object.values(DashboardItem.body.admin).forEach((value, index) => {
-      cy.get('div.row')
+      cy.get('[data-testid=information] .row .value')
         .eq(index)
-        .within(() => {
-          cy.get('div').eq(1).should('have.text', value);
-        });
+        .should('have.text', value);
     });
   });
 
   it('can go to brands', () => {
-    cy.get('div.card.amount')
-      .eq(0)
-      .within(() => {
-        cy.get('a').click();
-      });
+    cy.get('[data-testid=kpi-brands] .footer a').click();
 
     cy.contains('Brands');
   });
 
-  it('cannot go to clients', () => {
-    cy.get('div.card.amount')
-      .eq(1)
-      .within(() => {
-        cy.get('a').should('not.exist');
-      });
+  it('cannot go to clients nor users', () => {
+    cy.get('[data-testid=kpi-clients] a').should('not.exist');
+    cy.get('[data-testid=kpi-users] a').should('not.exist');
   });
 
-  it('cannot go to Users', () => {
-    cy.get('div.card.amount')
-      .eq(2)
-      .within(() => {
-        cy.get('a').should('not.exist');
-      });
+  it('shows the averages', () => {
+    const { brandNumber, clientNumber, userNumber } = DashboardItem.body;
+
+    cy.get('[data-testid=averages] .value')
+      .eq(0)
+      .should('have.text', String(Math.round(clientNumber / brandNumber)));
+    cy.get('[data-testid=averages] .value')
+      .eq(1)
+      .should('have.text', String(Math.round(userNumber / clientNumber)));
+  });
+
+  it('counts clients by type', () => {
+    cy.get('[data-testid=clients-by-type] .column')
+      .should('have.length', 4)
+      .first()
+      .should('contain', 'Virtual PBXs')
+      .and('contain', DashboardItem.body.clientsByType.vpbx);
   });
 
   it('contains Last added brands', () => {
-    cy.get('.last .header .title').should('contain', 'Last added brands');
+    cy.get('[data-testid=latest] .title').should(
+      'contain',
+      'Last added brands'
+    );
 
     const tableHead = ['Name', 'TIN', 'SIP domain', 'Max Calls'];
     tableHead.forEach((th, index) => {
-      cy.get('div.card.last div.table table thead th')
+      cy.get('[data-testid=latest] thead th')
         .eq(index)
         .should('contain.text', th);
     });
 
-    const recentActivity = DashboardItem.body.recentActivity;
-
-    recentActivity.forEach((activity, index) => {
-      cy.get('div.card.last div.table table tbody tr')
+    DashboardItem.body.recentActivity.forEach((row, index) => {
+      cy.get('[data-testid=latest] tbody tr')
         .eq(index)
         .within(() => {
-          cy.get('th').should('contain.text', activity.name);
-          cy.get('td').eq(0).should('contain.text', activity.nif);
-          cy.get('td').eq(1).should('contain.text', activity.sipDomain);
-          cy.get('td').eq(2).should('contain.text', activity.maxCalls);
+          cy.get('td').eq(0).should('contain.text', row.name);
+          cy.get('td').eq(1).should('contain.text', row.nif);
+          cy.get('td').eq(2).should('contain.text', row.sipDomain);
+          cy.get('td').eq(3).should('contain.text', row.maxCalls);
         });
     });
   });
