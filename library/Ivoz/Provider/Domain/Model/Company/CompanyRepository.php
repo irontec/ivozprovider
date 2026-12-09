@@ -81,6 +81,13 @@ interface CompanyRepository extends RepositoryInterface
     public function countByBrand(int $brandId): int;
 
     /**
+     * Types without any company are not present in the result
+     *
+     * @return array<string, int> number of companies indexed by type
+     */
+    public function countByType(?int $brandId = null): array;
+
+    /**
      * @return CompanyInterface[]
      */
     public function getLatestByBrandId(int $brandId, int $intemNum = 5): array;

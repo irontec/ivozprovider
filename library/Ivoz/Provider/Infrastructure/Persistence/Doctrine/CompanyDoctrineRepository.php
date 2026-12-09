@@ -338,6 +338,38 @@ class CompanyDoctrineRepository extends DoctrineRepository implements CompanyRep
     }
 
     /**
+     * @return array<string, int>
+     */
+    public function countByType(?int $brandId = null): array
+    {
+        $qb = $this->createQueryBuilder('self');
+        $expression = $qb->expr();
+
+        $qb
+            ->select('self.type, COUNT(self.id) as count')
+            ->groupBy('self.type');
+
+        if (!is_null($brandId)) {
+            $qb->where(
+                $expression->eq(
+                    'self.brand',
+                    $brandId
+                )
+            );
+        }
+
+        /** @var array<array{type: string, count: string|int}> $result */
+        $result = $qb
+            ->getQuery()
+            ->getScalarResult();
+
+        return array_map(
+            'intval',
+            array_column($result, 'count', 'type')
+        );
+    }
+
+    /**
      * @return CompanyInterface[]
      */
     public function getLatestByBrandId(int $brandId, int $intemNum = 5): array
