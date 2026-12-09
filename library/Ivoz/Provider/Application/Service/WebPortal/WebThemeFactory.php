@@ -47,7 +47,7 @@ class WebThemeFactory
                 $baseUrl
                 . '/'
                 . $api
-                . '/logo.svg';
+                . '/logo.png';
         } else {
             $publicLogoUrl =
                 $baseUrl
