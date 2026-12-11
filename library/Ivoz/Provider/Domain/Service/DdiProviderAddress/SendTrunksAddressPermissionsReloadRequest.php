@@ -14,6 +14,9 @@ class SendTrunksAddressPermissionsReloadRequest implements DdiProviderAddressLif
     ) {
     }
 
+    /**
+     * @return array<string, int>
+     */
     public static function getSubscribedEvents()
     {
         return [
