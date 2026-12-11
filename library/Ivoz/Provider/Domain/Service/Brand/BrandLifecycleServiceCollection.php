@@ -34,6 +34,11 @@ class BrandLifecycleServiceCollection implements LifecycleServiceCollectionInter
         [
             \Ivoz\Provider\Domain\Service\Domain\DeleteByBrand::class => 10,
         ],
+        "on_commit" =>
+        [
+            \Ivoz\Provider\Domain\Service\Brand\SendUsersDialplanReloadRequest::class => 100,
+            \Ivoz\Provider\Domain\Service\Brand\SendTrunksDialplanReloadRequest::class => 300,
+        ],
     ];
 
     protected function addService(string $event, LifecycleEventHandlerInterface|DomainEventSubscriberInterface $service): void
