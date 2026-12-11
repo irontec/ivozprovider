@@ -13,6 +13,7 @@ import _ from '@irontec/ivoz-ui/services/translations/translate';
 import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
 
 import AdministratorRelPublicEntity from '../AdministratorRelPublicEntity/AdministratorRelPublicEntity';
+import { StrongPassword } from '../ResidentialDevice/Field/Password';
 import Actions from './Action';
 import {
   AdministratorProperties,
@@ -59,7 +60,7 @@ const properties: AdministratorProperties = {
   },
   pass: {
     label: _('Password'),
-    format: 'password',
+    component: StrongPassword,
   },
   email: {
     label: _('Email'),

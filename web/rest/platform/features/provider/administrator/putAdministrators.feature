@@ -12,7 +12,7 @@ Feature: Update administrators
       """
       {
           "username": "newUserName",
-          "pass": "1234",
+          "pass": "Str0ng-Passw0rd",
           "email": "modified@example.com",
           "active": false,
           "restricted": true,
@@ -57,3 +57,24 @@ Feature: Update administrators
       }
       """
      Then the response status code should be 404
+
+  @createSchema
+  Scenario: Reject a weak password on update
+    Given I add Authorization header
+     When I add "Content-Type" header equal to "application/json"
+      And I add "Accept" header equal to "application/json"
+      And I send a "PUT" request to "/administrators/1" with body:
+      """
+      {
+          "pass": "weakpassword"
+      }
+      """
+     Then the response status code should be 400
+      And the response should be in JSON
+      And the header "Content-Type" should be equal to "application/problem+json; charset=utf-8"
+      And the exception should match:
+      """
+      {
+        "detail": "Password must have: an uppercase letter, a number, a symbol"
+      }
+      """

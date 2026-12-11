@@ -2477,16 +2477,16 @@
         },
         {
             "name": "irontec/ivoz-api",
-            "version": "5.8",
+            "version": "5.10",
             "source": {
                 "type": "git",
                 "url": "https://github.com/irontec/ivoz-api.git",
-                "reference": "f0d6dff3b09ba01f575bf67d06c1c8ec0ccdc5c2"
+                "reference": "0ad09cd325b7d0900e027d35107ab6a1d4629269"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/irontec/ivoz-api/zipball/f0d6dff3b09ba01f575bf67d06c1c8ec0ccdc5c2",
-                "reference": "f0d6dff3b09ba01f575bf67d06c1c8ec0ccdc5c2",
+                "url": "https://api.github.com/repos/irontec/ivoz-api/zipball/0ad09cd325b7d0900e027d35107ab6a1d4629269",
+                "reference": "0ad09cd325b7d0900e027d35107ab6a1d4629269",
                 "shasum": ""
             },
             "require": {
@@ -2551,9 +2551,9 @@
             "description": "Api library built on api-platform for ivozprovider",
             "support": {
                 "issues": "https://github.com/irontec/ivoz-api/issues",
-                "source": "https://github.com/irontec/ivoz-api/tree/5.8"
+                "source": "https://github.com/irontec/ivoz-api/tree/5.10"
             },
-            "time": "2026-09-14T06:48:16+00:00"
+            "time": "2026-12-02T11:51:46+00:00"
         },
         {
             "name": "irontec/ivoz-api-bundle",
