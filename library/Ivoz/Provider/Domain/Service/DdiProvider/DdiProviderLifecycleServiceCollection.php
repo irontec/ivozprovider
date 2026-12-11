@@ -24,6 +24,7 @@ class DdiProviderLifecycleServiceCollection implements LifecycleServiceCollectio
         "on_commit" =>
         [
             \Ivoz\Provider\Domain\Service\DdiProvider\SendTrunksAddressPermissionsReloadRequest::class => 200,
+            \Ivoz\Provider\Domain\Service\DdiProvider\SendTrunksUacRegReloadRequest::class => 200,
         ],
     ];
 
