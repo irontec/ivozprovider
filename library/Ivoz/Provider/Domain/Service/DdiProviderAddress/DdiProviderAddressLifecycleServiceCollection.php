@@ -21,6 +21,10 @@ class DdiProviderAddressLifecycleServiceCollection implements LifecycleServiceCo
         [
             \Ivoz\Kam\Domain\Service\TrunksAddress\UpdateByDdiProviderAddress::class => 200,
         ],
+        "on_commit" =>
+        [
+            \Ivoz\Provider\Domain\Service\DdiProviderAddress\SendTrunksAddressPermissionsReloadRequest::class => 200,
+        ],
     ];
 
     protected function addService(string $event, LifecycleEventHandlerInterface|DomainEventSubscriberInterface $service): void
