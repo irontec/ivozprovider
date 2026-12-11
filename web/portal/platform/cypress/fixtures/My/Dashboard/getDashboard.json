@@ -31,7 +31,13 @@
         ],
         "brandNumber": 3,
         "clientNumber": 6,
-        "userNumber": 3
+        "userNumber": 3,
+        "clientsByType": {
+            "vpbx": 3,
+            "residential": 1,
+            "retail": 1,
+            "wholesale": 1
+        }
     },
     "headers": {
         "content-type": "application/json; charset=utf-8"

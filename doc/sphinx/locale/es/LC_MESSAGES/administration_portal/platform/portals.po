@@ -39,3 +39,10 @@ msgstr "Las URLs NO DEBEN terminar con una barra /"
 msgid "Each URL can also configure a logo and a theme per URL."
 msgstr "Cada URL también puede configurar un logo y un tema por URL."
 
+#: ../../administration_portal/platform/portals.rst:16
+msgid ""
+"The **Name** is shown in the top bar of the portal. If it is empty, nothing is "
+"shown."
+msgstr ""
+"El **Nombre** se muestra en la barra superior del portal. Si está vacío, no "
+"se muestra nada."

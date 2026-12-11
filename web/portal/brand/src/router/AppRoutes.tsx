@@ -28,7 +28,10 @@ export default function AppRoutes(props: AppRoutesProps) {
   routes.push({
     path: baseUrl,
     element: (
-      <AppRouteContentWrapper loggedIn={true} routeMap={aclFilteredEntityMap}>
+      <AppRouteContentWrapper
+        loggedIn={true}
+        routeMap={aclFilteredEntityMap}
+      >
         <Dashboard />
       </AppRouteContentWrapper>
     ),
@@ -42,7 +45,10 @@ export default function AppRoutes(props: AppRoutesProps) {
     routes.push({
       path: baseUrl + route.path.substring(1),
       element: (
-        <AppRouteContentWrapper loggedIn={true} routeMap={aclFilteredEntityMap}>
+        <AppRouteContentWrapper
+          loggedIn={true}
+          routeMap={aclFilteredEntityMap}
+        >
           <RouteContent
             route={route}
             routeMap={aclFilteredEntityMap}

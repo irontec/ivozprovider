@@ -51,3 +51,10 @@ msgstr ""
 "como título del portal, permitiendo la creación de portales corporativos por "
 "cliente."
 
+#: ../../administration_portal/brand/settings/client_portals.rst:21
+msgid ""
+"The **Name** is shown in the top bar of the portal. If it is empty, nothing is "
+"shown."
+msgstr ""
+"El **Nombre** se muestra en la barra superior del portal. Si está vacío, no "
+"se muestra nada."

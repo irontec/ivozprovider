@@ -29,6 +29,7 @@ class CompanyRepositoryTest extends KernelTestCase
         $this->it_finds_companyIds_by_admin_corporation();
         $this->it_counts_companies();
         $this->it_counts_companies_by_brand();
+        $this->it_counts_companies_by_type();
         $this->it_finds_latest_companies();
     }
 
@@ -202,6 +203,30 @@ class CompanyRepositoryTest extends KernelTestCase
         $this->assertEquals(
             6,
             $count
+        );
+    }
+
+    public function it_counts_companies_by_type()
+    {
+        /** @var CompanyRepository $repository */
+        $repository = $this
+            ->em
+            ->getRepository(Company::class);
+
+        $this->assertEquals(
+            $repository->count([]),
+            array_sum($repository->countByType())
+        );
+
+        $countByBrand = $repository->countByType(1);
+
+        $this->assertEquals(
+            $repository->countByBrand(1),
+            array_sum($countByBrand)
+        );
+        $this->assertArrayHasKey(
+            CompanyInterface::TYPE_VPBX,
+            $countByBrand
         );
     }
 

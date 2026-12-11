@@ -103,6 +103,10 @@ Model\Dashboard\DashboardBrand:
   itemOperations: []
   collectionOperations: []
 
+Model\Dashboard\DashboardClientTypes:
+  itemOperations: []
+  collectionOperations: []
+
 Model\Dashboard\Dashboard:
   itemOperations:
     get_my_dasboard:

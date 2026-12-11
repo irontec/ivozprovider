@@ -1,71 +1,38 @@
 import {
-  CircleChart,
-  CircleProps,
-} from '@irontec/ivoz-ui/components/Dashboard/CircleChart';
-import { LightButton } from '@irontec/ivoz-ui/components/shared/Button/Button.styles';
+  BarChart,
+  dashboardColors,
+  DashboardGrid,
+  DocumentationLink,
+  DonutChart,
+  InfoList,
+  KpiCard,
+  Panel,
+  TablePanel,
+  usePolledGet,
+} from '@irontec/ivoz-ui/components/Dashboard/widgets';
 import useCancelToken from '@irontec/ivoz-ui/hooks/useCancelToken';
 import _ from '@irontec/ivoz-ui/services/translations/translate';
-import {
-  Paper,
-  styled,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Tooltip,
-} from '@mui/material';
+import DialpadIcon from '@mui/icons-material/Dialpad';
+import PhoneInTalkIcon from '@mui/icons-material/PhoneInTalk';
+import RouteIcon from '@mui/icons-material/Route';
+import WorkIcon from '@mui/icons-material/Work';
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { useStoreActions } from 'store';
+import { useStoreActions, useStoreState } from 'store';
 
-import DialpadIcon from './DialpadIcon';
-import IconUsersDashboard from './IconUsers';
-import SuiteCaseIcon from './SuitCaseIcon';
+import { ActiveCalls, DashboardData, RegistrationSummary } from './@types';
 
-export interface DashboardProps {
-  className?: string;
-}
+const [PRIMARY, SECONDARY] = dashboardColors;
 
-interface DashboardBrand {
-  id: number;
-  maxCalls: string;
-  name: string;
-  nif: string;
-  postalCode: string;
-  sipDomain: string;
-}
+const NO_ACTIVE_CALLS: ActiveCalls = { total: 0, inbound: 0, outbound: 0 };
 
-interface DashboardRecentActivity {
-  domainUsers: string;
-  maxCalls: number;
-  name: string;
-  type: string;
-}
-
-interface DashboardData {
-  brand: DashboardBrand;
-  recentActivity: DashboardRecentActivity[];
-  carrierNum: number;
-  clientNum: number;
-  ddiNum: number;
-  productName: string;
-}
-
-interface ActiveCalls {
-  inbound: number;
-  outbound: number;
-  total: number;
-}
-
-const Dashboard = (props: DashboardProps) => {
-  const { className } = props;
-
+const Dashboard = (): JSX.Element | null => {
   const [data, setData] = useState<DashboardData | null>(null);
-  const [activeCalls, setActiveCalls] = useState<ActiveCalls | null>(null);
   const apiGet = useStoreActions((store) => store.api.get);
+  const aboutMe = useStoreState((state) => state.clientSession.aboutMe.profile);
   const [, cancelToken] = useCancelToken();
+  const activeCalls =
+    usePolledGet<ActiveCalls>('/my/active_calls') ?? NO_ACTIVE_CALLS;
+  const devices = usePolledGet<RegistrationSummary>('/my/registration_summary');
 
   useEffect(() => {
     apiGet({
@@ -76,241 +43,119 @@ const Dashboard = (props: DashboardProps) => {
         setData(response as DashboardData);
       },
     });
-
-    apiGet({
-      path: '/my/active_calls',
-      params: {},
-      cancelToken: cancelToken,
-      successCallback: async (response) => {
-        setActiveCalls(response as ActiveCalls);
-      },
-    });
   }, [apiGet, cancelToken]);
 
-  if (!data || !activeCalls) {
+  if (!data || !aboutMe) {
     return null;
   }
 
-  const circleActiveCallsData = (props: ActiveCalls): CircleProps => {
-    const { inbound, outbound, total } = props;
+  const { brand, clientsByType } = data;
 
-    const inboundPercentage = (inbound / total) * 100;
-    const outboundPercentage = (outbound / total) * 100;
-
-    const circleProps: CircleProps = { data: [] };
-
-    if (inboundPercentage) {
-      circleProps.data.push({
-        key: 'inbound',
-        color: '#dad9bb',
-        percentage: `${inboundPercentage}%`,
-      });
-    }
-
-    if (outboundPercentage) {
-      circleProps.data.push({
-        key: 'outbound',
-        color: '#89b58a',
-        percentage: `${outboundPercentage}%`,
-      });
-    }
-
-    return circleProps;
-  };
-
-  const circleProps: CircleProps = circleActiveCallsData(activeCalls);
+  const clientTypes = [
+    { key: 'vpbx' as const, label: _('Virtual PBX', { count: 2 }) },
+    { key: 'residential' as const, label: _('Residential', { count: 2 }) },
+    { key: 'retail' as const, label: _('Retail', { count: 2 }) },
+    { key: 'wholesale' as const, label: _('Wholesale', { count: 2 }) },
+  ]
+    // Types the brand does not offer are only listed if some client has them
+    .filter(({ key }) => clientsByType[key] || aboutMe.features.includes(key))
+    .map((type) => ({ ...type, value: clientsByType[type.key] }));
 
   return (
-    <section className={className}>
-      <div className='card welcome'>
-        <div className='card-container'>
-          <div>
-            <h3>
-              {_(
-                'Welcome to <br />{{productName}} brand administrator portal',
-                { productName: data.productName }
-              )}
-            </h3>
-            <p>
-              {_('In this portal you can add clients, carriers and much more.')}
-            </p>
-            <a href='/doc/en/administration_portal/brand/index.html'>
-              <LightButton>{_('Get started')}</LightButton>
-            </a>
-          </div>
+    <DashboardGrid>
+      <KpiCard
+        testId='kpi-active-calls'
+        Icon={PhoneInTalkIcon}
+        label={_('Active call', { count: 2 })}
+        value={activeCalls.total}
+        link={{ to: '/brand/active_calls', label: _('Go to Active Calls') }}
+        detail={_('{{outbound}} outbound · {{inbound}} inbound', {
+          outbound: activeCalls.outbound,
+          inbound: activeCalls.inbound,
+        })}
+      />
+      <KpiCard
+        testId='kpi-clients'
+        Icon={WorkIcon}
+        label={_('Client', { count: 2 })}
+        value={data.clientNum}
+      />
+      <KpiCard
+        testId='kpi-ddis'
+        Icon={DialpadIcon}
+        label={_('DDI', { count: 2 })}
+        value={data.ddiNum}
+        link={{ to: '/brand/ddis', label: _('Go to DDIs') }}
+      />
+      <KpiCard
+        testId='kpi-carriers'
+        Icon={RouteIcon}
+        label={_('Carrier', { count: 2 })}
+        value={data.carrierNum}
+        link={{ to: '/brand/carriers', label: _('Go to Carriers') }}
+      />
 
-          <img src='assets/img/dashboard-welcome.svg' />
-        </div>
-      </div>
-      <div className='card activity'>
-        <div className='title'>{_('Brand information')}</div>
+      <TablePanel
+        testId='latest'
+        span={8}
+        title={_('Last added clients')}
+        columns={[_('Name'), _('Type'), _('SIP domain'), _('Max calls')]}
+        rows={data.recentActivity.map((client) => [
+          client.name,
+          client.type,
+          client.domainUsers,
+          client.maxCalls,
+        ])}
+      />
+      <Panel title={_('Registered devices')} span={4} testId='devices'>
+        {devices && (
+          <DonutChart
+            total={devices.active}
+            caption={_('of {{total}}', { total: devices.total })}
+            segments={[
+              {
+                key: 'registered',
+                color: PRIMARY,
+                label: _('Registered'),
+                value: devices.active,
+              },
+              {
+                key: 'not-registered',
+                color: SECONDARY,
+                label: _('Not registered'),
+                value: devices.total - devices.active,
+              },
+            ]}
+          />
+        )}
+      </Panel>
 
-        <div className='content'>
-          <div className='row'>
-            <div className='time'>{_('Name')}</div>
-            <div className='value'>{data.brand.name}</div>
-          </div>
-          <div className='row'>
-            <div className='time'>{_('TIN')}</div>
-            <div className='value'>{data.brand.nif}</div>
-          </div>
-          <div className='row'>
-            <div className='time'>{_('Postal code')}</div>
-            <div className='value'>{data.brand.postalCode}</div>
-          </div>
-          <div className='row'>
-            <div className='time'>{_('SIP domain')}</div>
-            <div className='value'>{data.brand.sipDomain}</div>
-          </div>
-          <div className='row'>
-            <div className='time'>{_('Max calls')}</div>
-            <div className='value'>{data.brand.maxCalls}</div>
-          </div>
-        </div>
-      </div>
-      <div className='card amount'>
-        <div className='img-container'>
-          <SuiteCaseIcon />
-        </div>
+      <Panel title={_('Clients by type')} span={4} testId='clients-by-type'>
+        <BarChart bars={clientTypes} />
+      </Panel>
+      <Panel title={_('Brand information')} span={8} testId='information'>
+        <InfoList
+          rows={[
+            { key: 'name', label: _('Name'), value: brand.name },
+            { key: 'nif', label: _('TIN'), value: brand.nif },
+            {
+              key: 'postalCode',
+              label: _('Postal code'),
+              value: brand.postalCode,
+            },
+            {
+              key: 'sipDomain',
+              label: _('SIP domain'),
+              value: brand.sipDomain,
+            },
+            { key: 'maxCalls', label: _('Max calls'), value: brand.maxCalls },
+          ]}
+        />
+      </Panel>
 
-        <div className='number'>{data.clientNum}</div>
-
-        <div className='name'>{_('Client', { count: 2 })}</div>
-      </div>
-
-      <div className='card amount'>
-        <div className='img-container'>
-          <DialpadIcon />
-        </div>
-
-        <div className='number'>{data.ddiNum}</div>
-
-        <div className='name'>{_('DDI', { count: 2 })}</div>
-
-        <Link to='/brand/ddis' className='link'>
-          {_('Go to DDIs')}
-        </Link>
-      </div>
-
-      <div className='card amount'>
-        <div className='img-container'>
-          <IconUsersDashboard />
-        </div>
-
-        <div className='number'>{data.carrierNum}</div>
-
-        <div className='name'>{_('Carrier', { count: 2 })}</div>
-
-        <Link to='/brand/carriers' className='link'>
-          {_('Go to Carriers')}
-        </Link>
-      </div>
-
-      <div className='card licenses'>
-        <div className='title'>{_('Active call', { count: 2 })}</div>
-
-        <div className='radial'>
-          <CircleChart {...circleProps} />
-          <div className='data'>
-            <div className='total'>{_('Total')}</div>
-            <div className='number'>{activeCalls?.total}</div>
-          </div>
-        </div>
-
-        <div className='legend'>
-          <div className='label'>
-            <Tooltip
-              title={`${activeCalls.outbound} outbound(s)`}
-              placement='bottom-start'
-              enterTouchDelay={0}
-            >
-              <div
-                className='color'
-                style={{ backgroundColor: '#89b58a' }}
-              ></div>
-            </Tooltip>
-            <div className='text'>{_('Outbound')}</div>
-          </div>
-
-          <div className='label'>
-            <Tooltip
-              title={`${activeCalls.inbound} inbound(s)`}
-              placement='bottom-start'
-              enterTouchDelay={0}
-            >
-              <div
-                className='color'
-                style={{ backgroundColor: '#dad9bb' }}
-              ></div>
-            </Tooltip>
-            <div className='text'>{_('Inbound')}</div>
-          </div>
-        </div>
-      </div>
-      <div className='card last'>
-        <div className='header'>
-          <div className='title'>{_('Last added clients')}</div>
-        </div>
-
-        <div className='table'>
-          <TableContainer component={Paper} sx={{ boxShadow: 'none' }}>
-            <Table sx={{ minWidth: 650 }} aria-label='simple table'>
-              <TableHead>
-                <TableRow style={{ fontSize: '13px' }}>
-                  <TableCell
-                    style={{ fontSize: '13px', color: 'var(--color-text)' }}
-                  >
-                    {_('Name')}
-                  </TableCell>
-                  <TableCell
-                    style={{ fontSize: '13px', color: 'var(--color-text)' }}
-                  >
-                    {_('Type')}
-                  </TableCell>
-                  <TableCell
-                    style={{ fontSize: '13px', color: 'var(--color-text)' }}
-                  >
-                    {_('SIP domain')}
-                  </TableCell>
-                  <TableCell
-                    style={{ fontSize: '13px', color: 'var(--color-text)' }}
-                  >
-                    {_('Max calls')}
-                  </TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {data.recentActivity.map((row, key) => (
-                  <TableRow
-                    key={key}
-                    sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
-                  >
-                    <TableCell component='th' scope='row'>
-                      {row.name}
-                    </TableCell>
-                    <TableCell>{row.type}</TableCell>
-                    <TableCell>{row.domainUsers}</TableCell>
-                    <TableCell>{row.maxCalls}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </TableContainer>
-        </div>
-      </div>
-    </section>
+      <DocumentationLink href='/doc/en/administration_portal/brand/index.html' />
+    </DashboardGrid>
   );
 };
 
-export default styled(Dashboard)(({ theme }) => {
-  return {
-    [theme.breakpoints.down('md')]: {
-      '& ul': {
-        paddingInlineStart: '20px',
-      },
-      '& ul li.submenu li': {
-        paddingInlineStart: '40px',
-      },
-    },
-  };
-});
+export default Dashboard;
