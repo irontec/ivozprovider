@@ -241,7 +241,7 @@ Description: IVOZ Provider - Rest API files
 Package: ivozprovider-common-library
 Architecture: all
 Section: php
-Depends: php8.2-cli, php8.2-mysql, php8.2-mbstring, php8.2-xml, acl, php8.2-mailparse, php8.2-intl, php8.2-redis
+Depends: php8.2-cli, php8.2-mysql, php8.2-mbstring, php8.2-xml, acl, php8.2-mailparse, php8.2-intl, php8.2-redis, libssl1.1
 Provides: ivozprovider-data-library
 Conflicts: ivozprovider-data-library
 Priority: optional
