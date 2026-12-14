@@ -3,6 +3,7 @@ import {
   deleteProfile,
   postProfile,
   putProfile,
+  simulateCall,
 } from '../../common/RatingProfile.tests';
 
 describe('in Administrator', () => {
@@ -26,4 +27,6 @@ describe('in Administrator', () => {
   it('edit RatingProfile', putProfile);
 
   it('delete RatingProfile', deleteProfile);
+
+  it('simulate call', simulateCall);
 });

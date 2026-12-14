@@ -128,8 +128,8 @@ const SimulateCall: ActionFunctionComponent = (
 
       if (successfulResults.length > 0) {
         setCost(successfulResults);
-        setError(false);
-        setErrorMsg('');
+        setError(errorMessages.length > 0);
+        setErrorMsg(errorMessages.join('; '));
       } else if (errorMessages.length > 0) {
         setError(true);
         setErrorMsg(errorMessages.join('; '));
