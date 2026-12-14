@@ -94,16 +94,35 @@ const SimulateCall: ActionFunctionComponent = (
       );
     }
 
-    Promise.all(promises)
-      .then((values) => {
-        setCost(values.map((row) => row.data as SimulateCallResponseType));
-      })
-      .catch((error) => {
-        console.error('error', error);
-        setError(true);
-        setErrorMsg(error.data.detail || error.data.title);
+    Promise.allSettled(promises).then((results) => {
+      const successfulResults: SimulateCallResponseType[] = [];
+      const errorMessages: string[] = [];
+
+      results.forEach((result, index) => {
+        if (result.status === 'fulfilled') {
+          successfulResults.push(result.value.data);
+
+          return;
+        }
+
+        const errorDetail =
+          result.reason?.data?.detail || result.reason?.data?.title;
+
+        errorMessages.push(`Plan ID ${rows[index].id}: ${errorDetail}`);
       });
+
+      if (successfulResults.length > 0) {
+        setCost(successfulResults);
+      }
+
+      if (errorMessages.length > 0) {
+        setError(true);
+        setErrorMsg(errorMessages.join('; '));
+      }
+    });
   };
+
+  const showSimulationContent = !error || !!cost;
 
   const customButtons = [
     {
@@ -155,7 +174,7 @@ const SimulateCall: ActionFunctionComponent = (
           buttons={customButtons}
           keepMounted={true}
         >
-          {!error && (
+          {showSimulationContent && (
             <>
               {!cost && (
                 <Box>
