@@ -4,7 +4,6 @@ namespace Ivoz\Provider\Application\Service\RatingProfile;
 
 use Ivoz\Cgr\Infrastructure\Cgrates\Service\BillingService;
 use Ivoz\Provider\Domain\Model\Brand\BrandInterface;
-use Ivoz\Provider\Domain\Model\Company\CompanyInterface;
 use Ivoz\Provider\Domain\Model\Currency\CurrencyDto;
 use Ivoz\Provider\Domain\Model\Currency\CurrencyInterface;
 use Ivoz\Provider\Domain\Model\RatingPlanGroup\TarificationInfo;
@@ -43,12 +42,12 @@ class SimulateCallByRatingProfile
             throw new \DomainException('Rating Profile not found', 404);
         }
 
-        $company =  $ratingProfile->getCompany();
-        if (is_null($company)) {
-            throw new \DomainException('Company not found', 404);
+        $tpRatingProfile = $ratingProfile->getTpRatingProfiles()[0] ?? null;
+        $subject = $tpRatingProfile?->getSubject();
+        if (is_null($subject)) {
+            throw new \DomainException('Rating Profile has no billing subject', 404);
         }
 
-        $subject = $company->getCgrSubject();
         $brandTenant = $brand->getCgrTenant();
 
         $currency = $ratingProfile
