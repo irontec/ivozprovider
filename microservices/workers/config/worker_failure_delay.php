@@ -13,5 +13,3 @@ register_shutdown_function(
         sleep(WORKER_FAILURE_EXIT_DELAY_SECONDS);
     }
 );
-
-require __DIR__ . '/bootstrap.php';
