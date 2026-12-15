@@ -12,21 +12,27 @@ class ProviderUser extends Fixture implements DependentFixtureInterface
 {
     use \DataFixtures\FixtureHelperTrait;
 
+    public function __construct(
+        private string $password
+    ) {
+    }
+
     /**
      * {@inheritDoc}
      */
     public function load(ObjectManager $manager)
     {
         $fixture = $this;
+        $password = $this->password;
         $this->disableLifecycleEvents($manager);
         $manager->getClassMetadata(User::class)->setIdGeneratorType(ClassMetadata::GENERATOR_TYPE_NONE);
 
         $item1 = $this->createEntityInstance(User::class);
-        (function () use ($fixture) {
+        (function () use ($fixture, $password) {
             $this->setName("Alice");
             $this->setLastname("Allison");
             $this->setEmail("alice@democompany.com");
-            $this->setPass("changeme");
+            $this->setPass($password);
             $this->setDoNotDisturb(false);
             $this->setIsBoss(false);
             $this->setActive(true);
@@ -46,11 +52,11 @@ class ProviderUser extends Fixture implements DependentFixtureInterface
         $manager->persist($item1);
 
         $item2 = $this->createEntityInstance(User::class);
-        (function () use ($fixture) {
+        (function () use ($fixture, $password) {
             $this->setName("Bob");
             $this->setLastname("Bobson");
             $this->setEmail("bob@democompany.com");
-            $this->setPass("changeme");
+            $this->setPass($password);
             $this->setDoNotDisturb(false);
             $this->setIsBoss(true);
             $this->setActive(true);
@@ -72,11 +78,11 @@ class ProviderUser extends Fixture implements DependentFixtureInterface
         $manager->persist($item2);
 
         $item3 = $this->createEntityInstance(User::class);
-        (function () use ($fixture) {
+        (function () use ($fixture, $password) {
             $this->setName("Joe");
             $this->setLastname("Doe");
             $this->setEmail("joe@democompany.com");
-            $this->setPass("changeme");
+            $this->setPass($password);
             $this->setDoNotDisturb(false);
             $this->setIsBoss(true);
             $this->setActive(true);
@@ -98,11 +104,11 @@ class ProviderUser extends Fixture implements DependentFixtureInterface
         $manager->persist($item3);
 
         $item4 = $this->createEntityInstance(User::class);
-        (function () use ($fixture) {
+        (function () use ($fixture, $password) {
             $this->setName("Dana");
             $this->setLastname("Disabled");
             $this->setEmail("dana@democompany.com");
-            $this->setPass("changeme");
+            $this->setPass($password);
             $this->setDoNotDisturb(false);
             $this->setIsBoss(false);
             $this->setMaxCalls(1);

@@ -16,6 +16,8 @@ class UserSpec extends ObjectBehavior
 {
     use HelperTrait;
 
+    private const STRONG_PASSWORD = 'Str0ng-Passw0rd';
+
     /**
      * @var UserDto
      */
@@ -47,7 +49,7 @@ class UserSpec extends ObjectBehavior
             ->setLastname('lastname')
             ->setActive(true)
             ->setEmail('test@irontec.com')
-            ->setPass('changeme')
+            ->setPass(self::STRONG_PASSWORD)
             ->setCompany($companyDto)
             ->setTimezone($timeZoneDto);
 
@@ -81,5 +83,48 @@ class UserSpec extends ObjectBehavior
                 'fromDto',
                 [$dto, $this->transformer]
             );
+    }
+
+    function it_rejects_weak_passwords_on_creation()
+    {
+        $this->dto->setPass('changeme');
+
+        $this
+            ->shouldThrow(new \DomainException(
+                'Password must have: at least 12 characters, an uppercase letter, a number, a symbol',
+                400
+            ))
+            ->duringInstantiation();
+    }
+
+    function it_rejects_weak_passwords_on_update()
+    {
+        $dto = (clone $this->dto)->setPass('Str0ngPassw0rd');
+
+        $this
+            ->shouldThrow(new \DomainException('Password must have: a symbol', 400))
+            ->during('updateFromDto', [$dto, $this->transformer]);
+    }
+
+    function it_accepts_strong_passwords()
+    {
+        $dto = (clone $this->dto)->setPass('An0ther-Passw0rd');
+
+        $this->updateFromDto($dto, $this->transformer);
+
+        $this
+            ->getPass()
+            ->shouldStartWith('$2a$08$');
+    }
+
+    function it_allows_users_without_password()
+    {
+        $dto = (clone $this->dto)
+            ->setActive(false)
+            ->setPass(null);
+
+        $this->updateFromDto($dto, $this->transformer);
+
+        $this->getPass()->shouldReturn(null);
     }
 }

@@ -29,7 +29,7 @@ class UserLifeCycleTest extends KernelTestCase
             ->setName('Test')
             ->setLastname('Smith')
             ->setEmail('test@democompany.com')
-            ->setPass('changeme')
+            ->setPass('Str0ng-Passw0rd')
             ->setDoNotDisturb(false)
             ->setIsBoss(false)
             ->setActive(true)

@@ -1,6 +1,9 @@
 imports:
   - { resource: "@ApiBundle/Resources/config/services/behat.yml" }
 
+parameters:
+  behat.feature_context.login_password: '%fixtures.password%'
+
 services:
   _defaults:
     autowire: true

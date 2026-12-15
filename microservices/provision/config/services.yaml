@@ -21,7 +21,11 @@ services:
 
     DataFixtures\ORM\ProviderAdministrator:
         arguments:
-            $password: '%fixtures.admin_password%'
+            $password: '%fixtures.password%'
+
+    DataFixtures\ORM\ProviderUser:
+        arguments:
+            $password: '%fixtures.password%'
 
     Controller\:
         resource: '../src/Controller/*'

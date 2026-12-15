@@ -14,7 +14,7 @@ Feature: Create users
           "name": "Fernando",
           "lastname": "Lopez",
           "email": "fernando@irontec.com",
-          "pass": "1234",
+          "pass": "Str0ng-Passw0rd",
           "doNotDisturb": false,
           "isBoss": false,
           "active": true,
@@ -203,3 +203,81 @@ Feature: Create users
           "contact": null
       }
       """
+
+  @createSchema
+  Scenario: Create a user with a weak password
+    Given I add Company Authorization header
+     When I add "Content-Type" header equal to "application/json"
+      And I add "Accept" header equal to "application/json"
+      And I send a "POST" request to "/users" with body:
+      """
+      {
+          "name": "Fernando",
+          "lastname": "Lopez",
+          "email": "weak@irontec.com",
+          "pass": "weakpass",
+          "doNotDisturb": false,
+          "isBoss": false,
+          "active": true,
+          "maxCalls": 1,
+          "externalIpCalls": "0",
+          "gsQRCode": false,
+          "callAcl": 1,
+          "bossAssistant": null,
+          "bossAssistantWhiteList": null,
+          "transformationRuleSet": 1,
+          "language": null,
+          "terminal": 3,
+          "extension": null,
+          "timezone": 145,
+          "outgoingDdi": null,
+          "outgoingDdiRule": null,
+          "pickupGroupIds": [
+            1
+          ]
+      }
+      """
+     Then the response status code should be 400
+      And the response should be in JSON
+      And the header "Content-Type" should be equal to "application/problem+json; charset=utf-8"
+      And the exception should match:
+      """
+      {
+        "detail": "Password must have: at least 12 characters, an uppercase letter, a number, a symbol"
+      }
+      """
+
+  @createSchema
+  Scenario: Create a user without password
+    Given I add Company Authorization header
+     When I add "Content-Type" header equal to "application/json"
+      And I add "Accept" header equal to "application/json"
+      And I send a "POST" request to "/users" with body:
+      """
+      {
+          "name": "Fernando",
+          "lastname": "Lopez",
+          "email": "nopass@irontec.com",
+          "pass": null,
+          "doNotDisturb": false,
+          "isBoss": false,
+          "active": false,
+          "maxCalls": 1,
+          "externalIpCalls": "0",
+          "gsQRCode": false,
+          "callAcl": 1,
+          "bossAssistant": null,
+          "bossAssistantWhiteList": null,
+          "transformationRuleSet": 1,
+          "language": null,
+          "terminal": 3,
+          "extension": null,
+          "timezone": 145,
+          "outgoingDdi": null,
+          "outgoingDdiRule": null,
+          "pickupGroupIds": [
+            1
+          ]
+      }
+      """
+     Then the response status code should be 201

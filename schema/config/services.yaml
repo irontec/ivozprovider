@@ -23,7 +23,11 @@ services:
 
     DataFixtures\ORM\ProviderAdministrator:
         arguments:
-            $password: '%fixtures.admin_password%'
+            $password: '%fixtures.password%'
+
+    DataFixtures\ORM\ProviderUser:
+        arguments:
+            $password: '%fixtures.password%'
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones

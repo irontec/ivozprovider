@@ -7,4 +7,4 @@ imports:
   - { resource: mailer.yml }
 
 parameters:
-  fixtures.admin_password: 'Str0ng-Passw0rd'
+  fixtures.password: 'Str0ng-Passw0rd'

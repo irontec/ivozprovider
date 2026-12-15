@@ -129,6 +129,15 @@ class AdministratorSpec extends ObjectBehavior
         $this->shouldThrowWeakPassword('Str0ngPassw0rd', 'a symbol');
     }
 
+    function it_accepts_non_ascii_letters_and_numbers()
+    {
+        $dto = (clone $this->dto)->setPass('Ñandú-Çirö-١٢');
+
+        $this
+            ->shouldNotThrow()
+            ->during('updateFromDto', [$dto, $this->transformer]);
+    }
+
     function it_does_not_count_whitespace_as_a_symbol()
     {
         $this->shouldThrowWeakPassword("Str0ng Pass\tw0rd", 'a symbol');
