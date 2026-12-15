@@ -1,15 +1,28 @@
 <?php
 
-const WORKER_FAILURE_EXIT_DELAY_SECONDS = 3;
+final class WorkerFailureDelay
+{
+    private const EXIT_DELAY_SECONDS = 3;
 
-$workerFinishedSuccessfully = false;
+    private static bool $finishedSuccessfully = false;
+    private static bool $registered = false;
 
-register_shutdown_function(
-    static function () use (&$workerFinishedSuccessfully): void {
-        if ($workerFinishedSuccessfully) {
+    public static function register(): void
+    {
+        if (self::$registered) {
             return;
         }
+        self::$registered = true;
 
-        sleep(WORKER_FAILURE_EXIT_DELAY_SECONDS);
+        register_shutdown_function(static function (): void {
+            if (!self::$finishedSuccessfully) {
+                sleep(self::EXIT_DELAY_SECONDS);
+            }
+        });
     }
-);
+
+    public static function markFinished(): void
+    {
+        self::$finishedSuccessfully = true;
+    }
+}

@@ -5,6 +5,7 @@ use Symfony\Component\Console\Input\ArgvInput;
 use Symfony\Component\HttpFoundation\Request;
 
 require __DIR__.'/../config/worker_failure_delay.php';
+WorkerFailureDelay::register();
 require __DIR__.'/../config/bootstrap.php';
 
 $input = new ArgvInput();
@@ -21,4 +22,4 @@ if ($response->getStatusCode() >= 300) {
     die(1);
 }
 
-$workerFinishedSuccessfully = true;
+WorkerFailureDelay::markFinished();
