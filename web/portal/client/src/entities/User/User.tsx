@@ -9,6 +9,7 @@ import _ from '@irontec/ivoz-ui/services/translations/translate';
 import PeopleAltIcon from '@mui/icons-material/PeopleAlt';
 
 import StatusIcon from '../RetailAccount/Field/StatusIcon';
+import { StrongPassword } from '../Terminal/Field/Password';
 import customAction from './Action';
 import List from './List';
 import { UserProperties, UserPropertyList } from './UserProperties';
@@ -59,6 +60,7 @@ const properties: UserProperties = {
   pass: {
     label: _('Password'),
     format: 'password',
+    component: StrongPassword,
   },
   active: {
     label: _('Active'),
