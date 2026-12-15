@@ -3,6 +3,7 @@
 namespace Ivoz\Provider\Domain\Model\Administrator;
 
 use Ivoz\Core\Domain\Assert\Assertion;
+use Ivoz\Provider\Domain\Traits\StrongPasswordTrait;
 use Symfony\Component\Security\Core\User\LegacyPasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 
@@ -19,18 +20,12 @@ class Administrator extends AdministratorAbstract implements
     const ROLE_BRAND_ADMIN = 'ROLE_BRAND_ADMIN';
     const ROLE_COMPANY_ADMIN = 'ROLE_COMPANY_ADMIN';
 
-    private const PASSWORD_RULES = [
-        '/^.{12,}$/su' => 'at least 12 characters',
-        '/\p{Ll}/u' => 'a lowercase letter',
-        '/\p{Lu}/u' => 'an uppercase letter',
-        '/\p{N}/u' => 'a number',
-        '/[[:punct:]]/' => 'a symbol',
-    ];
     private null|string $onBehalfOf = null;
 
     use AdministratorTrait, AdministratorSecurityTrait {
         AdministratorTrait::getRelPublicEntities insteadof AdministratorSecurityTrait;
     }
+    use StrongPasswordTrait;
 
     /**
      * @codeCoverageIgnore
@@ -92,7 +87,9 @@ class Administrator extends AdministratorAbstract implements
             return parent::setPass(null);
         }
 
-        $this->assertStrongPassword($pass);
+        if (!$this->getInternal()) {
+            $this->assertStrongPassword($pass);
+        }
 
         $salt = substr(md5((string)random_int(0, mt_getrandmax()), false), 0, 22);
         $cryptPass = crypt(
@@ -101,28 +98,6 @@ class Administrator extends AdministratorAbstract implements
         );
 
         return parent::setPass($cryptPass);
-    }
-
-    private function assertStrongPassword(string $pass): void
-    {
-        if ($this->getInternal()) {
-            return;
-        }
-
-        $failedRules = array_filter(
-            self::PASSWORD_RULES,
-            fn (string $pattern) => preg_match($pattern, $pass) !== 1,
-            ARRAY_FILTER_USE_KEY
-        );
-
-        if (empty($failedRules)) {
-            return;
-        }
-
-        throw new \DomainException(
-            'Password must have: ' . implode(', ', $failedRules),
-            400
-        );
     }
 
     /**
