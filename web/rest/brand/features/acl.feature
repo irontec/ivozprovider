@@ -61,7 +61,7 @@ Feature: Authorization checking
       """
       {
           "username": "newUserName",
-          "pass": "1234",
+          "pass": "Str0ng-Passw0rd",
           "email": "modified@example.com",
           "active": false,
           "restricted": true,

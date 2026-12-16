@@ -3,6 +3,7 @@
 namespace Ivoz\Provider\Domain\Model\Administrator;
 
 use Ivoz\Core\Domain\Assert\Assertion;
+use Ivoz\Provider\Domain\Traits\StrongPasswordTrait;
 use Symfony\Component\Security\Core\User\LegacyPasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 
@@ -18,11 +19,13 @@ class Administrator extends AdministratorAbstract implements
     const ROLE_SUPER_ADMIN = 'ROLE_SUPER_ADMIN';
     const ROLE_BRAND_ADMIN = 'ROLE_BRAND_ADMIN';
     const ROLE_COMPANY_ADMIN = 'ROLE_COMPANY_ADMIN';
+
     private null|string $onBehalfOf = null;
 
     use AdministratorTrait, AdministratorSecurityTrait {
         AdministratorTrait::getRelPublicEntities insteadof AdministratorSecurityTrait;
     }
+    use StrongPasswordTrait;
 
     /**
      * @codeCoverageIgnore
@@ -82,6 +85,10 @@ class Administrator extends AdministratorAbstract implements
 
         if (empty($pass)) {
             return parent::setPass(null);
+        }
+
+        if (!$this->getInternal()) {
+            $this->assertStrongPassword($pass);
         }
 
         $salt = substr(md5((string)random_int(0, mt_getrandmax()), false), 0, 22);

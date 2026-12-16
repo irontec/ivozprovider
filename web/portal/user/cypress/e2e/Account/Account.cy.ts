@@ -1,4 +1,4 @@
-import { putMyAccount } from './Account.tests';
+import { generateStrongPassword, putMyAccount } from './Account.tests';
 
 describe('Account', () => {
   beforeEach(() => {
@@ -13,4 +13,6 @@ describe('Account', () => {
   // PUT
   ///////////////////////
   it('edit My Account', putMyAccount);
+
+  it('generates a strong password', generateStrongPassword);
 });

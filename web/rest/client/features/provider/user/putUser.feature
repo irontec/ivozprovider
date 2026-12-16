@@ -86,8 +86,8 @@ Feature: Update users
       And I send a "PUT" request to "/users/1" with body:
       """
       {
-          "pass": "newPass",
-          "oldPass": "changeme"
+          "pass": "N3w-Passw0rd!",
+          "oldPass": "Str0ng-Passw0rd"
       }
       """
      Then the response status code should be 200
@@ -100,7 +100,28 @@ Feature: Update users
       """
       {
           "pass": null,
-          "oldPass": "changeme"
+          "oldPass": "Str0ng-Passw0rd"
       }
       """
      Then the response status code should be 400
+
+  @createSchema
+  Scenario: Update a password with a weak one
+    Given I add Company Authorization header
+     When I add "Content-Type" header equal to "application/json"
+      And I add "Accept" header equal to "application/json"
+      And I send a "PUT" request to "/users/1" with body:
+      """
+      {
+          "pass": "newPassword"
+      }
+      """
+     Then the response status code should be 400
+      And the response should be in JSON
+      And the header "Content-Type" should be equal to "application/problem+json; charset=utf-8"
+      And the exception should match:
+      """
+      {
+        "detail": "Password must have: at least 12 characters, a number, a symbol"
+      }
+      """

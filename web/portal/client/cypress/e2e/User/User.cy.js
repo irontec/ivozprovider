@@ -119,6 +119,21 @@ describe('User', () => {
     cy.usePactWait(['editUser']).its('response.statusCode').should('eq', 200);
   });
 
+  it('generates a strong password', () => {
+    const strongPassword =
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^a-zA-Z0-9]).{12,}$/;
+
+    cy.intercept('GET', '**/api/client/users/1', {
+      ...UserItem,
+    }).as('getUser-1');
+
+    cy.get('svg[data-testid="EditIcon"]').first().click();
+
+    cy.get('[aria-label="Generate new secure password"]').click();
+
+    cy.get('input[name="pass"]').invoke('val').should('match', strongPassword);
+  });
+
   ///////////////////////
   // DELETE
   ///////////////////////

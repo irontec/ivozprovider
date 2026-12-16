@@ -6,6 +6,7 @@ import _ from '@irontec/ivoz-ui/services/translations/translate';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 
 import User from '../User/User';
+import NewPassword from './Field/NewPassword';
 
 const validator: EntityValidator = (values, properties, visualToggle) => {
   const response = User.validator(values, properties, visualToggle);
@@ -80,7 +81,7 @@ const Account: EntityInterface = {
     },
     pass: {
       label: _('Password'),
-      format: 'password',
+      component: NewPassword,
       required: true,
     },
     oldPass: {

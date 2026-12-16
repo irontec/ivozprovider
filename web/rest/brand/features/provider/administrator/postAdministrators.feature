@@ -12,7 +12,7 @@ Feature: Create administrators
       """
       {
           "username": "post-test",
-          "pass": "changeme",
+          "pass": "Str0ng-Passw0rd",
           "email": "post-test@example.com",
           "active": true,
           "restricted": false,
@@ -88,7 +88,7 @@ Feature: Create administrators
       """
       {
           "username": "post-test",
-          "pass": "changeme",
+          "pass": "Str0ng-Passw0rd",
           "email": "post-test@example.com",
           "active": true,
           "name": "post",
@@ -109,7 +109,7 @@ Feature: Create administrators
       """
       {
           "username": "post-test",
-          "pass": "changeme",
+          "pass": "Str0ng-Passw0rd",
           "email": "post-test@example.com",
           "active": true,
           "name": "post",

@@ -12,6 +12,7 @@ use Ivoz\Provider\Domain\Model\PickUpRelUser\PickUpRelUserInterface;
 use Symfony\Component\Security\Core\User\LegacyPasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface as SymfonyUserInterface;
 use Ivoz\Provider\Domain\Model\Timezone\TimezoneInterface;
+use Ivoz\Provider\Domain\Traits\StrongPasswordTrait;
 
 /**
  * User
@@ -20,6 +21,7 @@ class User extends UserAbstract implements UserInterface, SymfonyUserInterface, 
 {
     use UserTrait;
     use UserSecurityTrait;
+    use StrongPasswordTrait;
 
     /**
      * @codeCoverageIgnore
@@ -141,6 +143,8 @@ class User extends UserAbstract implements UserInterface, SymfonyUserInterface, 
         if (empty($pass)) {
             return parent::setPass(null);
         }
+
+        $this->assertStrongPassword($pass);
 
         $salt = substr(md5((string) random_int(0, mt_getrandmax()), false), 0, 22);
         $cryptPass = crypt(

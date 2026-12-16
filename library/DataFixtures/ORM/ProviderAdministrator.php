@@ -12,12 +12,18 @@ class ProviderAdministrator extends Fixture implements DependentFixtureInterface
 {
     use \DataFixtures\FixtureHelperTrait;
 
+    public function __construct(
+        private string $password
+    ) {
+    }
+
     /**
      * {@inheritDoc}
      */
     public function load(ObjectManager $manager)
     {
         $fixture = $this;
+        $password = $this->password;
         $this->disableLifecycleEvents($manager);
         $manager->getClassMetadata(Administrator::class)->setIdGeneratorType(ClassMetadata::GENERATOR_TYPE_NONE);
 
@@ -26,9 +32,9 @@ class ProviderAdministrator extends Fixture implements DependentFixtureInterface
         );
 
         $item1 = $this->createEntityInstance(Administrator::class);
-        (function () use ($fixture) {
+        (function () use ($fixture, $password) {
             $this->setUsername("admin");
-            $this->setPass('changeme');
+            $this->setPass($password);
             $this->setEmail("admin@example.com");
             $this->setActive(true);
             $this->setName("admin");
@@ -41,9 +47,9 @@ class ProviderAdministrator extends Fixture implements DependentFixtureInterface
         $manager->persist($item1);
 
         $item2 = $this->createEntityInstance(Administrator::class);
-        (function () use ($fixture) {
+        (function () use ($fixture, $password) {
             $this->setUsername("test_brand_admin");
-            $this->setPass("changeme");
+            $this->setPass($password);
             $this->setEmail("nightwatch@irontec.com");
             $this->setActive(true);
             $this->setName("night");
@@ -57,9 +63,9 @@ class ProviderAdministrator extends Fixture implements DependentFixtureInterface
         $manager->persist($item2);
 
         $item3 = $this->createEntityInstance(Administrator::class);
-        (function () use ($fixture) {
+        (function () use ($fixture, $password) {
             $this->setUsername("irontec");
-            $this->setPass("changeme");
+            $this->setPass($password);
             $this->setEmail("vozip@irontec.com");
             $this->setActive(true);
             $this->setName("irontec");
@@ -72,9 +78,9 @@ class ProviderAdministrator extends Fixture implements DependentFixtureInterface
         $manager->persist($item3);
 
         $item4 = $this->createEntityInstance(Administrator::class);
-        (function () use ($fixture) {
+        (function () use ($fixture, $password) {
             $this->setUsername("test_company_admin");
-            $this->setPass("changeme");
+            $this->setPass($password);
             $this->setEmail("test@irontec.com");
             $this->setActive(true);
             $this->setName("Admin Name");
@@ -89,9 +95,9 @@ class ProviderAdministrator extends Fixture implements DependentFixtureInterface
         $manager->persist($item4);
 
         $item5 = $this->createEntityInstance(Administrator::class);
-        (function () use ($fixture) {
+        (function () use ($fixture, $password) {
             $this->setUsername("utcAdmin");
-            $this->setPass("changeme");
+            $this->setPass($password);
             $this->setEmail("utc@irontec.com");
             $this->setActive(true);
             $this->setRestricted(true);
@@ -106,9 +112,9 @@ class ProviderAdministrator extends Fixture implements DependentFixtureInterface
         $manager->persist($item5);
 
         $item6 = $this->createEntityInstance(Administrator::class);
-        (function () use ($fixture) {
+        (function () use ($fixture, $password) {
             $this->setUsername("restrictedBrandAdmin");
-            $this->setPass("changeme");
+            $this->setPass($password);
             $this->setEmail("restrictedAdmin@irontec.com");
             $this->setActive(true);
             $this->setRestricted(true);
@@ -124,9 +130,9 @@ class ProviderAdministrator extends Fixture implements DependentFixtureInterface
         $manager->persist($item6);
 
         $item7 = $this->createEntityInstance(Administrator::class);
-        (function () use ($fixture) {
+        (function () use ($fixture, $password) {
             $this->setUsername("restrictedCompanyAdmin");
-            $this->setPass("changeme");
+            $this->setPass($password);
             $this->setEmail("test@irontec.com");
             $this->setActive(true);
             $this->setRestricted(true);
@@ -142,9 +148,9 @@ class ProviderAdministrator extends Fixture implements DependentFixtureInterface
         $manager->persist($item7);
 
         $item8 = $this->createEntityInstance(Administrator::class);
-        (function () use ($fixture) {
+        (function () use ($fixture, $password) {
             $this->setUsername("test_residential_admin");
-            $this->setPass("changeme");
+            $this->setPass($password);
             $this->setEmail("test@irontec.com");
             $this->setActive(true);
             $this->setName("Admin Name");
@@ -159,9 +165,9 @@ class ProviderAdministrator extends Fixture implements DependentFixtureInterface
 
 
         $item9 = $this->createEntityInstance(Administrator::class);
-        (function () use ($fixture) {
+        (function () use ($fixture, $password) {
             $this->setUsername("test_retail_admin");
-            $this->setPass("changeme");
+            $this->setPass($password);
             $this->setEmail("test@irontec.com");
             $this->setActive(true);
             $this->setName("Admin Name");
@@ -177,10 +183,10 @@ class ProviderAdministrator extends Fixture implements DependentFixtureInterface
         $item10 = $this->createEntityInstance(Administrator::class);
         (function () use ($fixture) {
             $this->setUsername("__b1_internal");
+            $this->setInternal(true);
             $this->setPass("[internal]");
             $this->setActive(false);
             $this->setRestricted(false);
-            $this->setInternal(true);
             $this->setBrand($fixture->getReference('_reference_ProviderBrand1'));
         })->call($item10);
         $this->addReference('_reference_ProviderAdministrator10', $item10);
@@ -190,10 +196,10 @@ class ProviderAdministrator extends Fixture implements DependentFixtureInterface
         $item11 = $this->createEntityInstance(Administrator::class);
         (function () use ($fixture) {
             $this->setUsername("__c1_internal");
+            $this->setInternal(true);
             $this->setPass("[internal]");
             $this->setActive(false);
             $this->setRestricted(false);
-            $this->setInternal(true);
             $this->setBrand($fixture->getReference('_reference_ProviderBrand1'));
             $this->setCompany($fixture->getReference('_reference_ProviderCompany1'));
         })->call($item11);
@@ -202,9 +208,9 @@ class ProviderAdministrator extends Fixture implements DependentFixtureInterface
         $manager->persist($item11);
 
         $item12 = $this->createEntityInstance(Administrator::class);
-        (function () use ($fixture) {
+        (function () use ($fixture, $password) {
             $this->setUsername("test_wholesale_admin");
-            $this->setPass("changeme");
+            $this->setPass($password);
             $this->setEmail("test@irontec.com");
             $this->setActive(true);
             $this->setName("Admin Name");
@@ -218,9 +224,9 @@ class ProviderAdministrator extends Fixture implements DependentFixtureInterface
         $manager->persist($item12);
 
         $item13 = $this->createEntityInstance(Administrator::class);
-        (function () use ($fixture) {
+        (function () use ($fixture, $password) {
             $this->setUsername("restrictedPlatformAdministrator");
-            $this->setPass("changeme");
+            $this->setPass($password);
             $this->setEmail("utc@irontec.com");
             $this->setActive(true);
             $this->setRestricted(true);
@@ -235,9 +241,9 @@ class ProviderAdministrator extends Fixture implements DependentFixtureInterface
         $manager->persist($item13);
 
         $item14 = $this->createEntityInstance(Administrator::class);
-        (function () use ($fixture) {
+        (function () use ($fixture, $password) {
             $this->setUsername("restrictedBrandOnlyAdmin");
-            $this->setPass("changeme");
+            $this->setPass($password);
             $this->setEmail("restrictedAdmin@irontec.com");
             $this->setActive(true);
             $this->setRestricted(true);
@@ -253,9 +259,9 @@ class ProviderAdministrator extends Fixture implements DependentFixtureInterface
         $manager->persist($item14);
 
         $item15 = $this->createEntityInstance(Administrator::class);
-        (function () use ($fixture) {
+        (function () use ($fixture, $password) {
             $this->setUsername("disabledCompanyAdmin");
-            $this->setPass("changeme");
+            $this->setPass($password);
             $this->setEmail("disabledCompanyAdmin@irontec.com");
             $this->setActive(false);
             $this->setRestricted(true);

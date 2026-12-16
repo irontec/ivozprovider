@@ -52,7 +52,7 @@ class RevokeRefreshTokensTest extends KernelTestCase
 
     private function it_revokes_refresh_tokens_when_password_changes()
     {
-        $this->updateUser(self::DANA_EMAIL, fn (UserDto $dto) => $dto->setPass('N3wPassw0rd'));
+        $this->updateUser(self::DANA_EMAIL, fn (UserDto $dto) => $dto->setPass('N3w-Passw0rd!'));
 
         $this->assertSame(0, $this->countRefreshTokens(self::DANA_EMAIL));
         $this->assertSame(1, $this->countRefreshTokens(self::BOB_EMAIL));

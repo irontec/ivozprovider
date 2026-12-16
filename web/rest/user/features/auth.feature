@@ -68,7 +68,7 @@ Feature: Authorization checking
      When I send a "POST" request to "https://not-a-web-portal.irontec.com/user_login" with parameters:
       | key      | value                 |
       | email    | alice@democompany.com |
-      | password | changeme              |
+      | password | Str0ng-Passw0rd       |
      Then the response status code should be 200
       And the JSON node "token" should exist
 
