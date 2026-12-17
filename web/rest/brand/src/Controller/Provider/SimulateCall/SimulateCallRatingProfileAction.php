@@ -21,6 +21,7 @@ class SimulateCallRatingProfileAction
         $ratingProfileId = (int) $request->attributes->get('id');
         $phone = (string) $request->request->get('number');
         $duration = (int) $request->request->get('duration');
+        $routingTagId = (int) $request->request->get('routingTag') ?: null;
         $token =  $this->tokenStorage->getToken();
 
         if (!$token) {
@@ -46,7 +47,8 @@ class SimulateCallRatingProfileAction
                 $brand,
                 $duration,
                 $phone,
-                $ratingProfileId
+                $ratingProfileId,
+                $routingTagId
             );
 
         $headers = [
