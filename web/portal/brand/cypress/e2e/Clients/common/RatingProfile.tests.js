@@ -1,5 +1,7 @@
 import RatingProfiles from '../../../fixtures/Provider/RatingProfile/getCollection.json';
 import postItem from '../../../fixtures/Provider/RatingProfile/postItem.json';
+import simulateCallItem from '../../../fixtures/Provider/RatingProfile/postSimulateCall.json';
+import simulateCallUnauthorizedDestinationItem from '../../../fixtures/Provider/RatingProfile/postSimulateCallUnauthorizedDestination.json';
 import updateItem from '../../../fixtures/Provider/RatingProfile/putItem.json';
 
 export const postProfile = () => {
@@ -70,4 +72,67 @@ export const deleteProfile = () => {
     .should('eq', 204);
 
   cy.get('header').should('contain', 'Rating Profiles');
+};
+
+const fillSimulateCall = (response, alias) => {
+  cy.usePactIntercept(
+    {
+      method: 'POST',
+      url: '**/api/brand/rating_profiles/1/simulate_call',
+      response,
+    },
+    alias
+  );
+
+  cy.intercept('POST', '**/api/brand/rating_profiles/2/simulate_call', {
+    statusCode: 500,
+  }).as('postSimulateCall-2');
+
+  cy.get('.list-content-header [data-testid="MoreHorizIcon"]').first().click();
+  cy.contains('Simulate call').click();
+  cy.get('[role="dialog"]').contains('Simulate call');
+
+  cy.contains('Phone number')
+    .siblings('.input-field')
+    .clear()
+    .type(simulateCallItem.request.number);
+
+  cy.contains('Duration (seconds)')
+    .siblings('.input-field')
+    .clear()
+    .type(simulateCallItem.request.duration);
+
+  cy.get('[role="dialog"] button').contains('Accept').click();
+};
+
+export const simulateCall = () => {
+  fillSimulateCall(simulateCallItem.response, 'postSimulateCall');
+
+  cy.usePactWait(['postSimulateCall'])
+    .its('response.statusCode')
+    .should('eq', 200);
+
+  cy.get('[role="dialog"] table tbody tr')
+    .should('have.length', 1)
+    .and('contain', simulateCallItem.response.body.plan);
+
+  cy.get('@postSimulateCall-2.all').should('have.length', 0);
+};
+
+export const simulateCallUnauthorizedDestination = () => {
+  fillSimulateCall(
+    simulateCallUnauthorizedDestinationItem.response,
+    'postSimulateCallUnauthorizedDestination'
+  );
+
+  cy.usePactWait(['postSimulateCallUnauthorizedDestination'])
+    .its('response.statusCode')
+    .should('eq', 400);
+
+  cy.get('[role="dialog"]')
+    .should(
+      'contain',
+      'The active rating plan does not allow calling this destination'
+    )
+    .and('not.contain', 'UNAUTHORIZED_DESTINATION');
 };
