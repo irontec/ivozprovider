@@ -27,6 +27,10 @@ import { useStoreActions } from 'store';
 
 import RatingProfile from '../RatingProfile';
 
+const UNAUTHORIZED_DESTINATION_MSG =
+  'Active pricing plan does not allow to call introduced phone number';
+const NO_ACTIVE_RATING_PLAN_MSG = 'No active pricing plan';
+
 type SimulateCallResponseType = {
   plan: string;
   callDate: string;
@@ -43,22 +47,13 @@ type SimulateCallResponseType = {
 const SimulateCall: ActionFunctionComponent = (
   props: MultiSelectActionItemProps | ActionItemProps
 ) => {
-  const {
-    selectedValues = [],
-    rows = [],
-    variant = 'icon',
-  } = props as MultiSelectActionItemProps;
+  const { rows = [], variant = 'icon' } = props as MultiSelectActionItemProps;
   const isSingleRow = isSingleRowAction(props);
 
   /* eslint-disable react-hooks/rules-of-hooks */
   if (isSingleRow) {
     return <span className='display-none'></span>;
   }
-
-  const selectedIds =
-    selectedValues.length > 0
-      ? selectedValues
-      : rows.map((row) => row.id.toString());
 
   const [open, setOpen] = useState(false);
   const [error, setError] = useState(false);
@@ -92,54 +87,40 @@ const SimulateCall: ActionFunctionComponent = (
   const handleUpdate = () => {
     setCost(undefined);
 
-    const promises = [];
-    for (const id of selectedIds) {
-      promises.push(
-        apiPost({
-          path: `${RatingProfile.path}/${id}/simulate_call`,
-          values: {
-            number: phoneNumber,
-            duration,
-          },
-          contentType: 'application/x-www-form-urlencoded',
-          silenceErrors: true,
-        })
-      );
+    if (rows.length === 0) {
+      setError(true);
+      setErrorMsg(NO_ACTIVE_RATING_PLAN_MSG);
+
+      return;
     }
 
-    Promise.allSettled(promises).then((results) => {
-      const successfulResults: SimulateCallResponseType[] = [];
-      const errorMessages: string[] = [];
-
-      results.forEach((result, index) => {
-        if (result.status === 'fulfilled') {
-          successfulResults.push(result.value.data);
-        } else {
-          const errorDetail =
-            result.reason?.data?.detail ||
-            result.reason?.data?.title ||
-            result.reason?.message ||
-            result.reason?.data?.message ||
-            'Unknown error';
-
-          errorMessages.push(`Plan ID ${selectedIds[index]}: ${errorDetail}`);
-        }
+    apiPost({
+      path: `${RatingProfile.path}/${rows[0].id}/simulate_call`,
+      values: {
+        number: phoneNumber,
+        duration,
+      },
+      contentType: 'application/x-www-form-urlencoded',
+      silenceErrors: true,
+    })
+      .then((response: { data: SimulateCallResponseType }) => {
+        setCost([response.data]);
+      })
+      .catch((error: { data?: { detail?: string; title?: string } }) => {
+        setError(true);
+        setErrorMsg(error?.data?.detail || error?.data?.title || '');
       });
+  };
 
-      if (successfulResults.length > 0) {
-        setCost(successfulResults);
-        setError(false);
-        setErrorMsg('');
-      } else if (errorMessages.length > 0) {
-        setError(true);
-        setErrorMsg(errorMessages.join('; '));
-        setCost(undefined);
-      } else {
-        setError(true);
-        setErrorMsg(_('An error occurred while simulating the call'));
-        setCost(undefined);
-      }
-    });
+  const simulationMessages: Record<string, JSX.Element> = {
+    [UNAUTHORIZED_DESTINATION_MSG]: (
+      <span>
+        {_('The active rating plan does not allow calls to this destination')}
+      </span>
+    ),
+    [NO_ACTIVE_RATING_PLAN_MSG]: (
+      <span>{_('There is no active rating plan')}</span>
+    ),
   };
 
   const customButtons = [
@@ -264,7 +245,10 @@ const SimulateCall: ActionFunctionComponent = (
               </StyledTable>
             </Box>
           )}
-          {error && <ErrorMessageComponent message={errorMsg} />}
+          {error &&
+            (simulationMessages[errorMsg] ?? (
+              <ErrorMessageComponent message={errorMsg} />
+            ))}
         </Modal>
       )}
     </>

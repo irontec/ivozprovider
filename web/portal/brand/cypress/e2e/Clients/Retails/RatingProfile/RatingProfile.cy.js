@@ -4,6 +4,10 @@ import {
   postProfile,
   putProfile,
 } from '../../common/RatingProfile.tests';
+import {
+  simulateCallSingleLine,
+  simulateCallUnauthorizedDestination,
+} from '../../common/SimulateCall.tests';
 
 describe('in Administrator', () => {
   beforeEach(() => {
@@ -26,4 +30,11 @@ describe('in Administrator', () => {
   it('edit RatingProfile', putProfile);
 
   it('delete RatingProfile', deleteProfile);
+
+  it('simulate call shows a single line', simulateCallSingleLine);
+
+  it(
+    'simulate call to a not allowed destination',
+    simulateCallUnauthorizedDestination
+  );
 });
