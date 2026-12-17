@@ -29327,6 +29327,13 @@
                         "description": "Call duration"
                     },
                     {
+                        "name": "routingTag",
+                        "in": "formData",
+                        "type": "integer",
+                        "required": false,
+                        "description": "Client routing tag id"
+                    },
+                    {
                         "name": "id",
                         "in": "path",
                         "required": true,

@@ -30,3 +30,21 @@ Feature: Simulate Call rating plan group
           "currencySymbol": "€"
       }
       """
+
+  Scenario: Simulate a call with a routing tag of another client
+    Given I add Company Authorization header
+     When I add "Content-Type" header equal to "application/x-www-form-urlencoded"
+      And I add "Accept" header equal to "application/json"
+     When I send a "POST" request to "/rating_profiles/1/simulate_call" with parameters:
+      | key        | value   |
+      | number     | +342654 |
+      | duration   | 20      |
+      | routingTag | 1       |
+     Then the response status code should be 404
+      And the response should be in JSON
+      And the exception should match:
+      """
+      {
+        "detail": "Routing Tag not found"
+      }
+      """
