@@ -1,3 +1,4 @@
+import { DropdownArrayChoices } from '@irontec/ivoz-ui';
 import ErrorMessageComponent from '@irontec/ivoz-ui/components/ErrorMessageComponent';
 import { MoreMenuItem } from '@irontec/ivoz-ui/components/List/Content/Shared/MoreChildEntityLinks';
 import {
@@ -11,6 +12,7 @@ import {
   isSingleRowAction,
   MultiSelectActionItemProps,
 } from '@irontec/ivoz-ui/router/routeMapParser';
+import { Autocomplete } from '@irontec/ivoz-ui/services/form/Field/Autocomplete';
 import { StyledTextField } from '@irontec/ivoz-ui/services/form/Field/TextField/TextField.styles';
 import _ from '@irontec/ivoz-ui/services/translations/translate';
 import CurrencyExchangeIcon from '@mui/icons-material/CurrencyExchange';
@@ -25,6 +27,8 @@ import {
 import { ReactElement, useState } from 'react';
 import { useStoreActions } from 'store';
 
+import Company from '../../Company/Company';
+import RoutingTagSelectOptions from '../../RoutingTag/SelectOptions';
 import RatingProfile from '../RatingProfile';
 
 type SimulateCallResponseType = {
@@ -71,14 +75,51 @@ const SimulateCall: ActionFunctionComponent = (
   const [phoneNumber, setPhoneNumber] = useState('');
   const defaultDuration = 60;
   const [duration, setDuration] = useState(defaultDuration);
+  const [routingTag, setRoutingTag] = useState<number | string>('');
+  const [routingTagChoices, setRoutingTagChoices] =
+    useState<DropdownArrayChoices>([]);
 
+  const apiGet = useStoreActions((actions) => {
+    return actions.api.get;
+  });
   const apiPost = useStoreActions((actions) => {
     return actions.api.post;
   });
   /* eslint-enable react-hooks/rules-of-hooks */
 
+  const loadClientRoutingTags = () => {
+    const companyId = rows[0]?.companyId;
+    if (!companyId) {
+      return;
+    }
+
+    apiGet({
+      path: `${Company.path}/${companyId}`,
+      params: {
+        _properties: ['routingTagIds'],
+      },
+      successCallback: async (data) => {
+        const { routingTagIds } = data as { routingTagIds: Array<number> };
+        if (!routingTagIds.length) {
+          return;
+        }
+
+        RoutingTagSelectOptions({
+          callback: (options: DropdownArrayChoices) => {
+            setRoutingTagChoices(
+              options.filter((option) =>
+                routingTagIds.includes(option.id as number)
+              )
+            );
+          },
+        });
+      },
+    });
+  };
+
   const handleClickOpen = () => {
     setOpen(true);
+    loadClientRoutingTags();
   };
 
   const handleClose = () => {
@@ -87,6 +128,8 @@ const SimulateCall: ActionFunctionComponent = (
     setErrorMsg('');
     setPhoneNumber('');
     setDuration(defaultDuration);
+    setRoutingTag('');
+    setRoutingTagChoices([]);
     setCost(undefined);
   };
 
@@ -108,6 +151,7 @@ const SimulateCall: ActionFunctionComponent = (
       values: {
         number: phoneNumber,
         duration,
+        ...(routingTag && { routingTag }),
       },
       contentType: 'application/x-www-form-urlencoded',
       silenceErrors: true,
@@ -199,6 +243,24 @@ const SimulateCall: ActionFunctionComponent = (
                 }}
                 hasChanged={false}
               />
+              {routingTagChoices.length > 0 && (
+                <Autocomplete
+                  name='routingTag'
+                  label={_('Routing Tag', { count: 1 })}
+                  value={routingTag}
+                  choices={routingTagChoices}
+                  multiple={false}
+                  required={false}
+                  disabled={false}
+                  hasChanged={false}
+                  onChange={(event) => {
+                    setRoutingTag(event.target.value ?? '');
+                  }}
+                  onBlur={() => {
+                    return;
+                  }}
+                />
+              )}
             </>
           )}
           {cost && (

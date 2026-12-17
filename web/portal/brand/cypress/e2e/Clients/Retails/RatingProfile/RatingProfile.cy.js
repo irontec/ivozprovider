@@ -5,6 +5,7 @@ import {
   putProfile,
   simulateCall,
   simulateCallUnauthorizedDestination,
+  simulateCallWithRoutingTag,
 } from '../../common/RatingProfile.tests';
 
 describe('in Administrator', () => {
@@ -35,4 +36,6 @@ describe('in Administrator', () => {
     'simulate call to an unauthorized destination',
     simulateCallUnauthorizedDestination
   );
+
+  it('simulate call with routing tag', simulateCallWithRoutingTag);
 });
