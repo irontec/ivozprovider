@@ -8,6 +8,7 @@ use Ivoz\Provider\Application\Service\RatingProfile\SimulateCallByRatingProfile;
 use Ivoz\Provider\Domain\Model\Brand\BrandInterface;
 use Ivoz\Provider\Domain\Model\Carrier\CarrierInterface;
 use Ivoz\Provider\Domain\Model\Company\CompanyInterface;
+use Ivoz\Provider\Domain\Model\CompanyRelRoutingTag\CompanyRelRoutingTagInterface;
 use Ivoz\Provider\Domain\Model\Currency\CurrencyInterface;
 use Ivoz\Provider\Domain\Model\RatingPlanGroup\RatingPlanGroupDto;
 use Ivoz\Provider\Domain\Model\RatingPlanGroup\RatingPlanGroupInterface;
@@ -85,7 +86,7 @@ class SimulateCallByRatingProfileSpec extends ObjectBehavior
         $this->expectSimulationWithSubject('c1');
 
         $this
-            ->execute($this->brand, 60, '+34944048182', 1)
+            ->execute($this->brand, 60, '+34944048182', 1, null)
             ->shouldBeAnInstanceOf(TarificationInfo::class);
     }
 
@@ -100,7 +101,7 @@ class SimulateCallByRatingProfileSpec extends ObjectBehavior
         $this->expectSimulationWithSubject('cr2');
 
         $this
-            ->execute($this->brand, 60, '+34944048182', 1)
+            ->execute($this->brand, 60, '+34944048182', 1, null)
             ->shouldBeAnInstanceOf(TarificationInfo::class);
     }
 
@@ -116,8 +117,57 @@ class SimulateCallByRatingProfileSpec extends ObjectBehavior
         $this->expectSimulationWithSubject('c1');
 
         $this
-            ->execute($this->brand, 60, '+34944048182', 1)
+            ->execute($this->brand, 60, '+34944048182', 1, null)
             ->shouldBeAnInstanceOf(TarificationInfo::class);
+    }
+
+    function it_simulates_with_client_routing_tag_subject()
+    {
+        $company = $this->prepareOwner('getCompany', CompanyInterface::class, 'c1');
+        $this->prepareRoutingTags($company);
+        $this->expectSimulationWithSubject('c1rt3');
+
+        $this
+            ->execute($this->brand, 60, '+34944048182', 1, 3)
+            ->shouldBeAnInstanceOf(TarificationInfo::class);
+    }
+
+    function it_throws_exception_with_foreign_routing_tag()
+    {
+        $company = $this->prepareOwner('getCompany', CompanyInterface::class, 'c1');
+        $this->prepareRoutingTags($company);
+
+        $this
+            ->billingService
+            ->simulateCallByRatingProfile(Argument::cetera())
+            ->shouldNotBeCalled();
+
+        $this
+            ->shouldThrow(
+                new \DomainException('Routing Tag not found', 404)
+            )
+            ->during('execute', [$this->brand, 60, '+34944048182', 1, 9]);
+    }
+
+    function it_throws_exception_with_carrier_routing_tag()
+    {
+        $this->getterProphecy(
+            $this->ratingProfile,
+            ['getCompany' => null],
+            false
+        );
+        $this->prepareOwner('getCarrier', CarrierInterface::class, 'cr2');
+
+        $this
+            ->billingService
+            ->simulateCallByRatingProfile(Argument::cetera())
+            ->shouldNotBeCalled();
+
+        $this
+            ->shouldThrow(
+                new \DomainException('Routing Tag not found', 404)
+            )
+            ->during('execute', [$this->brand, 60, '+34944048182', 1, 3]);
     }
 
     function it_throws_exception_without_owner()
@@ -140,7 +190,7 @@ class SimulateCallByRatingProfileSpec extends ObjectBehavior
             ->shouldThrow(
                 new \DomainException('Rating Profile owner not found', 404)
             )
-            ->during('execute', [$this->brand, 60, '+34944048182', 1]);
+            ->during('execute', [$this->brand, 60, '+34944048182', 1, null]);
     }
 
     private function prepareOwner(string $getter, string $fqdn, string $subject)
@@ -155,6 +205,38 @@ class SimulateCallByRatingProfileSpec extends ObjectBehavior
         $this->getterProphecy(
             $this->ratingProfile,
             [$getter => $owner],
+            true
+        );
+
+        return $owner;
+    }
+
+    private function prepareRoutingTags($company)
+    {
+        $routingTag = $this->getTestDouble(RoutingTagInterface::class);
+        $this->getterProphecy(
+            $routingTag,
+            [
+                'getId' => 3,
+                'getCgrSubject' => 'rt3',
+            ],
+            false
+        );
+
+        $relRoutingTag = $this->getTestDouble(CompanyRelRoutingTagInterface::class);
+        $this->getterProphecy(
+            $relRoutingTag,
+            ['getRoutingTag' => $routingTag],
+            true
+        );
+
+        $this->getterProphecy(
+            $company,
+            [
+                'getRelRoutingTags' => function () use ($relRoutingTag) {
+                    return [[Argument::any()], [$relRoutingTag]];
+                },
+            ],
             true
         );
     }
