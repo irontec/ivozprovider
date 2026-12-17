@@ -82,4 +82,51 @@ describe('RatingProfiles', () => {
       )
       .and('not.contain', 'UNAUTHORIZED_DESTINATION');
   });
+
+  it('simulates a call with a routing tag', () => {
+    cy.usePactIntercept(
+      {
+        method: 'POST',
+        url: '**/api/client/rating_profiles/1/simulate_call',
+        response: simulateCall.response,
+      },
+      'postSimulateCallWithRoutingTag'
+    );
+
+    cy.get('[role="dialog"] .autocomplete input').click();
+    cy.get('[role="option"]').contains('TagName').click();
+
+    cy.get('[role="dialog"] button').contains('Accept').first().click();
+
+    cy.usePactWait('postSimulateCallWithRoutingTag')
+      .its('request.body')
+      .should('contain', 'routingTag=1');
+
+    cy.get('[role="dialog"] table tbody tr')
+      .should('have.length', 1)
+      .and('contain', simulateCall.response.body.plan);
+  });
+});
+
+describe('RatingProfiles without routing tags', () => {
+  beforeEach(() => {
+    cy.prepareGenericPactInterceptors('RatingProfiles');
+
+    cy.intercept('GET', '**/api/client/routing_tags?_itemsPerPage=200*', {
+      body: [],
+    }).as('getRoutingTagChoices');
+
+    cy.before();
+
+    cy.contains('Billing').click();
+    cy.contains('Rating profiles').click();
+  });
+
+  it('hides the routing tag selector', () => {
+    cy.get('[data-testid="CurrencyExchangeIcon"]').first().click();
+    cy.get('[role="dialog"]').contains('Simulate call');
+
+    cy.wait('@getRoutingTagChoices');
+    cy.get('[role="dialog"] .autocomplete').should('not.exist');
+  });
 });
