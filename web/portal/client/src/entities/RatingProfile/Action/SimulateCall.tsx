@@ -26,6 +26,10 @@ import { useStoreActions } from 'store';
 
 import RatingProfile from '../RatingProfile';
 
+const UNAUTHORIZED_DESTINATION_MSG =
+  'Active pricing plan does not allow to call introduced phone number';
+const NO_ACTIVE_RATING_PLAN_MSG = 'No active pricing plan';
+
 type SimulateCallResponseType = {
   plan: string;
   callDate: string;
@@ -79,30 +83,40 @@ const SimulateCall: ActionFunctionComponent = (
   };
 
   const handleUpdate = () => {
-    const promises = [];
-    for (const row of rows) {
-      promises.push(
-        apiPost({
-          path: `${RatingProfile.path}/${row.id}/simulate_call`,
-          values: {
-            number: phoneNumber,
-            duration,
-          },
-          contentType: 'application/x-www-form-urlencoded',
-          silenceErrors: true,
-        })
-      );
+    if (rows.length === 0) {
+      setError(true);
+      setErrorMsg(NO_ACTIVE_RATING_PLAN_MSG);
+
+      return;
     }
 
-    Promise.all(promises)
-      .then((values) => {
-        setCost(values.map((row) => row.data as SimulateCallResponseType));
+    apiPost({
+      path: `${RatingProfile.path}/${rows[0].id}/simulate_call`,
+      values: {
+        number: phoneNumber,
+        duration,
+      },
+      contentType: 'application/x-www-form-urlencoded',
+      silenceErrors: true,
+    })
+      .then((response: { data: SimulateCallResponseType }) => {
+        setCost([response.data]);
       })
-      .catch((error) => {
-        console.error('error', error);
+      .catch((error: { data?: { detail?: string; title?: string } }) => {
         setError(true);
-        setErrorMsg(error.data.detail || error.data.title);
+        setErrorMsg(error?.data?.detail || error?.data?.title || '');
       });
+  };
+
+  const simulationMessages: Record<string, JSX.Element> = {
+    [UNAUTHORIZED_DESTINATION_MSG]: (
+      <span>
+        {_('The active rating plan does not allow calls to this destination')}
+      </span>
+    ),
+    [NO_ACTIVE_RATING_PLAN_MSG]: (
+      <span>{_('There is no active rating plan')}</span>
+    ),
   };
 
   const customButtons = [
@@ -230,7 +244,10 @@ const SimulateCall: ActionFunctionComponent = (
               )}
             </>
           )}
-          {error && <ErrorMessageComponent message={errorMsg} />}
+          {error &&
+            (simulationMessages[errorMsg] ?? (
+              <ErrorMessageComponent message={errorMsg} />
+            ))}
         </Modal>
       )}
     </>
