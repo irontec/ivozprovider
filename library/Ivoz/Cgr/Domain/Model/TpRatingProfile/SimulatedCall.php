@@ -22,6 +22,7 @@ class SimulatedCall
     public const ERROR_UNAUTHORIZED_DESTINATION_MSG = 'SERVER_ERROR: UNAUTHORIZED_DESTINATION';
     public const ERROR_NO_RATING_PLAN = 2;
     public const ERROR_NO_RATING_PLAN_MSG = 'NOT_FOUND:RatingPlanId:';
+    public const ERROR_RATING_PLAN_NOT_FOUND_MSG = 'SERVER_ERROR: RATING_PLAN_NOT_FOUND';
     public const FALLBACK_ERROR_MSG = 'There was a problem';
 
     /** @var int|string|null */
