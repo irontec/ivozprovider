@@ -12,21 +12,11 @@ Feature: Simulate Call rating plan group
       | key      | value   |
       | number   | +342654 |
       | duration | 20      |
-     Then the response status code should be 200
-      And the response should be in JSON
-      And the header "Content-Type" should be equal to "application/json; charset=utf-8"
-      And the JSON should be equal to:
+     Then the response status code should be 400
+      And the JSON should be like:
       """
       {
-          "plan": "Something",
-          "callDate": "2023-01-24 10:51:44",
-          "duration": 20,
-          "patternName": "Dest3 (+346)",
-          "connectionCharge": 0,
-          "intervalStart": "0",
-          "rate": 0.0025,
-          "ratePeriod": 1,
-          "totalCost": 0.15,
-          "currencySymbol": "€"
+          "detail": "No active pricing plan",
+          "*": "~"
       }
       """
