@@ -43,12 +43,7 @@ class SimulateCallByRatingProfile
             throw new \DomainException('Rating Profile not found', 404);
         }
 
-        $company =  $ratingProfile->getCompany();
-        if (is_null($company)) {
-            throw new \DomainException('Company not found', 404);
-        }
-
-        $subject = $company->getCgrSubject();
+        $subject = $this->getOwnerCgrSubject($ratingProfile);
         $brandTenant = $brand->getCgrTenant();
 
         $currency = $ratingProfile
@@ -66,6 +61,24 @@ class SimulateCallByRatingProfile
             $phoneNumber,
             $currency
         );
+    }
+
+    /**
+     * Rating profile owner subject, without routing tag, so CGRates rates with its active plan
+     */
+    private function getOwnerCgrSubject(RatingProfileInterface $ratingProfile): string
+    {
+        $company = $ratingProfile->getCompany();
+        if ($company) {
+            return $company->getCgrSubject();
+        }
+
+        $carrier = $ratingProfile->getCarrier();
+        if ($carrier) {
+            return $carrier->getCgrSubject();
+        }
+
+        throw new \DomainException('Rating Profile owner not found', 404);
     }
 
     protected function simulateCall(int $duration, string $brandTenant, string $subject, string $phone, CurrencyInterface $currency): TarificationInfo

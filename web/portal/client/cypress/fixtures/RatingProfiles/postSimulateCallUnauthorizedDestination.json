@@ -1,0 +1,17 @@
+{
+  "request": {
+    "number": "+342654",
+    "duration": 20
+  },
+  "response": {
+    "body": {
+      "type": "https://tools.ietf.org/html/rfc2616#section-10",
+      "title": "An error occurred",
+      "detail": "Unexpected error: SERVER_ERROR: UNAUTHORIZED_DESTINATION"
+    },
+    "headers": {
+      "content-type": "application/problem+json; charset=utf-8"
+    },
+    "statusCode": 400
+  }
+}

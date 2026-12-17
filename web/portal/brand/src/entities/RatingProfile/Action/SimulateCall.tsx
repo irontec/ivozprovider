@@ -22,7 +22,7 @@ import {
   TableRow,
   Tooltip,
 } from '@mui/material';
-import { useState } from 'react';
+import { ReactElement, useState } from 'react';
 import { useStoreActions } from 'store';
 
 import RatingProfile from '../RatingProfile';
@@ -40,14 +40,22 @@ type SimulateCallResponseType = {
   currencySymbol: string;
 };
 
+const getSimulationErrorMessage = (detail: string): string | ReactElement => {
+  if (detail.includes('UNAUTHORIZED_DESTINATION')) {
+    return _('The active rating plan does not allow calling this destination');
+  }
+
+  if (detail.includes('RATING_PLAN_NOT_FOUND')) {
+    return _('There is no active rating plan');
+  }
+
+  return detail || _('An error occurred while simulating the call');
+};
+
 const SimulateCall: ActionFunctionComponent = (
   props: MultiSelectActionItemProps | ActionItemProps
 ) => {
-  const {
-    selectedValues = [],
-    rows = [],
-    variant = 'icon',
-  } = props as MultiSelectActionItemProps;
+  const { rows = [], variant = 'icon' } = props as MultiSelectActionItemProps;
   const isSingleRow = isSingleRowAction(props);
 
   /* eslint-disable react-hooks/rules-of-hooks */
@@ -55,17 +63,10 @@ const SimulateCall: ActionFunctionComponent = (
     return <span className='display-none'></span>;
   }
 
-  const selectedIds =
-    selectedValues.length > 0
-      ? selectedValues
-      : rows.map((row) => row.id.toString());
-
   const [open, setOpen] = useState(false);
   const [error, setError] = useState(false);
-  const [errorMsg, setErrorMsg] = useState('');
-  const [cost, setCost] = useState<
-    Array<SimulateCallResponseType> | undefined
-  >();
+  const [errorMsg, setErrorMsg] = useState<string | ReactElement>('');
+  const [cost, setCost] = useState<SimulateCallResponseType | undefined>();
 
   const [phoneNumber, setPhoneNumber] = useState('');
   const defaultDuration = 60;
@@ -92,54 +93,34 @@ const SimulateCall: ActionFunctionComponent = (
   const handleUpdate = () => {
     setCost(undefined);
 
-    const promises = [];
-    for (const id of selectedIds) {
-      promises.push(
-        apiPost({
-          path: `${RatingProfile.path}/${id}/simulate_call`,
-          values: {
-            number: phoneNumber,
-            duration,
-          },
-          contentType: 'application/x-www-form-urlencoded',
-          silenceErrors: true,
-        })
-      );
+    // Every profile in the list belongs to the same client or carrier
+    // and the simulation is rated with its active plan
+    const [ratingProfile] = rows;
+    if (!ratingProfile) {
+      setError(true);
+      setErrorMsg(_('There is no active rating plan'));
+
+      return;
     }
 
-    Promise.allSettled(promises).then((results) => {
-      const successfulResults: SimulateCallResponseType[] = [];
-      const errorMessages: string[] = [];
+    apiPost({
+      path: `${RatingProfile.path}/${ratingProfile.id}/simulate_call`,
+      values: {
+        number: phoneNumber,
+        duration,
+      },
+      contentType: 'application/x-www-form-urlencoded',
+      silenceErrors: true,
+    })
+      .then((response: { data: SimulateCallResponseType }) => {
+        setCost(response.data);
+      })
+      .catch((error: { data?: { detail?: string; title?: string } }) => {
+        const detail = error.data?.detail || error.data?.title || '';
 
-      results.forEach((result, index) => {
-        if (result.status === 'fulfilled') {
-          successfulResults.push(result.value.data);
-        } else {
-          const errorDetail =
-            result.reason?.data?.detail ||
-            result.reason?.data?.title ||
-            result.reason?.message ||
-            result.reason?.data?.message ||
-            'Unknown error';
-
-          errorMessages.push(`Plan ID ${selectedIds[index]}: ${errorDetail}`);
-        }
+        setError(true);
+        setErrorMsg(getSimulationErrorMessage(detail));
       });
-
-      if (successfulResults.length > 0) {
-        setCost(successfulResults);
-        setError(false);
-        setErrorMsg('');
-      } else if (errorMessages.length > 0) {
-        setError(true);
-        setErrorMsg(errorMessages.join('; '));
-        setCost(undefined);
-      } else {
-        setError(true);
-        setErrorMsg(_('An error occurred while simulating the call'));
-        setCost(undefined);
-      }
-    });
   };
 
   const customButtons = [
@@ -220,7 +201,7 @@ const SimulateCall: ActionFunctionComponent = (
               />
             </>
           )}
-          {cost && cost.length > 0 && (
+          {cost && (
             <Box>
               <StyledTable size='small'>
                 <TableHead>
@@ -236,30 +217,27 @@ const SimulateCall: ActionFunctionComponent = (
                   </TableRow>
                 </TableHead>
                 <TableBody>
-                  {cost.map((row, idx) => {
-                    const rate = row.rate
-                      ? `${row.rate} ${row.currencySymbol} / ${row.ratePeriod}`
-                      : '';
-
-                    return (
-                      <TableRow key={idx}>
-                        <TableCell>{row.plan}</TableCell>
-                        <TableCell>{row.callDate}</TableCell>
-                        <TableCell>{row.duration}</TableCell>
-                        <TableCell>{row.patternName}</TableCell>
-                        <TableCell>
-                          {row.connectionCharge} {row.currencySymbol}
-                        </TableCell>
-                        <TableCell>{row.intervalStart}</TableCell>
-                        <TableCell>
-                          {rate} {rate ? _('Seconds') : ''}
-                        </TableCell>
-                        <TableCell>
-                          {row.totalCost} {row.currencySymbol}
-                        </TableCell>
-                      </TableRow>
-                    );
-                  })}
+                  <TableRow>
+                    <TableCell>{cost.plan}</TableCell>
+                    <TableCell>{cost.callDate}</TableCell>
+                    <TableCell>{cost.duration}</TableCell>
+                    <TableCell>{cost.patternName}</TableCell>
+                    <TableCell>
+                      {cost.connectionCharge} {cost.currencySymbol}
+                    </TableCell>
+                    <TableCell>{cost.intervalStart}</TableCell>
+                    <TableCell>
+                      {cost.rate > 0 && (
+                        <>
+                          {`${cost.rate} ${cost.currencySymbol} / ${cost.ratePeriod}`}{' '}
+                          {_('Seconds')}
+                        </>
+                      )}
+                    </TableCell>
+                    <TableCell>
+                      {cost.totalCost} {cost.currencySymbol}
+                    </TableCell>
+                  </TableRow>
                 </TableBody>
               </StyledTable>
             </Box>
