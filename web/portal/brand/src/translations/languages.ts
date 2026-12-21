@@ -1,6 +1,6 @@
-import { Languages } from '@irontec/ivoz-ui/components/layout/LanguageSelector/LanguageSelector';
+import { Language } from '@irontec/ivoz-ui/store/i18n';
 
-export const languagesList: Languages = [
+export const languagesList: Language[] = [
   {
     name: 'English',
     locale: 'en-US',
