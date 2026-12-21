@@ -25,7 +25,7 @@ export interface Variant {
   documentation: string;
 }
 
-const DOC = '/doc/en/administration_portal/client';
+const DOC = '/doc/${language}/administration_portal/client';
 
 const activeCallsKpi = (activeCalls: ActiveCalls) => ({
   testId: 'kpi-active-calls',
