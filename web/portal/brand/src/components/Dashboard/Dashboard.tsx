@@ -171,7 +171,7 @@ const Dashboard = (): JSX.Element | null => {
         />
       </Panel>
 
-      <DocumentationLink href='/doc/en/administration_portal/brand/index.html' />
+      <DocumentationLink href='/doc/${language}/administration_portal/brand/index.html' />
     </DashboardGrid>
   );
 };
