@@ -1,7 +1,7 @@
-import AccountBadge from '@irontec/ivoz-ui/components/layout/TopBar/AccountBadge';
 import _ from '@irontec/ivoz-ui/services/translations/translate';
 
 import { Status } from '../../store/userStatus/status';
+import AccountBadge from '../AccountBadge';
 import { QrCode } from './QrCode';
 import {
   ContainerStatus,
@@ -16,7 +16,7 @@ const TerminalStatus = (props: { status: Status }): JSX.Element => {
   return (
     <StatusItem>
       <ContainerStatus>
-        {status.gsQRCode && <QrCode {...status} />}
+        <QrCode {...status} />
 
         <p>{status.userName}</p>
         <StyledCompanyName>{status.companyName}</StyledCompanyName>

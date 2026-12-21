@@ -1,6 +1,7 @@
 import AppRouteContentWrapper from '@irontec/ivoz-ui/components/AppRouteContentWrapper';
 import { RouteMap } from '@irontec/ivoz-ui/router/routeMapParser';
 
+import AccountBadge from './AccountBadge';
 import TerminalStatus from './TerminalStatus/TerminalStatus';
 import useTerminalStatus from './TerminalStatus/useTerminalStatus';
 
@@ -19,8 +20,14 @@ export default function AccountRouteContent(
     <AppRouteContentWrapper
       {...props}
       loggedIn={true}
-      accountBadge={{ color: status.registered ? 'success' : 'error' }}
-      accountMenuItems={<TerminalStatus status={status} />}
+      renderAvatar={(avatar) => (
+        <AccountBadge color={status.registered ? 'success' : 'error'}>
+          {avatar}
+        </AccountBadge>
+      )}
+      accountMenuItems={
+        status.gsQRCode ? <TerminalStatus status={status} /> : undefined
+      }
     />
   );
 }
