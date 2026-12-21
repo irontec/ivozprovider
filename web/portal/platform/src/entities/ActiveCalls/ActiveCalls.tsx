@@ -1,7 +1,7 @@
 import DefaultEntityBehavior from '@irontec/ivoz-ui/entities/DefaultEntityBehavior';
 import EntityInterface from '@irontec/ivoz-ui/entities/EntityInterface';
 import _ from '@irontec/ivoz-ui/services/translations/translate';
-import CellTowerIcon from '@mui/icons-material/CellTower';
+import PhoneInTalkIcon from '@mui/icons-material/PhoneInTalk';
 
 import { ActiveCallProperties } from './ActiveCallsProperties';
 
@@ -33,7 +33,7 @@ const properties: ActiveCallProperties = {
 
 const activeCalls: EntityInterface = {
   ...DefaultEntityBehavior,
-  icon: CellTowerIcon,
+  icon: PhoneInTalkIcon,
   columns: ['Brand', 'Company', 'Direction', 'Carrier', 'DdiProvider'],
   link: '/doc/${language}/administration_portal/platform/active_calls.html',
   iden: 'ActiveCalls',

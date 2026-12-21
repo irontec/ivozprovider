@@ -2,7 +2,7 @@ import { EntityValues } from '@irontec/ivoz-ui';
 import defaultEntityBehavior from '@irontec/ivoz-ui/entities/DefaultEntityBehavior';
 import EntityInterface from '@irontec/ivoz-ui/entities/EntityInterface';
 import _ from '@irontec/ivoz-ui/services/translations/translate';
-import AccountTreeIcon from '@mui/icons-material/AccountTree';
+import CurrencyExchangeIcon from '@mui/icons-material/CurrencyExchange';
 import { getI18n } from 'react-i18next';
 
 import { CurrencyProperties, CurrencyPropertyList } from './CurrencyProperties';
@@ -25,7 +25,7 @@ const properties: CurrencyProperties = {
 
 const Currency: EntityInterface = {
   ...defaultEntityBehavior,
-  icon: AccountTreeIcon,
+  icon: CurrencyExchangeIcon,
   link: '/doc/${language}/administration_portal/platform/currencies.html',
   iden: 'Currency',
   title: _('Currency', { count: 2 }),

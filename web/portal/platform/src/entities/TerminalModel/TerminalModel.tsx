@@ -2,7 +2,7 @@ import { EntityValue } from '@irontec/ivoz-ui';
 import defaultEntityBehavior from '@irontec/ivoz-ui/entities/DefaultEntityBehavior';
 import EntityInterface from '@irontec/ivoz-ui/entities/EntityInterface';
 import _ from '@irontec/ivoz-ui/services/translations/translate';
-import CallIcon from '@mui/icons-material/Call';
+import SmartphoneIcon from '@mui/icons-material/Smartphone';
 
 import GenericTemplate from './Field/GenericTemplate/GenericTemplate';
 import SpecificTemplate from './Field/SpecificTemplate/SpecificTemplate';
@@ -44,7 +44,7 @@ const properties: TerminalModelProperties = {
 
 const TerminalModel: EntityInterface = {
   ...defaultEntityBehavior,
-  icon: CallIcon,
+  icon: SmartphoneIcon,
   iden: 'TerminalModel',
   title: _('Terminal Model', { count: 2 }),
   path: '/terminal_models',

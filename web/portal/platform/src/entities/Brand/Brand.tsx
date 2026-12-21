@@ -2,7 +2,7 @@ import { EntityValue } from '@irontec/ivoz-ui';
 import defaultEntityBehavior from '@irontec/ivoz-ui/entities/DefaultEntityBehavior';
 import EntityInterface from '@irontec/ivoz-ui/entities/EntityInterface';
 import _ from '@irontec/ivoz-ui/services/translations/translate';
-import OfflinePinIcon from '@mui/icons-material/OfflinePin';
+import StorefrontIcon from '@mui/icons-material/Storefront';
 
 import Actions from './Action';
 import { BrandProperties, BrandPropertyList } from './BrandProperties';
@@ -109,7 +109,7 @@ const properties: BrandProperties = {
 
 const Brand: EntityInterface = {
   ...defaultEntityBehavior,
-  icon: OfflinePinIcon,
+  icon: StorefrontIcon,
   link: '/doc/${language}/administration_portal/platform/brands.html',
   iden: 'Brand',
   title: _('Brand', { count: 2 }),
