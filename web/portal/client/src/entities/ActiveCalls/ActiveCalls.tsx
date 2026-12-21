@@ -3,7 +3,7 @@ import EntityInterface, {
   OrderDirection,
 } from '@irontec/ivoz-ui/entities/EntityInterface';
 import _ from '@irontec/ivoz-ui/services/translations/translate';
-import ChatBubbleIcon from '@mui/icons-material/ChatBubble';
+import PhoneInTalkIcon from '@mui/icons-material/PhoneInTalk';
 
 import { BillableCallProperties } from './ActiveCallsProperties';
 
@@ -15,7 +15,7 @@ const properties: BillableCallProperties = {
 
 const activeCalls: EntityInterface = {
   ...DefaultEntityBehavior,
-  icon: ChatBubbleIcon,
+  icon: PhoneInTalkIcon,
   link: '/doc/${language}/administration_portal/client/vpbx/calls/active_calls.html',
   iden: 'ActiveCalls',
   title: _('Active call', { count: 2 }),

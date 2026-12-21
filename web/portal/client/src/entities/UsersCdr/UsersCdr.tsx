@@ -8,7 +8,7 @@ import EntityInterface, {
   OrderDirection,
 } from '@irontec/ivoz-ui/entities/EntityInterface';
 import _ from '@irontec/ivoz-ui/services/translations/translate';
-import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
+import HistoryIcon from '@mui/icons-material/History';
 
 import Actions from './Action';
 import { UsersCdrProperties } from './UsersCdrProperties';
@@ -97,7 +97,7 @@ export const ChildDecorator: ChildDecoratorType = (props) => {
 
 const usersCdr: EntityInterface = {
   ...defaultEntityBehavior,
-  icon: ChatBubbleOutlineIcon,
+  icon: HistoryIcon,
   link: '/doc/${language}/administration_portal/client/vpbx/calls/call_registry.html',
   iden: 'UsersCdr',
   title: _('Call registry', { count: 2 }),
