@@ -7,7 +7,7 @@ import EntityInterface, {
   ChildDecoratorType,
 } from '@irontec/ivoz-ui/entities/EntityInterface';
 import _ from '@irontec/ivoz-ui/services/translations/translate';
-import CallMissedOutgoingIcon from '@mui/icons-material/CallMissedOutgoing';
+import CableIcon from '@mui/icons-material/Cable';
 
 import {
   ProxyTrunkProperties,
@@ -61,7 +61,7 @@ const ProxyTrunk: EntityInterface = {
     create: true,
     iden: 'ProxyTrunks',
   },
-  icon: CallMissedOutgoingIcon,
+  icon: CableIcon,
   link: '/doc/${language}/administration_portal/platform/infrastructure/proxy_trunks.html',
   iden: 'ProxyTrunk',
   title: _('Proxy Trunk', { count: 2 }),
