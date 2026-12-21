@@ -9,7 +9,7 @@ import EntityInterface, {
 } from '@irontec/ivoz-ui/entities/EntityInterface';
 import { PartialPropertyList } from '@irontec/ivoz-ui/services/api/ParsedApiSpecInterface';
 import _ from '@irontec/ivoz-ui/services/translations/translate';
-import FavoriteIcon from '@mui/icons-material/Favorite';
+import HandshakeIcon from '@mui/icons-material/Handshake';
 
 import FriendsPattern from '../FriendsPattern/FriendsPattern';
 import Password from '../Terminal/Field/Password';
@@ -332,7 +332,7 @@ export const marshaller = (
 
 const Friend: EntityInterface = {
   ...defaultEntityBehavior,
-  icon: FavoriteIcon,
+  icon: HandshakeIcon,
   link: '/doc/${language}/administration_portal/client/vpbx/routing_endpoints/friends/index.html',
   iden: 'Friend',
   title: _('Friend', { count: 2 }),

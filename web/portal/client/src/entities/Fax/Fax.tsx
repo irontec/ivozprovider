@@ -1,7 +1,7 @@
 import defaultEntityBehavior from '@irontec/ivoz-ui/entities/DefaultEntityBehavior';
 import EntityInterface from '@irontec/ivoz-ui/entities/EntityInterface';
 import _ from '@irontec/ivoz-ui/services/translations/translate';
-import FaxIcon from '@mui/icons-material/Fax';
+import PrintIcon from '@mui/icons-material/Print';
 
 import { FaxProperties, FaxPropertyList } from './FaxProperties';
 
@@ -47,7 +47,7 @@ const columns = ['name', 'outgoingDdi', 'sendByEmail', 'email'];
 
 const fax: EntityInterface = {
   ...defaultEntityBehavior,
-  icon: FaxIcon,
+  icon: PrintIcon,
   link: '/doc/${language}/administration_portal/client/vpbx/faxes.html',
   iden: 'Fax',
   title: _('Fax', { count: 2 }),

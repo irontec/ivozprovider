@@ -4,7 +4,7 @@ import defaultEntityBehavior, {
 import EntityInterface from '@irontec/ivoz-ui/entities/EntityInterface';
 import { PartialPropertyList } from '@irontec/ivoz-ui/services/api/ParsedApiSpecInterface';
 import _ from '@irontec/ivoz-ui/services/translations/translate';
-import SettingsApplications from '@mui/icons-material/SettingsApplications';
+import EventRepeatIcon from '@mui/icons-material/EventRepeat';
 
 import { CallCsvSchedulerProperties } from './CallCsvSchedulerProperties';
 import LastExecution from './Field/LastExecution';
@@ -149,7 +149,7 @@ export const unmarshaller = (
 
 const CallCsvScheduler: EntityInterface = {
   ...defaultEntityBehavior,
-  icon: SettingsApplications,
+  icon: EventRepeatIcon,
   link: '/doc/${language}/administration_portal/client/vpbx/calls/call_csv_schedulers.html',
   iden: 'CallCsvScheduler',
   title: _('Call CSV scheduler', { count: 2 }),
