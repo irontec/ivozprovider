@@ -13,7 +13,7 @@ describe('in Ddis', () => {
     cy.prepareGenericPactInterceptors('DDIs');
     cy.before();
 
-    cy.get('svg[data-testid="PrecisionManufacturingIcon"]').first().click();
+    cy.get('svg[data-testid="HubIcon"]').first().click();
     cy.contains('DDIs').click();
 
     cy.get('header').should('contain', 'DDIs');
@@ -63,7 +63,7 @@ describe('in Ddis as a restricted admin without create privileges', () => {
     }).as('getRestrictedProfile');
     cy.before();
 
-    cy.get('svg[data-testid="PrecisionManufacturingIcon"]').first().click();
+    cy.get('svg[data-testid="HubIcon"]').first().click();
     cy.contains('DDIs').click();
 
     cy.get('header').should('contain', 'DDIs');
@@ -94,7 +94,7 @@ describe('in Ddis as a restricted admin with create but without update privilege
     }).as('getRestrictedProfile');
     cy.before();
 
-    cy.get('svg[data-testid="PrecisionManufacturingIcon"]').first().click();
+    cy.get('svg[data-testid="HubIcon"]').first().click();
     cy.contains('DDIs').click();
 
     cy.get('header').should('contain', 'DDIs');

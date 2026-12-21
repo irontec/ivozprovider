@@ -14,7 +14,7 @@ describe('in Ddi Webhook', () => {
       ...DdiItem,
     }).as('getDdi-1');
 
-    cy.get('svg[data-testid="PrecisionManufacturingIcon"]').first().click();
+    cy.get('svg[data-testid="HubIcon"]').first().click();
     cy.contains('DDIs').click();
     cy.get('header').should('contain', 'DDIs');
     cy.get('table').should('contain', DdiCollection.body[0].ddie164);

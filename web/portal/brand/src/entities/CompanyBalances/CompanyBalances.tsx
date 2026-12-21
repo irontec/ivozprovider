@@ -1,5 +1,5 @@
 import _ from '@irontec/ivoz-ui/services/translations/translate';
-import CurrencyYenIcon from '@mui/icons-material/CurrencyYen';
+import AccountBalanceIcon from '@mui/icons-material/AccountBalance';
 
 import Company from '../Company/Company';
 import Actions from './Action';
@@ -15,7 +15,7 @@ const CompanyBalances = {
     delete: false,
     iden: 'Companies',
   },
-  icon: CurrencyYenIcon,
+  icon: AccountBalanceIcon,
   link: '/doc/${language}/administration_portal/brand/billing/prepaid_balances.html',
   title: _('Prepaid Balance', { count: 2 }),
   localPath: '/prepaid_balance',
