@@ -170,7 +170,7 @@ const Dashboard = (): JSX.Element | null => {
         ])}
       />
 
-      <DocumentationLink href='/doc/en/user_portal/index.html' />
+      <DocumentationLink href='/doc/${language}/user_portal/index.html' />
     </DashboardGrid>
   );
 };
