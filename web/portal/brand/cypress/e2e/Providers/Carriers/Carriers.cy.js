@@ -6,7 +6,7 @@ describe('in Carriers', () => {
     cy.prepareGenericPactInterceptors('Carriers');
     cy.before();
 
-    cy.get('svg[data-testid="PrecisionManufacturingIcon"]').first().click();
+    cy.get('svg[data-testid="HubIcon"]').first().click();
     cy.contains('Carriers').click();
 
     cy.get('header').should('contain', 'Carriers');

@@ -4,7 +4,7 @@ import defaultEntityBehavior, {
 } from '@irontec/ivoz-ui/entities/DefaultEntityBehavior';
 import EntityInterface from '@irontec/ivoz-ui/entities/EntityInterface';
 import _ from '@irontec/ivoz-ui/services/translations/translate';
-import CallSplitIcon from '@mui/icons-material/CallSplit';
+import CallMadeIcon from '@mui/icons-material/CallMade';
 
 import Operator from './Field/Operator';
 import {
@@ -174,7 +174,7 @@ const unmarshaller: UnmarshallerType = (row, properties) => {
 
 const OutgoingRouting: EntityInterface = {
   ...defaultEntityBehavior,
-  icon: CallSplitIcon,
+  icon: CallMadeIcon,
   link: '/doc/${language}/administration_portal/brand/routing/outgoing_routings.html',
   iden: 'OutgoingRouting',
   title: _('Outgoing Routing', { count: 2 }),

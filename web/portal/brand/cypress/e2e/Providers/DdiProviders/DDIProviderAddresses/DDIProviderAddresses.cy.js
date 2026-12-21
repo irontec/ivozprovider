@@ -10,7 +10,7 @@ describe('in Ddis Provider Addresses', () => {
     cy.prepareGenericPactInterceptors('DDIs-Providers-Addresses');
     cy.before();
 
-    cy.get('svg[data-testid="PrecisionManufacturingIcon"]').first().click();
+    cy.get('svg[data-testid="HubIcon"]').first().click();
     cy.contains('DDI Providers').click();
 
     cy.get('svg[data-testid="DnsIcon"]').first().click();

@@ -2,7 +2,7 @@ import { EntityValues } from '@irontec/ivoz-ui';
 import defaultEntityBehavior from '@irontec/ivoz-ui/entities/DefaultEntityBehavior';
 import EntityInterface from '@irontec/ivoz-ui/entities/EntityInterface';
 import _ from '@irontec/ivoz-ui/services/translations/translate';
-import DynamicFormIcon from '@mui/icons-material/DynamicForm';
+import SipIcon from '@mui/icons-material/Sip';
 
 import {
   DdiProviderProperties,
@@ -44,7 +44,7 @@ const properties: DdiProviderProperties = {
 
 const DdiProvider: EntityInterface = {
   ...defaultEntityBehavior,
-  icon: DynamicFormIcon,
+  icon: SipIcon,
   link: '/doc/${language}/administration_portal/brand/providers/ddi_providers.html',
   iden: 'DdiProvider',
   title: _('DDI Provider', { count: 2 }),

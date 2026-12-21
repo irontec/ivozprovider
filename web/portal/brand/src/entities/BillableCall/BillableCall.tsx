@@ -4,7 +4,7 @@ import EntityInterface, {
   OrderDirection,
 } from '@irontec/ivoz-ui/entities/EntityInterface';
 import _ from '@irontec/ivoz-ui/services/translations/translate';
-import ChatBubbleIcon from '@mui/icons-material/ChatBubble';
+import CallIcon from '@mui/icons-material/Call';
 
 import Actions from './Action';
 import {
@@ -100,7 +100,7 @@ const properties: BillableCallProperties = {
 
 const BillableCall: EntityInterface = {
   ...defaultEntityBehavior,
-  icon: ChatBubbleIcon,
+  icon: CallIcon,
   link: '/doc/${language}/administration_portal/brand/calls/external_calls.html',
   iden: 'BillableCall',
   title: _('External call', { count: 2 }),
