@@ -1415,6 +1415,11 @@ Ivoz\Provider\Domain\Model\RatingProfile\RatingProfile:
             type: integer
             required: true
             description: 'Call duration'
+          - name: routingTag
+            in: formData
+            type: integer
+            required: false
+            description: 'Client routing tag id'
         responses:
           201:
             description: "Simulated Call"

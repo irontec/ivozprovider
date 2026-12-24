@@ -23,7 +23,8 @@ class SimulateCallByRatingProfile
         BrandInterface $brand,
         int $duration,
         string $phoneNumber,
-        int $ratingProfileId
+        int $ratingProfileId,
+        ?int $routingTagId
     ): TarificationInfo {
         if ($duration < 1) {
             $duration = 60;
@@ -44,6 +45,10 @@ class SimulateCallByRatingProfile
         }
 
         $subject = $this->getOwnerCgrSubject($ratingProfile);
+        if ($routingTagId) {
+            $subject .= $this->getRoutingTagCgrSubject($ratingProfile, $routingTagId);
+        }
+
         $brandTenant = $brand->getCgrTenant();
 
         $currency = $ratingProfile
@@ -79,6 +84,23 @@ class SimulateCallByRatingProfile
         }
 
         throw new \DomainException('Rating Profile owner not found', 404);
+    }
+
+    private function getRoutingTagCgrSubject(RatingProfileInterface $ratingProfile, int $routingTagId): string
+    {
+        $company = $ratingProfile->getCompany();
+        if (!$company) {
+            throw new \DomainException('Routing Tag not found', 404);
+        }
+
+        foreach ($company->getRelRoutingTags() as $relRoutingTag) {
+            $routingTag = $relRoutingTag->getRoutingTag();
+            if ($routingTag->getId() === $routingTagId) {
+                return $routingTag->getCgrSubject();
+            }
+        }
+
+        throw new \DomainException('Routing Tag not found', 404);
     }
 
     protected function simulateCall(int $duration, string $brandTenant, string $subject, string $phone, CurrencyInterface $currency): TarificationInfo

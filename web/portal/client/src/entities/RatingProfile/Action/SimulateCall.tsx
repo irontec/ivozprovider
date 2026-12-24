@@ -1,3 +1,4 @@
+import { DropdownChoices } from '@irontec/ivoz-ui';
 import ErrorMessageComponent from '@irontec/ivoz-ui/components/ErrorMessageComponent';
 import { MoreMenuItem } from '@irontec/ivoz-ui/components/List/Content/Shared/MoreChildEntityLinks';
 import {
@@ -10,6 +11,7 @@ import {
   GlobalActionItemProps,
   isSingleRowAction,
 } from '@irontec/ivoz-ui/router/routeMapParser';
+import { Autocomplete } from '@irontec/ivoz-ui/services/form/Field/Autocomplete';
 import { StyledTextField } from '@irontec/ivoz-ui/services/form/Field/TextField/TextField.styles';
 import _ from '@irontec/ivoz-ui/services/translations/translate';
 import CurrencyExchangeIcon from '@mui/icons-material/CurrencyExchange';
@@ -24,6 +26,7 @@ import {
 import { ReactElement, useState } from 'react';
 import { useStoreActions } from 'store';
 
+import RoutingTagSelectOptions from '../../RoutingTag/SelectOptions';
 import RatingProfile from '../RatingProfile';
 
 type SimulateCallResponseType = {
@@ -69,6 +72,10 @@ const SimulateCall: ActionFunctionComponent = (
   const [phoneNumber, setPhoneNumber] = useState('');
   const defaultDuration = 60;
   const [duration, setDuration] = useState(defaultDuration);
+  const [routingTag, setRoutingTag] = useState<number | string>('');
+  const [routingTagChoices, setRoutingTagChoices] = useState<DropdownChoices>(
+    {}
+  );
 
   const apiPost = useStoreActions((actions) => {
     return actions.api.post;
@@ -77,6 +84,12 @@ const SimulateCall: ActionFunctionComponent = (
 
   const handleClickOpen = () => {
     setOpen(true);
+
+    RoutingTagSelectOptions({
+      callback: (options: DropdownChoices) => {
+        setRoutingTagChoices(options);
+      },
+    });
   };
 
   const handleClose = () => {
@@ -85,6 +98,8 @@ const SimulateCall: ActionFunctionComponent = (
     setErrorMsg('');
     setPhoneNumber('');
     setDuration(defaultDuration);
+    setRoutingTag('');
+    setRoutingTagChoices({});
     setCost(undefined);
   };
 
@@ -104,6 +119,7 @@ const SimulateCall: ActionFunctionComponent = (
       values: {
         number: phoneNumber,
         duration,
+        ...(routingTag && { routingTag }),
       },
       contentType: 'application/x-www-form-urlencoded',
       silenceErrors: true,
@@ -196,6 +212,24 @@ const SimulateCall: ActionFunctionComponent = (
                     }}
                     hasChanged={false}
                   />
+                  {Object.keys(routingTagChoices).length > 0 && (
+                    <Autocomplete
+                      name='routingTag'
+                      label={_('Routing Tag', { count: 1 })}
+                      value={routingTag}
+                      choices={routingTagChoices}
+                      multiple={false}
+                      required={false}
+                      disabled={false}
+                      hasChanged={false}
+                      onChange={(event) => {
+                        setRoutingTag(event.target.value ?? '');
+                      }}
+                      onBlur={() => {
+                        return;
+                      }}
+                    />
+                  )}
                 </Box>
               )}
               {cost && (
