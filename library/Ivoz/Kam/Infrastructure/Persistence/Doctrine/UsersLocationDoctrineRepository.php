@@ -62,25 +62,23 @@ class UsersLocationDoctrineRepository extends ServiceEntityRepository implements
 
     /**
      * @param string[] $domains
-     * @return UsersLocationInterface[]
      */
-    public function findByDomains(array $domains): array
+    public function countByDomains(array $domains): int
     {
+        if (empty($domains)) {
+            return 0;
+        }
+
         $qb = $this->createQueryBuilder('self');
         $qb
-            ->select('self')
+            ->select("COUNT(DISTINCT CONCAT(self.username, '@', self.domain))")
             ->addCriteria(
                 CriteriaHelper::fromArray([
                     [ 'domain', 'in', $domains ],
                 ])
             );
 
-        /** @var UsersLocationInterface[] $results **/
-        $results = $qb->getQuery()->getResult();
-
-        return $this->filterByExpires(
-            $results
-        );
+        return (int) $qb->getQuery()->getSingleScalarResult();
     }
 
     /**
