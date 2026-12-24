@@ -8,7 +8,7 @@ import EntityInterface, {
   ChildDecoratorType,
 } from '@irontec/ivoz-ui/entities/EntityInterface';
 import _ from '@irontec/ivoz-ui/services/translations/translate';
-import PlayLessonIcon from '@mui/icons-material/PlayLesson';
+import SettingsEthernetIcon from '@mui/icons-material/SettingsEthernet';
 
 import {
   MediaRelaySetProperties,
@@ -58,7 +58,7 @@ const ChildDecorator: ChildDecoratorType = (props) => {
 
 const MediaRelaySet: EntityInterface = {
   ...defaultEntityBehavior,
-  icon: PlayLessonIcon,
+  icon: SettingsEthernetIcon,
   link: '/doc/${language}/administration_portal/platform/infrastructure/media_relay_sets.html',
   iden: 'MediaRelaySet',
   title: _('Media Relay Set', { count: 2 }),

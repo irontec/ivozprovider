@@ -46828,6 +46828,22 @@
                     "description": "",
                     "type": "integer"
                 },
+                "vpbxNum": {
+                    "description": "",
+                    "type": "integer"
+                },
+                "residentialNum": {
+                    "description": "",
+                    "type": "integer"
+                },
+                "retailNum": {
+                    "description": "",
+                    "type": "integer"
+                },
+                "wholesaleNum": {
+                    "description": "",
+                    "type": "integer"
+                },
                 "productName": {
                     "description": "",
                     "type": "string"

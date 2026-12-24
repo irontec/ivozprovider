@@ -6,7 +6,7 @@ import { useEffect, useMemo } from 'react';
 import { RouteObject, useRoutes } from 'react-router-dom';
 import { useStoreActions } from 'store';
 
-import Dashboard from '../components/Dashboard/Dashboard.styles';
+import Dashboard from '../components/Dashboard';
 import addCustomRoutes from './addCustomRoutes';
 import useEntityMap from './useEntityMap';
 

@@ -2,7 +2,7 @@ import defaultEntityBehavior from '@irontec/ivoz-ui/entities/DefaultEntityBehavi
 import EntityInterface from '@irontec/ivoz-ui/entities/EntityInterface';
 import { EntityValues } from '@irontec/ivoz-ui/services/entity/EntityService';
 import _ from '@irontec/ivoz-ui/services/translations/translate';
-import WatchLaterIcon from '@mui/icons-material/WatchLater';
+import RouterIcon from '@mui/icons-material/Router';
 
 import { SurvivalDeviceProperties } from './SurvivalDeviceProperties';
 
@@ -39,7 +39,7 @@ const columns = ['name', 'proxy', 'description'];
 
 const survivalDevice: EntityInterface = {
   ...defaultEntityBehavior,
-  icon: WatchLaterIcon,
+  icon: RouterIcon,
   iden: 'SurvivalDevice',
   title: _('Survival Device', { count: 2 }),
   path: '/survival_devices',

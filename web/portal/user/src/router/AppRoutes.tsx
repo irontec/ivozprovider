@@ -1,11 +1,11 @@
 import parseRoutes, { RouteSpec } from '@irontec/ivoz-ui/router/parseRoutes';
 import RouteContent from '@irontec/ivoz-ui/router/RouteContent';
 import ParsedApiSpecInterface from '@irontec/ivoz-ui/services/api/ParsedApiSpecInterface';
-import AppRouteContentWrapper from 'components/AppRouteContentWrapper';
 import { useEffect, useMemo } from 'react';
 import { RouteObject, useRoutes } from 'react-router-dom';
 import { useStoreActions } from 'store';
 
+import AccountRouteContent from '../components/AccountRouteContent';
 import Dashboard from '../components/Dashboard';
 import addCustomRoutes from './addCustomRoutes';
 import useEntityMap from './useEntityMap';
@@ -29,9 +29,9 @@ export default function AppRoutes(props: AppRoutesProps) {
   routes.push({
     path: baseUrl,
     element: (
-      <AppRouteContentWrapper loggedIn={true} routeMap={entityMap}>
+      <AccountRouteContent routeMap={entityMap}>
         <Dashboard />
-      </AppRouteContentWrapper>
+      </AccountRouteContent>
     ),
   });
 
@@ -41,9 +41,9 @@ export default function AppRoutes(props: AppRoutesProps) {
     routes.push({
       path: baseUrl + route.path.substring(1),
       element: (
-        <AppRouteContentWrapper loggedIn={true} routeMap={entityMap}>
+        <AccountRouteContent routeMap={entityMap}>
           <RouteContent route={route} routeMap={entityMap} {...props} />
-        </AppRouteContentWrapper>
+        </AccountRouteContent>
       ),
     });
   });

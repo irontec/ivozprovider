@@ -1,3 +1,3 @@
-import StyledDashboard from './Dashboard.styles';
+import Dashboard from './Dashboard';
 
-export default StyledDashboard;
+export default Dashboard;

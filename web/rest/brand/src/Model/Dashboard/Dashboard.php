@@ -46,6 +46,30 @@ class Dashboard
     protected $carrierNum;
 
     /**
+     * @var integer
+     * @AttributeDefinition(type="int")
+     */
+    protected $vpbxNum;
+
+    /**
+     * @var integer
+     * @AttributeDefinition(type="int")
+     */
+    protected $residentialNum;
+
+    /**
+     * @var integer
+     * @AttributeDefinition(type="int")
+     */
+    protected $retailNum;
+
+    /**
+     * @var integer
+     * @AttributeDefinition(type="int")
+     */
+    protected $wholesaleNum;
+
+    /**
      * @var string
      * @AttributeDefinition(type="string")
      */
@@ -60,6 +84,10 @@ class Dashboard
         int $clientNum,
         int $ddiNum,
         int $carrierNum,
+        int $vpbxNum,
+        int $residentialNum,
+        int $retailNum,
+        int $wholesaleNum,
         string $productName = 'Ivoz Provider'
     ) {
         $this->brand = $brand;
@@ -67,6 +95,10 @@ class Dashboard
         $this->clientNum = $clientNum;
         $this->ddiNum = $ddiNum;
         $this->carrierNum = $carrierNum;
+        $this->vpbxNum = $vpbxNum;
+        $this->residentialNum = $residentialNum;
+        $this->retailNum = $retailNum;
+        $this->wholesaleNum = $wholesaleNum;
         $this->productName = $productName;
     }
 
@@ -96,6 +128,26 @@ class Dashboard
     public function getCarrierNum(): int
     {
         return $this->carrierNum;
+    }
+
+    public function getVpbxNum(): int
+    {
+        return $this->vpbxNum;
+    }
+
+    public function getResidentialNum(): int
+    {
+        return $this->residentialNum;
+    }
+
+    public function getRetailNum(): int
+    {
+        return $this->retailNum;
+    }
+
+    public function getWholesaleNum(): int
+    {
+        return $this->wholesaleNum;
     }
 
     public function getProductName(): string

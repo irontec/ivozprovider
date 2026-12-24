@@ -46,7 +46,7 @@ const properties: WebPortalProperties = {
   productName: {
     label: _('Product Name'),
     maxLength: 64,
-    helpText: _(`Will be shown in Dashboard`),
+    helpText: _(`Will be shown in the top bar`),
   },
 };
 

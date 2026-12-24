@@ -11,7 +11,7 @@ describe('in Ddi Providers DDIs', () => {
     }).as('getDdiProvider-1');
     cy.before();
 
-    cy.get('svg[data-testid="PrecisionManufacturingIcon"]').first().click();
+    cy.get('svg[data-testid="HubIcon"]').first().click();
     cy.contains('DDI Providers').click();
 
     cy.get('td button svg[data-testid="MoreHorizIcon"]').first().click();
