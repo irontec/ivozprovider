@@ -1,4 +1,5 @@
 import DashboardItem from '../../fixtures/My/Dashboard/getDashboard.json';
+import ProfileItem from '../../fixtures/My/Profile/getProfile.json';
 
 describe('Dashboard', () => {
   beforeEach(() => {
@@ -77,5 +78,24 @@ describe('Dashboard', () => {
           cy.get('td').eq(3).should('contain.text', row.maxCalls);
         });
     });
+  });
+});
+
+describe('Dashboard for an administrator without read access', () => {
+  beforeEach(() => {
+    cy.prepareGenericPactInterceptors('Dashboard-restricted');
+    cy.intercept('GET', '**/api/platform/my/profile', {
+      ...ProfileItem,
+      body: { ...ProfileItem.body, restricted: true, acls: [] },
+    });
+    cy.before();
+  });
+
+  it('neither shows nor requests what it cannot read', () => {
+    cy.get('[data-testid=information]').should('exist');
+    cy.get('[data-testid=kpi-active-calls]').should('not.exist');
+    cy.get('[data-testid=calls-by-direction]').should('not.exist');
+
+    cy.get('@getMyActiveCalls.all').should('have.length', 0);
   });
 });

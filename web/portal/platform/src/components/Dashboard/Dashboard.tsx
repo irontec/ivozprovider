@@ -17,7 +17,7 @@ import PeopleIcon from '@mui/icons-material/People';
 import PhoneInTalkIcon from '@mui/icons-material/PhoneInTalk';
 import WorkIcon from '@mui/icons-material/Work';
 import { useEffect, useState } from 'react';
-import { useStoreActions } from 'store';
+import { useStoreActions, useStoreState } from 'store';
 
 import { ActiveCalls, DashboardData } from './@types';
 
@@ -31,14 +31,17 @@ const average = (total: number, count: number): number => {
   return Math.round((total / count) * 10) / 10;
 };
 
-const NO_ACTIVE_CALLS: ActiveCalls = { total: 0, inbound: 0, outbound: 0 };
+const PolledActiveCalls = ({
+  children,
+}: {
+  children: (activeCalls: ActiveCalls | null) => JSX.Element;
+}): JSX.Element => children(usePolledGet<ActiveCalls>('/my/active_calls'));
 
 const Dashboard = (): JSX.Element | null => {
   const [data, setData] = useState<DashboardData | null>(null);
   const apiGet = useStoreActions((store) => store.api.get);
+  const aboutMe = useStoreState((state) => state.clientSession.aboutMe.profile);
   const [, cancelToken] = useCancelToken();
-  const activeCalls =
-    usePolledGet<ActiveCalls>('/my/active_calls') ?? NO_ACTIVE_CALLS;
 
   useEffect(() => {
     apiGet({
@@ -51,21 +54,29 @@ const Dashboard = (): JSX.Element | null => {
     });
   }, [apiGet, cancelToken]);
 
-  if (!data) {
+  if (!data || !aboutMe) {
     return null;
   }
 
   const { admin } = data;
+  const canReadActiveCalls =
+    !aboutMe.restricted ||
+    aboutMe.acls.some((acl) => acl.iden === '_ActiveCalls' && acl.read);
 
-  return (
+  const renderGrid = (activeCalls: ActiveCalls | null) => (
     <DashboardGrid>
-      <KpiCard
-        testId='kpi-active-calls'
-        Icon={PhoneInTalkIcon}
-        label={_('Active call', { count: 2 })}
-        value={activeCalls.total}
-        link={{ to: '/platform/active_calls', label: _('Go to Active Calls') }}
-      />
+      {canReadActiveCalls && (
+        <KpiCard
+          testId='kpi-active-calls'
+          Icon={PhoneInTalkIcon}
+          label={_('Active call', { count: 2 })}
+          value={activeCalls?.total}
+          link={{
+            to: '/platform/active_calls',
+            label: _('Go to Active Calls'),
+          }}
+        />
+      )}
       <KpiCard
         testId='kpi-brands'
         Icon={BusinessIcon}
@@ -104,30 +115,34 @@ const Dashboard = (): JSX.Element | null => {
           brand.maxCalls,
         ])}
       />
-      <Panel
-        title={_('Active call', { count: 2 })}
-        span={4}
-        testId='calls-by-direction'
-      >
-        <DonutChart
-          total={activeCalls.total}
-          caption={_('Total')}
-          segments={[
-            {
-              key: 'outbound',
-              color: PRIMARY,
-              label: _('Outbound'),
-              value: activeCalls.outbound,
-            },
-            {
-              key: 'inbound',
-              color: SECONDARY,
-              label: _('Inbound'),
-              value: activeCalls.inbound,
-            },
-          ]}
-        />
-      </Panel>
+      {canReadActiveCalls && (
+        <Panel
+          title={_('Active call', { count: 2 })}
+          span={4}
+          testId='calls-by-direction'
+        >
+          {activeCalls && (
+            <DonutChart
+              total={activeCalls.total}
+              caption={_('Total')}
+              segments={[
+                {
+                  key: 'outbound',
+                  color: PRIMARY,
+                  label: _('Outbound'),
+                  value: activeCalls.outbound,
+                },
+                {
+                  key: 'inbound',
+                  color: SECONDARY,
+                  label: _('Inbound'),
+                  value: activeCalls.inbound,
+                },
+              ]}
+            />
+          )}
+        </Panel>
+      )}
 
       <Panel title={_('Clients by type')} span={4} testId='clients-by-type'>
         <BarChart
@@ -185,6 +200,12 @@ const Dashboard = (): JSX.Element | null => {
 
       <DocumentationLink href='/doc/${language}/administration_portal/platform/index.html' />
     </DashboardGrid>
+  );
+
+  return canReadActiveCalls ? (
+    <PolledActiveCalls>{renderGrid}</PolledActiveCalls>
+  ) : (
+    renderGrid(null)
   );
 };
 
