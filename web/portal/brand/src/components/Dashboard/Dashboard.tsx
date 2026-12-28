@@ -28,17 +28,62 @@ import {
 
 const [PRIMARY, SECONDARY] = dashboardColors;
 
-const NO_ACTIVE_CALLS: ActiveCalls = { total: 0, inbound: 0, outbound: 0 };
+const ActiveCallsCard = (): JSX.Element => {
+  const activeCalls = usePolledGet<ActiveCalls>('/my/active_calls');
+
+  return (
+    <KpiCard
+      testId='kpi-active-calls'
+      Icon={PhoneInTalkIcon}
+      label={_('Active call', { count: 2 })}
+      value={activeCalls?.total}
+      link={{ to: '/brand/active_calls', label: _('Go to Active Calls') }}
+      detail={
+        activeCalls
+          ? _('{{outbound}} outbound · {{inbound}} inbound', {
+              outbound: activeCalls.outbound,
+              inbound: activeCalls.inbound,
+            })
+          : undefined
+      }
+    />
+  );
+};
+
+const DevicesPanel = (): JSX.Element => {
+  const devices = usePolledGet<RegistrationSummary>('/my/registration_summary');
+
+  return (
+    <Panel title={_('Registered devices')} span={4} testId='devices'>
+      {devices && (
+        <DonutChart
+          total={devices.active}
+          caption={_('of {{total}}', { total: devices.total })}
+          segments={[
+            {
+              key: 'registered',
+              color: PRIMARY,
+              label: _('Registered'),
+              value: devices.active,
+            },
+            {
+              key: 'not-registered',
+              color: SECONDARY,
+              label: _('Not registered'),
+              value: devices.total - devices.active,
+            },
+          ]}
+        />
+      )}
+    </Panel>
+  );
+};
 
 const Dashboard = (): JSX.Element | null => {
   const [data, setData] = useState<DashboardData | null>(null);
   const apiGet = useStoreActions((store) => store.api.get);
   const aboutMe = useStoreState((state) => state.clientSession.aboutMe.profile);
   const [, cancelToken] = useCancelToken();
-  const activeCalls =
-    usePolledGet<ActiveCalls>('/my/active_calls') ?? NO_ACTIVE_CALLS;
-  const devices = usePolledGet<RegistrationSummary>('/my/registration_summary');
-
   useEffect(() => {
     apiGet({
       path: '/my/dashboard',
@@ -53,6 +98,10 @@ const Dashboard = (): JSX.Element | null => {
   if (!data || !aboutMe) {
     return null;
   }
+
+  const canRead = (iden: string) =>
+    !aboutMe.restricted ||
+    aboutMe.acls.some((acl) => acl.iden === iden && acl.read);
 
   const { brand } = data;
   const clientTypes: { key: ClientType; label: ReactNode; value: number }[] = [
@@ -81,17 +130,7 @@ const Dashboard = (): JSX.Element | null => {
 
   return (
     <DashboardGrid>
-      <KpiCard
-        testId='kpi-active-calls'
-        Icon={PhoneInTalkIcon}
-        label={_('Active call', { count: 2 })}
-        value={activeCalls.total}
-        link={{ to: '/brand/active_calls', label: _('Go to Active Calls') }}
-        detail={_('{{outbound}} outbound · {{inbound}} inbound', {
-          outbound: activeCalls.outbound,
-          inbound: activeCalls.inbound,
-        })}
-      />
+      {canRead('_ActiveCalls') && <ActiveCallsCard />}
       <KpiCard
         testId='kpi-clients'
         Icon={WorkIcon}
@@ -125,28 +164,7 @@ const Dashboard = (): JSX.Element | null => {
           client.maxCalls,
         ])}
       />
-      <Panel title={_('Registered devices')} span={4} testId='devices'>
-        {devices && (
-          <DonutChart
-            total={devices.active}
-            caption={_('of {{total}}', { total: devices.total })}
-            segments={[
-              {
-                key: 'registered',
-                color: PRIMARY,
-                label: _('Registered'),
-                value: devices.active,
-              },
-              {
-                key: 'not-registered',
-                color: SECONDARY,
-                label: _('Not registered'),
-                value: devices.total - devices.active,
-              },
-            ]}
-          />
-        )}
-      </Panel>
+      {canRead('_RegistrationSummary') && <DevicesPanel />}
 
       <Panel title={_('Clients by type')} span={4} testId='clients-by-type'>
         <BarChart bars={visibleClientTypes} />
