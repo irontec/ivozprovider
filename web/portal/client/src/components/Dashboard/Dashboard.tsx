@@ -16,15 +16,17 @@ import { ActiveCalls, DashboardData } from './@types';
 import ChannelUsagePanel from './ChannelUsagePanel';
 import { residential, retail, vpbx, wholesale } from './variants';
 
-const NO_ACTIVE_CALLS: ActiveCalls = { total: 0, inbound: 0, outbound: 0 };
+const PolledActiveCalls = ({
+  children,
+}: {
+  children: (activeCalls: ActiveCalls | null) => JSX.Element;
+}): JSX.Element => children(usePolledGet<ActiveCalls>('/my/active_calls'));
 
 const Dashboard = (): JSX.Element | null => {
   const [data, setData] = useState<DashboardData | null>(null);
   const apiGet = useStoreActions((store) => store.api.get);
   const aboutMe = useStoreState((state) => state.clientSession.aboutMe.profile);
   const [, cancelToken] = useCancelToken();
-  const activeCalls =
-    usePolledGet<ActiveCalls>('/my/active_calls') ?? NO_ACTIVE_CALLS;
 
   useEffect(() => {
     apiGet({
@@ -63,40 +65,55 @@ const Dashboard = (): JSX.Element | null => {
     return null;
   }
 
-  const { kpis, latest, documentation } = variant(data, activeCalls);
+  const canReadActiveCalls =
+    !aboutMe.restricted ||
+    aboutMe.acls.some((acl) => acl.iden === '_ActiveCalls' && acl.read);
+  const canReadChannelUsages =
+    !aboutMe.restricted ||
+    aboutMe.acls.some((acl) => acl.iden === 'ChannelUsages' && acl.read);
 
-  return (
-    <DashboardGrid>
-      {kpis.map((kpi) => (
-        <KpiCard key={kpi.testId} {...kpi} span={12 / kpis.length} />
-      ))}
-      <ChannelUsagePanel />
-      <TablePanel {...latest} span={8} testId='latest' />
-      <Panel title={_('Client information')} span={4} testId='information'>
-        <InfoList
-          rows={[
-            { key: 'name', label: _('Name'), value: data.client?.name },
-            { key: 'nif', label: _('NIF'), value: data.client?.nif },
-            {
-              key: 'postalCode',
-              label: _('Postal code'),
-              value: data.client?.postalCode,
-            },
-            {
-              key: 'domainUsers',
-              label: _('Domain Users'),
-              value: data.client?.domainUsers,
-            },
-            {
-              key: 'maxCalls',
-              label: _('Max calls'),
-              value: data.client?.maxCalls,
-            },
-          ]}
-        />
-      </Panel>
-      <DocumentationLink href={documentation} />
-    </DashboardGrid>
+  const renderGrid = (activeCalls?: ActiveCalls | null) => {
+    const { kpis, latest, documentation } = variant(data, activeCalls);
+
+    return (
+      <DashboardGrid>
+        {kpis.map((kpi) => (
+          <KpiCard key={kpi.testId} {...kpi} span={12 / kpis.length} />
+        ))}
+        {canReadChannelUsages && <ChannelUsagePanel />}
+        <TablePanel {...latest} span={8} testId='latest' />
+        <Panel title={_('Client information')} span={4} testId='information'>
+          <InfoList
+            rows={[
+              { key: 'name', label: _('Name'), value: data.client?.name },
+              { key: 'nif', label: _('NIF'), value: data.client?.nif },
+              {
+                key: 'postalCode',
+                label: _('Postal code'),
+                value: data.client?.postalCode,
+              },
+              {
+                key: 'domainUsers',
+                label: _('Domain Users'),
+                value: data.client?.domainUsers,
+              },
+              {
+                key: 'maxCalls',
+                label: _('Max calls'),
+                value: data.client?.maxCalls,
+              },
+            ]}
+          />
+        </Panel>
+        <DocumentationLink href={documentation} />
+      </DashboardGrid>
+    );
+  };
+
+  return canReadActiveCalls ? (
+    <PolledActiveCalls>{renderGrid}</PolledActiveCalls>
+  ) : (
+    renderGrid()
   );
 };
 

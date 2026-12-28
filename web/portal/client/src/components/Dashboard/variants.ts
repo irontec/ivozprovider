@@ -27,21 +27,39 @@ export interface Variant {
 
 const DOC = '/doc/${language}/administration_portal/client';
 
-const activeCallsKpi = (activeCalls: ActiveCalls) => ({
+const activeCallsKpi = (activeCalls: ActiveCalls | null) => ({
   testId: 'kpi-active-calls',
   Icon: PhoneInTalkIcon,
   label: _('Active call', { count: 2 }),
-  value: activeCalls.total,
+  value: activeCalls?.total,
   link: { to: '/client/active_calls', label: _('Go to Active Calls') },
 });
 
-const activeCallsWithDirection = (activeCalls: ActiveCalls) => ({
+const activeCallsWithDirection = (activeCalls: ActiveCalls | null) => ({
   ...activeCallsKpi(activeCalls),
-  detail: _('{{outbound}} outbound · {{inbound}} inbound', {
-    outbound: activeCalls.outbound,
-    inbound: activeCalls.inbound,
-  }),
+  detail: activeCalls
+    ? _('{{outbound}} outbound · {{inbound}} inbound', {
+        outbound: activeCalls.outbound,
+        inbound: activeCalls.inbound,
+      })
+    : undefined,
 });
+
+const directionKpis = (activeCalls: ActiveCalls | null) => [
+  activeCallsKpi(activeCalls),
+  {
+    testId: 'kpi-inbound',
+    Icon: CallReceivedIcon,
+    label: _('Inbound Call', { count: 2 }),
+    value: activeCalls?.inbound,
+  },
+  {
+    testId: 'kpi-outbound',
+    Icon: CallMadeIcon,
+    label: _('Outbound Call', { count: 2 }),
+    value: activeCalls?.outbound,
+  },
+];
 
 const ddiKpi = (data: DashboardData) => ({
   testId: 'kpi-ddis',
@@ -55,23 +73,9 @@ const deviceColumns = () => [_('Name'), _('Description'), _('Outgoing DDI')];
 
 export const wholesale = (
   data: DashboardData,
-  activeCalls: ActiveCalls
+  activeCalls?: ActiveCalls | null
 ): Variant => ({
-  kpis: [
-    activeCallsKpi(activeCalls),
-    {
-      testId: 'kpi-inbound',
-      Icon: CallReceivedIcon,
-      label: _('Inbound Call', { count: 2 }),
-      value: activeCalls.inbound,
-    },
-    {
-      testId: 'kpi-outbound',
-      Icon: CallMadeIcon,
-      label: _('Outbound Call', { count: 2 }),
-      value: activeCalls.outbound,
-    },
-  ],
+  kpis: activeCalls === undefined ? [] : directionKpis(activeCalls),
   latest: {
     title: _('Last Calls'),
     link: { to: '/client/billable_calls', label: _('View all') },
@@ -88,10 +92,12 @@ export const wholesale = (
 
 export const residential = (
   data: DashboardData,
-  activeCalls: ActiveCalls
+  activeCalls?: ActiveCalls | null
 ): Variant => ({
   kpis: [
-    activeCallsWithDirection(activeCalls),
+    ...(activeCalls === undefined
+      ? []
+      : [activeCallsWithDirection(activeCalls)]),
     {
       testId: 'kpi-residential-devices',
       Icon: DevicesIcon,
@@ -126,10 +132,12 @@ export const residential = (
 
 export const retail = (
   data: DashboardData,
-  activeCalls: ActiveCalls
+  activeCalls?: ActiveCalls | null
 ): Variant => ({
   kpis: [
-    activeCallsWithDirection(activeCalls),
+    ...(activeCalls === undefined
+      ? []
+      : [activeCallsWithDirection(activeCalls)]),
     {
       testId: 'kpi-retail-accounts',
       Icon: DevicesIcon,
@@ -157,10 +165,12 @@ export const retail = (
 
 export const vpbx = (
   data: DashboardData,
-  activeCalls: ActiveCalls
+  activeCalls?: ActiveCalls | null
 ): Variant => ({
   kpis: [
-    activeCallsWithDirection(activeCalls),
+    ...(activeCalls === undefined
+      ? []
+      : [activeCallsWithDirection(activeCalls)]),
     {
       testId: 'kpi-users',
       Icon: PeopleIcon,
