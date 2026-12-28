@@ -22,9 +22,8 @@ interface UsersLocationRepository extends ObjectRepository
 
     /**
      * @param string[] $domains
-     * @return UsersLocationInterface[]
      */
-    public function findByDomains(array $domains): array;
+    public function countByDomains(array $domains): int;
 
     /**
      * @param string[] $names

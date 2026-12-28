@@ -24,10 +24,7 @@ class BrandRegistrationSummary
     ) {
     }
 
-    /**
-     * @return array|\Ivoz\Kam\Domain\Model\UsersLocation\UsersLocationInterface[]
-     */
-    public function getUsersLocations(BrandInterface $brand)
+    public function countUsersLocations(BrandInterface $brand): int
     {
         $domains = $this->domainRepository->findByBrandId(
             (int) $brand->getId()
@@ -38,11 +35,9 @@ class BrandRegistrationSummary
             $domainFqdns[] = $domain->getDomain();
         }
 
-        $userLocations = $this->usersLocationRepository->findByDomains(
+        return $this->usersLocationRepository->countByDomains(
             $domainFqdns
         );
-
-        return $userLocations;
     }
 
     /**
