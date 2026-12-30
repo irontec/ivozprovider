@@ -2,7 +2,7 @@ import { EntityValues } from '@irontec/ivoz-ui';
 import defaultEntityBehavior from '@irontec/ivoz-ui/entities/DefaultEntityBehavior';
 import EntityInterface from '@irontec/ivoz-ui/entities/EntityInterface';
 import _ from '@irontec/ivoz-ui/services/translations/translate';
-import FormatListNumberedIcon from '@mui/icons-material/FormatListNumbered';
+import ChecklistIcon from '@mui/icons-material/Checklist';
 
 import {
   MatchListProperties,
@@ -20,7 +20,7 @@ const properties: MatchListProperties = {
 
 const MatchList: EntityInterface = {
   ...defaultEntityBehavior,
-  icon: FormatListNumberedIcon,
+  icon: ChecklistIcon,
   link: '/doc/${language}/administration_portal/brand/settings/generic_match_lists.html',
   iden: 'MatchList',
   title: _('Generic Match List', { count: 2 }),

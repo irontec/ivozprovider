@@ -35,7 +35,11 @@
         ],
         "clientNum": 4,
         "ddiNum": 3,
-        "carrierNum": 2
+        "carrierNum": 2,
+        "vpbxNum": 2,
+        "residentialNum": 1,
+        "retailNum": 1,
+        "wholesaleNum": 0
     },
     "headers": {
         "content-type": "application/json; charset=utf-8"

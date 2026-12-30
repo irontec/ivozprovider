@@ -3,15 +3,14 @@ describe('in Language', () => {
     cy.prepareGenericPactInterceptors('Language');
     cy.before();
     cy.get('.title').should('contain', 'Operator information');
-    cy.get('header button svg[data-testid="SettingsOutlinedIcon"]').click();
   });
 
   ///////////////////////
   // Modify Spanish Language
   ///////////////////////
   it('can modify Spanish Language', () => {
-    cy.get('#mui-component-select-language').click();
-    cy.get(`li[data-value=es-ES]`).click();
+    cy.get('.language-toggle').click();
+    cy.contains('.language-option', 'Español').click();
     cy.get('.title').should('contain', 'Información de operador');
   });
 
@@ -19,8 +18,8 @@ describe('in Language', () => {
   // Modify Catalan Language
   ///////////////////////
   it('can modify Catalan Language', () => {
-    cy.get('#mui-component-select-language').click();
-    cy.get(`li[data-value=ca-ES]`).click();
+    cy.get('.language-toggle').click();
+    cy.contains('.language-option', 'Català').click();
     cy.get('.title').should('contain', 'Información de operador');
   });
 
@@ -28,8 +27,8 @@ describe('in Language', () => {
   // Modify Italian Language
   ///////////////////////
   it('can modify Italian Language', () => {
-    cy.get('#mui-component-select-language').click();
-    cy.get(`li[data-value=it-IT]`).click();
+    cy.get('.language-toggle').click();
+    cy.contains('.language-option', 'Italiano').click();
     cy.get('.title').should('contain', 'Operator information');
   });
 
@@ -37,8 +36,8 @@ describe('in Language', () => {
   // Modify Euskera Language
   ///////////////////////
   it('can modify Euskera Language', () => {
-    cy.get('#mui-component-select-language').click();
-    cy.get(`li[data-value=eu-EU]`).click();
+    cy.get('.language-toggle').click();
+    cy.contains('.language-option', 'Euskera').click();
     cy.get('.title').should('contain', 'Operadore informazioa');
   });
 });

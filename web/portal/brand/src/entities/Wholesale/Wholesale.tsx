@@ -1,11 +1,11 @@
 import _ from '@irontec/ivoz-ui/services/translations/translate';
-import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
+import WarehouseIcon from '@mui/icons-material/Warehouse';
 
 import Company from '../Company/Company';
 
 const Wholesale = {
   ...Company,
-  icon: ShoppingCartIcon,
+  icon: WarehouseIcon,
   link: '/doc/${language}/administration_portal/brand/clients/wholesale.html',
   title: _('Wholesale', { count: 2 }),
   localPath: '/wholesale',

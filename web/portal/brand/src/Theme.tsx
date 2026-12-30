@@ -19,6 +19,7 @@ interface WebTheme {
   logo: string;
   color: string;
   title: string;
+  productName: string;
 }
 
 export default function Theme(props: ThemeProps): JSX.Element {
@@ -50,6 +51,7 @@ export default function Theme(props: ThemeProps): JSX.Element {
         themeActions.setName(response.name);
         themeActions.setTheme(response.theme);
         themeActions.setLogo(response.logo);
+        themeActions.setProductName(response.productName);
 
         document.title = response.title;
       },
@@ -57,7 +59,7 @@ export default function Theme(props: ThemeProps): JSX.Element {
     })
       .catch((error) => {
         console.error('Unable to resolve my theme', error);
-        themeActions.setLogo('logo.svg');
+        themeActions.setLogo('logo.png');
       })
       .finally(() => {
         setTimestamp(new Date().getTime());

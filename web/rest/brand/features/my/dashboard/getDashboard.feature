@@ -54,6 +54,10 @@ Feature: Retrieve dashboard
           "clientNum": 6,
           "ddiNum": 5,
           "carrierNum": 2,
+          "vpbxNum": 3,
+          "residentialNum": 1,
+          "retailNum": 1,
+          "wholesaleNum": 1,
           "productName": "Brand text"
       }
       """

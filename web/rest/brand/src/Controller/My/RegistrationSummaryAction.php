@@ -40,7 +40,7 @@ class RegistrationSummaryAction
         $companyId = $request->query->get('company');
 
         if (!$companyId) {
-            $userLocations = $this->brandRegistrationSummary->getUsersLocations(
+            $active = $this->brandRegistrationSummary->countUsersLocations(
                 $brand
             );
 
@@ -60,13 +60,12 @@ class RegistrationSummaryAction
             $userLocations = $this->companyRegistrationSummary->getUsersLocations(
                 $company
             );
+            $active = count($userLocations);
 
             $total = $this->companyRegistrationSummary->getDeviceNumber(
                 $company
             );
         }
-
-        $active = count($userLocations);
 
         return new RegistrationSummary(
             $active,

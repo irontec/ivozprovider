@@ -28,7 +28,7 @@ Feature: Retrieve active calls
       """
       {
           "name": "No logo",
-          "logo": "https://nologo-platform-ivozprovider.irontec.com/platform/logo.svg",
+          "logo": "https://nologo-platform-ivozprovider.irontec.com/platform/logo.png",
           "color": "#000000",
           "title": "No logo",
           "productName": "No logo text"

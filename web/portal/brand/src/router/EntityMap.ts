@@ -7,7 +7,7 @@ import _ from '@irontec/ivoz-ui/services/translations/translate';
 import BusinessIcon from '@mui/icons-material/Business';
 import CallSplitIcon from '@mui/icons-material/CallSplit';
 import DescriptionIcon from '@mui/icons-material/Description';
-import PrecisionManufacturingIcon from '@mui/icons-material/PrecisionManufacturing';
+import HubIcon from '@mui/icons-material/Hub';
 import RecentActorsIcon from '@mui/icons-material/RecentActors';
 import RingVolumeIcon from '@mui/icons-material/RingVolume';
 import RoomPreferencesIcon from '@mui/icons-material/RoomPreferences';
@@ -247,7 +247,7 @@ const getEntityMap = (): ExtendedRouteMap => {
     },
     {
       label: _('Providers'),
-      icon: PrecisionManufacturingIcon,
+      icon: HubIcon,
       children: [
         {
           entity: entities.Carrier,

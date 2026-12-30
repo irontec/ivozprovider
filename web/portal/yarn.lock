@@ -737,10 +737,10 @@
   resolved "https://registry.yarnpkg.com/@icons/material/-/material-0.2.4.tgz#e90c9f71768b3736e76d7dd6783fc6c2afa88bc8"
   integrity sha512-QPcGmICAPbGLGb6F/yNf/KzKqvFx8z5qx3D1yFqVAjoFmXK35EgyW+cJ57Te3CNsmzblwtzakLGFqHPqrfb4Tw==
 
-"@irontec/ivoz-ui@^1.10.0":
-  version "1.10.0"
-  resolved "https://registry.yarnpkg.com/@irontec/ivoz-ui/-/ivoz-ui-1.10.0.tgz#ddd5e1f682c441372be489a02085d3bb13eb817f"
-  integrity sha512-YBAvAmPjrcFgDyLlj7vOIMj1S2cakp/QieE1osHEWEHNyShN8q8y8qSOBTe8kkP5m2mLLFN097zp71W+ObzOOQ==
+"@irontec/ivoz-ui@^2.0.0":
+  version "2.0.0"
+  resolved "https://registry.yarnpkg.com/@irontec/ivoz-ui/-/ivoz-ui-2.0.0.tgz#c5bf9782c9d9e9d045c704501395b7f4bf2cab22"
+  integrity sha512-Zoibrs2ADvJWjzMOnC5j2wBtkAmyoy6OMAMJ3NJUiqLHYRuHFOZpBteWkQgWNCYgjH0YTulWsMR09PPn7RG9Wg==
   dependencies:
     "@date-io/date-fns" "^2.10.8"
     "@types/react-color" "^3.0.12"

@@ -8,40 +8,36 @@ describe('Dashboard Wholesale', () => {
     });
     cy.before();
 
-    cy.get('.welcome .card-container div h3').should(
-      'contain',
-      'wholesale client portal'
-    );
+    cy.get('a.footnote')
+      .should('have.attr', 'href')
+      .and('include', '/client/wholesale/');
   });
 
   it('contains Client Information', () => {
-    cy.get('.activity .title').should('contain', 'Client information');
+    cy.get('[data-testid=information] .title').should(
+      'contain',
+      'Client information'
+    );
 
     Object.values(DashboardItem.body.client).forEach((value, index) => {
-      cy.get('div.row')
+      cy.get('[data-testid=information] .row .value')
         .eq(index)
-        .within(() => {
-          cy.get('div').eq(1).should('have.text', value);
-        });
+        .should('have.text', value);
     });
   });
 
   it('can go to Active Calls', () => {
-    cy.get('div.card.amount')
-      .eq(0)
-      .within(() => {
-        cy.get('a').click();
-      });
+    cy.get('[data-testid=kpi-active-calls] a').click();
 
     cy.contains('Active call');
   });
 
   it('contains last calls', () => {
-    cy.get('.last .header .title').should('contain', 'Last Calls');
+    cy.get('[data-testid=latest] .title').should('contain', 'Last Calls');
 
     const tableHead = ['Date', 'Caller', 'Callee', 'Duration'];
     tableHead.forEach((th, index) => {
-      cy.get('div.card.last div.table table thead th')
+      cy.get('[data-testid=latest] table thead th')
         .eq(index)
         .should('contain.text', th);
     });
@@ -49,13 +45,13 @@ describe('Dashboard Wholesale', () => {
     const latestBillableCalls = DashboardItem.body.latestBillableCalls;
 
     latestBillableCalls.forEach((call, index) => {
-      cy.get('div.card.last div.table table tbody tr')
+      cy.get('[data-testid=latest] table tbody tr')
         .eq(index)
         .within(() => {
-          cy.get('th').should('contain.text', call.date);
-          cy.get('td').eq(0).should('contain.text', call.caller);
-          cy.get('td').eq(1).should('contain.text', call.callee);
-          cy.get('td').eq(2).should('contain.text', call.duration);
+          cy.get('td').eq(0).should('contain.text', call.date);
+          cy.get('td').eq(1).should('contain.text', call.caller);
+          cy.get('td').eq(2).should('contain.text', call.callee);
+          cy.get('td').eq(3).should('contain.text', call.duration);
         });
     });
   });

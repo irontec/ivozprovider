@@ -6,74 +6,58 @@ describe('Dashboard', () => {
     cy.prepareGenericPactInterceptors('Dashobard');
     cy.before();
 
-    cy.get('.welcome .card-container div h3').should(
-      'contain',
-      'vPBX user portal'
-    );
+    cy.get('a.footnote')
+      .should('have.attr', 'href')
+      .and('include', 'user_portal');
   });
 
   it('contains User Information', () => {
-    cy.get('.activity .title').should('contain', 'User information');
+    cy.get('[data-testid=information] .title').should(
+      'contain',
+      'User information'
+    );
 
-    Object.values(DashboardItem.body).forEach((value, index) => {
-      cy.get('div.row')
-        .eq(index)
-        .within(() => {
-          cy.get('div').eq(1).should('contain', value);
-        });
+    Object.values(DashboardItem.body).forEach((value) => {
+      cy.get('[data-testid=information]').should('contain', value);
     });
   });
 
   it('can go to Call forward settings', () => {
-    cy.get('div.card.amount')
-      .eq(0)
-      .within(() => {
-        cy.get('a').click();
-      });
+    cy.get('[data-testid=kpi-call-forwards] .footer a').click();
 
     cy.contains('Call forward settings');
   });
 
   it('can go to Inbound calls', () => {
-    cy.get('div.card.amount')
-      .eq(1)
-      .within(() => {
-        cy.get('a').click();
-      });
+    cy.get('[data-testid=kpi-inbound] .footer a').click();
 
     cy.contains('Calls');
   });
 
   it('can go to Outbound calls', () => {
-    cy.get('div.card.amount')
-      .eq(2)
-      .within(() => {
-        cy.get('a').click();
-      });
+    cy.get('[data-testid=kpi-outbound] .footer a').click();
 
     cy.contains('Calls');
   });
 
   it('contains Last Calls', () => {
-    cy.get('.last .header .title').should('contain', 'Last Calls');
+    cy.get('[data-testid=latest] .title').should('contain', 'Last Calls');
 
     const tableHead = ['Date', 'Caller', 'Callee', 'Duration'];
     tableHead.forEach((th, index) => {
-      cy.get('div.card.last div.table table thead th')
+      cy.get('[data-testid=latest] thead th')
         .eq(index)
         .should('contain.text', th);
     });
 
-    const callHistory = CallHistroryCollection.body;
-
-    callHistory.forEach((call, index) => {
-      cy.get('div.card.last div.table table tbody tr')
+    CallHistroryCollection.body.forEach((row, index) => {
+      cy.get('[data-testid=latest] tbody tr')
         .eq(index)
         .within(() => {
-          cy.get('th').should('contain.text', call.startTime);
-          cy.get('td').eq(0).should('contain.text', call.caller);
-          cy.get('td').eq(1).should('contain.text', call.callee);
-          cy.get('td').eq(2).should('contain.text', call.duration);
+          cy.get('td').eq(0).should('contain.text', row.startTime);
+          cy.get('td').eq(1).should('contain.text', row.caller);
+          cy.get('td').eq(2).should('contain.text', row.callee);
+          cy.get('td').eq(3).should('contain.text', row.duration);
         });
     });
   });

@@ -5,7 +5,7 @@ describe('in BillableCalls', () => {
   beforeEach(() => {
     cy.prepareGenericPactInterceptors('ddis-billable_calls');
     cy.before('');
-    cy.get('svg[data-testid="PrecisionManufacturingIcon"]').first().click();
+    cy.get('svg[data-testid="HubIcon"]').first().click();
     cy.contains('DDIs').click();
     cy.get('header').should('contain', 'DDIs');
     cy.get('table').should('contain', DdiCollection.body[0].ddie164);
@@ -16,7 +16,7 @@ describe('in BillableCalls', () => {
       ...BillableCallItem,
     }).as('getBillableCall-1');
 
-    cy.get('svg[data-testid="ChatBubbleIcon"]').first().click();
+    cy.get('svg[data-testid="CallIcon"]').first().click();
     cy.get('svg[data-testid="PanoramaIcon"]').first().click();
 
     cy.usePactWait(['getBillableCall-1'])

@@ -20,7 +20,7 @@ class UsersLocationRepositoryTest extends KernelTestCase
         $this->its_instantiable();
         $this->it_finds_one_by_domain_and_user();
         $this->it_finds_many_by_domain_and_user();
-        $this->it_finds_by_domains();
+        $this->it_counts_by_domains();
     }
 
     public function its_instantiable()
@@ -76,27 +76,30 @@ class UsersLocationRepositoryTest extends KernelTestCase
         );
     }
 
-    public function it_finds_by_domains()
+    public function it_counts_by_domains()
     {
         /** @var UsersLocationRepository $repository */
         $repository = $this
             ->em
             ->getRepository(UsersLocation::class);
 
-        $userLocations = $repository->findByDomains(
+        $count = $repository->countByDomains(
             [
                 '127.0.0.1',
                 'users.ivozprovider.local'
             ]
         );
 
-        $this->assertNotEmpty(
-            $userLocations
+        $this->assertSame(2, $count);
+
+        $this->assertSame(
+            2,
+            $repository->countByDomains(['retail.irontec.com'])
         );
 
-        $this->assertInstanceOf(
-            UsersLocation::class,
-            $userLocations[0]
+        $this->assertSame(
+            0,
+            $repository->countByDomains([])
         );
     }
 }
